@@ -155,7 +155,7 @@ async function pastaDoDrive(listaEl) {
 async function montarPastaDrive(ped) {
   const filhos = await Drive.listar(ped.id);
   const imagem = (f) => f.mimeType.startsWith("image/") || IMG.test(f.name);
-  const item = (f, parentId, em) => ({ id: f.id, nome: f.name, parentId, em, ler: async () => new File([await Drive.baixar(f.id)], f.name) });
+  const item = (f, parentId, em) => ({ id: f.id, nome: f.name, thumb: f.thumbnailLink || "", parentId, em, ler: async () => new File([await Drive.baixar(f.id)], f.name) });
   const raiz = filhos.filter((f) => f.mimeType !== Drive.PASTA && imagem(f)).map((f) => item(f, ped.id, "raiz"));
   const dirPares = filhos.find((f) => f.mimeType === Drive.PASTA && f.name.toLowerCase() === "pares");
   const pares = dirPares ? (await Drive.listar(dirPares.id)).filter((f) => f.mimeType !== Drive.PASTA && imagem(f)).map((f) => item(f, dirPares.id, "pares")) : [];

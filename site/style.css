@@ -80,3 +80,4 @@ button.peq:disabled{opacity:.4;cursor:not-allowed}
 .sep-grade figure{margin:0;font-size:12px}.sep-grade img{width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:6px;background:var(--cartao2)}
 .sep-grade figcaption{margin-top:3px;line-height:1.25}.sep-sem{display:block;aspect-ratio:5/7;border:1px dashed var(--linha);border-radius:6px;color:var(--suave);text-align:center;padding-top:40%}
 .sep-lista{columns:2 240px;margin:8px 0;padding-left:20px}
+.sep-arq{display:block;color:var(--suave);font:10px var(--mono);word-break:break-all}.sep-falta{color:var(--alerta);font-size:11px}

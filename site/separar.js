@@ -22,7 +22,7 @@ const Separar = (() => {
   const info = (card) => ({ cor: corDe(card), img: imgDe(card), nome: card.name });
 
   // Agrupa as cartas de cada fonte. `infos`: Map chaveCarta -> {cor, img}. Cartas sem info vão para "?" (cor não encontrada).
-  function montar(fontes, infos, cmp) {
+  function montar(fontes, infos, cmp, arquivos) {
     const ordem = cmp || ((a, b) => a.localeCompare(b, "pt"));
     const montes = [];
     for (const f of fontes) {
@@ -30,7 +30,7 @@ const Separar = (() => {
       if (!frentes.length) continue;
       const porSlot = new Map();
       for (const v of f.versos || []) if (v.slot !== undefined) { const l = porSlot.get(v.slot) || []; l.push(limparNome(v.nome)); porSlot.set(v.slot, l); }
-      const itens = new Map();
+      const itens = new Map(); let semArquivo = 0;
       for (const c of frentes) {
         const chave = c.id ? "id:" + c.id : chaveCarta(c);
         const e = itens.get(chave) || { nome: limparNome(c.nome), id: c.id || "", chave: chaveCarta(c), qtd: 0, versos: new Set(), pendente: !!c.pendente };
@@ -43,13 +43,15 @@ const Separar = (() => {
         const i = (infos && infos.get(e.chave)) || {};
         const cor = i.cor || "?";
         const g = grupos.get(cor) || { cor, rotulo: COR_ROTULO[cor], itens: [], total: 0 };
-        g.itens.push({ nome: e.nome, id: e.id, qtd: e.qtd, img: i.img || "", versos: [...e.versos], pendente: e.pendente });
+        const arq = arquivos && e.id ? arquivos.get(e.id) || null : null;
+        if (arquivos && e.id && !arq) semArquivo += e.qtd;
+        g.itens.push({ nome: e.nome, id: e.id, qtd: e.qtd, img: i.img || "", versos: [...e.versos], pendente: e.pendente, arquivo: arq });
         g.total += e.qtd;
         grupos.set(cor, g);
       }
       const lista = COR_ORDEM.filter((c) => grupos.has(c)).map((c) => grupos.get(c));
       for (const g of lista) g.itens.sort((a, b) => ordem(sa(a.nome), sa(b.nome)) || ordem(a.id, b.id));
-      montes.push({ titulo: f.titulo, origem: f.origem, total: frentes.length, grupos: lista });
+      montes.push({ titulo: f.titulo, origem: f.origem, total: frentes.length, semArquivo, grupos: lista });
     }
     return montes;
   }
@@ -114,22 +116,42 @@ if (typeof document !== "undefined") (() => {
   const det = document.querySelector("#sep-det"), corpo = document.querySelector("#sep-corpo"), estado = document.querySelector("#sep-estado");
   if (!det) return;
   const CORES_CSS = { W: "#f3ecd0", U: "#4a90e2", B: "#8a7f9a", R: "#e8553d", G: "#3fae6a", M: "#f2b84b", I: "#aab2c0", T: "#a0714a", "?": "#ff7a7a" };
-  let rodando = false;
+  let rodando = false, arquivosPasta = null;
   const rotuloVerso = (v) => (v.length ? `<span class="suave"> · verso: ${v.map(esc).join(", ")}</span>` : "");
+  // Pasta do pedido (etapa 4): liga o ID do XML ao arquivo "<carta> (<ID>).<ext>" (raiz, pares, completar, subpastas).
+  let urlsLocais = [];
+  async function indicePasta() {
+    urlsLocais.forEach((u) => URL.revokeObjectURL(u)); urlsLocais = [];
+    const p = sessao.pasta;
+    if (!p) return null;
+    const ids = new Set(pedido.fontes.flatMap((f) => f.frentes.map((c) => c.id).filter(Boolean)));
+    const m = new Map();
+    for (const it of [...(p.raiz || []), ...(p.pares || []), ...(p.completar || []), ...(p.subpastas || [])]) {
+      const id = idDoNomeArquivo(it.nome);
+      if (!id || !ids.has(id) || m.has(id)) continue;
+      let url = it.thumb ? it.thumb.replace(/=s\d+$/, "=s220") : "";
+      if (!url && !it.id && it.ler) { try { url = URL.createObjectURL(await it.ler()); urlsLocais.push(url); } catch (e) { url = ""; } }
+      m.set(id, { nome: it.nome, em: it.em, url });
+    }
+    return m;
+  }
   const miniatura = (it) => {
-    const principal = it.id ? miniUrl(it.id) : it.img, reserva = it.img && it.img !== principal ? it.img : "";
-    return principal ? `<img loading="lazy" src="${esc(principal)}" ${reserva ? `data-fb="${esc(reserva)}"` : ""} alt="">` : `<span class="sep-sem">sem imagem</span>`;
+    const principal = (it.arquivo && it.arquivo.url) || (it.id ? miniUrl(it.id) : it.img);
+    const reservas = [it.id && it.arquivo && it.arquivo.url ? miniUrl(it.id) : "", it.img].filter((u) => u && u !== principal);
+    return principal ? `<img loading="lazy" src="${esc(principal)}" ${reservas.length ? `data-fb="${esc(reservas.join(" "))}"` : ""} alt="">` : `<span class="sep-sem">sem imagem</span>`;
   };
+  const nomeArq = (it) => (it.arquivo ? `<span class="sep-arq">${esc(it.arquivo.nome)}${it.arquivo.em !== "raiz" ? ` · ${esc(it.arquivo.em)}` : ""}</span>` : it.id && arquivosPasta ? `<span class="sep-falta">sem arquivo na pasta</span>` : "");
   function desenhar() {
     const comMini = document.querySelector("#sep-mini").checked;
-    const montes = Separar.montar(pedido.fontes, cache);
+    const montes = Separar.montar(pedido.fontes, cache, undefined, arquivosPasta);
     if (!montes.length) { corpo.innerHTML = `<p class="suave">Sem pedido carregado: traga o pedido na etapa 1.</p>`; return; }
-    corpo.innerHTML = montes.map((m, n) => `<section class="sep-monte"><h3>${n + 1}. ${esc(m.titulo)} <span class="suave">· ${m.total} slot(s)</span></h3>` +
+    corpo.innerHTML = montes.map((m, n) => `<section class="sep-monte"><h3>${n + 1}. ${esc(m.titulo)} <span class="suave">· ${m.total} slot(s)</span>${arquivosPasta && m.semArquivo ? ` <span class="sep-falta">· ${m.semArquivo} sem arquivo na pasta</span>` : ""}</h3>` +
       m.grupos.map((g) => `<details class="sep-cor" open><summary><i style="background:${CORES_CSS[g.cor]}"></i><b>${esc(g.rotulo)}</b> <span class="suave">· ${g.total} carta(s), ${g.itens.length} distinta(s)</span></summary>` +
-        (comMini ? `<div class="sep-grade">${g.itens.map((it) => `<figure>${miniatura(it)}<figcaption>${it.qtd > 1 ? `<b>${it.qtd}×</b> ` : ""}${esc(it.nome)}${it.pendente ? ` <span class="suave">(aguarda imagem)</span>` : ""}${rotuloVerso(it.versos)}</figcaption></figure>`).join("")}</div>`
-          : `<ul class="sep-lista">${g.itens.map((it) => `<li>${it.qtd > 1 ? `<b>${it.qtd}×</b> ` : ""}${esc(it.nome)}${rotuloVerso(it.versos)}</li>`).join("")}</ul>`) + `</details>`).join("") + `</section>`).join("");
-    corpo.querySelectorAll("img[data-fb]").forEach((im) => im.addEventListener("error", () => { const f = im.dataset.fb; if (f && im.src !== f) { im.removeAttribute("data-fb"); im.src = f; } }, { once: true }));
+        (comMini ? `<div class="sep-grade">${g.itens.map((it) => `<figure>${miniatura(it)}<figcaption>${it.qtd > 1 ? `<b>${it.qtd}×</b> ` : ""}${esc(it.nome)}${it.pendente ? ` <span class="suave">(aguarda imagem)</span>` : ""}${rotuloVerso(it.versos)}${nomeArq(it)}</figcaption></figure>`).join("")}</div>`
+          : `<ul class="sep-lista">${g.itens.map((it) => `<li>${it.qtd > 1 ? `<b>${it.qtd}×</b> ` : ""}${esc(it.nome)}${rotuloVerso(it.versos)}${nomeArq(it)}</li>`).join("")}</ul>`) + `</details>`).join("") + `</section>`).join("");
+    corpo.querySelectorAll("img[data-fb]").forEach((im) => im.addEventListener("error", function again() { const f = (im.dataset.fb || "").split(" ").filter(Boolean); if (!f.length) return; im.src = f.shift(); im.dataset.fb = f.join(" "); if (f.length) im.addEventListener("error", again, { once: true }); }, { once: true }));
   }
+  const aviso = () => { document.querySelector("#sep-pasta").innerHTML = arquivosPasta ? `<span class="ok">Pasta do pedido: ${esc(sessao.pasta.nome)}</span>` : `<span class="suave">Sem pasta do pedido escolhida (etapa 4): as miniaturas vêm do MPCFill e não aparece o nome do arquivo.</span>`; };
   async function ler() {
     if (rodando) return;
     rodando = true;
@@ -137,6 +159,8 @@ if (typeof document !== "undefined") (() => {
     btn.disabled = true;
     estado.textContent = "";
     try {
+      arquivosPasta = await indicePasta();
+      aviso();
       desenhar();
       const lista = Separar.pedidos(pedido.fontes).filter((p) => !cache.has(p.chave));
       if (lista.length) {

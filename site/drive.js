@@ -67,7 +67,7 @@ const Drive = (() => {
     do {
       const p = new URLSearchParams({
         q: `'${q(paiId)}' in parents and trashed=false${extra}`, pageSize: "1000", supportsAllDrives: "true", includeItemsFromAllDrives: "true",
-        fields: "nextPageToken,files(id,name,mimeType,size)",
+        fields: "nextPageToken,files(id,name,mimeType,size,thumbnailLink)",
       });
       if (pagina) p.set("pageToken", pagina);
       const j = await (await req(`${API}/files?${p}`)).json();

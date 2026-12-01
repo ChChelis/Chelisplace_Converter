@@ -81,3 +81,14 @@ test("buscar(): 429 espera e tenta de novo; carta não achada vira '?'", async (
   assert.equal(cache.get("n:nada").cor, "?");
   assert.ok(Date.now() - t0 >= 1400);
 });
+
+test("pasta do pedido: liga o ID ao arquivo e conta o que está sem arquivo", () => {
+  const fontes = [{ titulo: "a.xml", frentes: [k("Angel", 0), k("Angel", 1), k("Zebra", 2)], versos: [] }];
+  const arquivos = new Map([["idAngel", { nome: "Angel (idAngel).png", em: "raiz", url: "blob:x" }]]);
+  const m = S.montar(fontes, infos, undefined, arquivos);
+  const it = m[0].grupos[0].itens;
+  assert.equal(it.find((i) => i.nome === "Angel").arquivo.nome, "Angel (idAngel).png");
+  assert.equal(it.find((i) => i.nome === "Zebra").arquivo, null);
+  assert.equal(m[0].semArquivo, 1);
+  assert.equal(S.montar(fontes, infos)[0].semArquivo, 0);  // sem pasta escolhida: não acusa falta
+});
