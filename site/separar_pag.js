@@ -1,12 +1,10 @@
 "use strict";
 // Página avulsa "Separar pedido de grupo": XMLs e listas próprios, sem a pipeline de pedidos. Lógica pura em separar.js.
 (() => {
-  const miniUrl = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w200`;
   const cache = new Map();           // chave da carta -> {cor, img} (Scryfall); vale enquanto a aba estiver aberta
   const fontes = [];                 // {titulo, origem, frentes, versos}
   let pasta = null;                  // {nome, itens:[{nome, caminho, thumb, ler}]} ou null
   let urlsLocais = [], rodando = false;
-  const CORES_CSS = { W: "#f3ecd0", U: "#4a90e2", B: "#8a7f9a", R: "#e8553d", G: "#3fae6a", M: "#f2b84b", I: "#aab2c0", T: "#a0714a", "?": "#ff7a7a" };
   const erro = (t) => { $("#s-erro").textContent = t || ""; };
 
   // ---------- entrada ----------
@@ -88,41 +86,42 @@
     return m;
   }
 
-  // ---------- tela ----------
-  let arquivosPasta = null;
-  const rotuloVerso = (v) => (v.length ? `<span class="suave"> · verso: ${v.map(esc).join(", ")}</span>` : "");
-  const miniatura = (it) => {
-    const principal = (it.arquivo && it.arquivo.url) || (it.id ? miniUrl(it.id) : it.img);
-    const reservas = [it.id && it.arquivo && it.arquivo.url ? miniUrl(it.id) : "", it.img].filter((u) => u && u !== principal);
-    return principal ? `<img loading="lazy" src="${esc(principal)}" ${reservas.length ? `data-fb="${esc(reservas.join(" "))}"` : ""} alt="">` : `<span class="sep-sem">sem imagem</span>`;
-  };
-  const nomeArq = (it) => (it.arquivo ? `<span class="sep-arq">${esc(it.arquivo.nome)}${it.arquivo.em !== "raiz" ? ` · ${esc(it.arquivo.em)}` : ""}</span>` : it.id && arquivosPasta ? `<span class="sep-falta">sem arquivo na pasta</span>` : "");
-  function desenhar() {
-    const corpo = $("#sep-corpo"), comMini = $("#sep-mini").checked;
-    const montes = Separar.montar(fontes, cache, undefined, arquivosPasta);
-    if (!montes.length) { corpo.innerHTML = `<p class="suave">Traga ao menos um XML ou uma lista.</p>`; return; }
-    corpo.innerHTML = montes.map((m, n) => `<section class="sep-monte"><h3>${n + 1}. ${esc(m.titulo)} <span class="suave">· ${m.total} slot(s)</span>${arquivosPasta && m.semArquivo ? ` <span class="sep-falta">· ${m.semArquivo} sem arquivo na pasta</span>` : ""}</h3>` +
-      m.grupos.map((g) => `<details class="sep-cor" open><summary><i style="background:${CORES_CSS[g.cor]}"></i><b>${esc(g.rotulo)}</b> <span class="suave">· ${g.total} carta(s), ${g.itens.length} distinta(s)</span></summary>` +
-        (comMini ? `<div class="sep-grade">${g.itens.map((it) => `<figure>${miniatura(it)}<figcaption>${it.qtd > 1 ? `<b>${it.qtd}×</b> ` : ""}${esc(it.nome)}${it.pendente ? ` <span class="suave">(aguarda imagem)</span>` : ""}${rotuloVerso(it.versos)}${nomeArq(it)}</figcaption></figure>`).join("")}</div>`
-          : `<ul class="sep-lista">${g.itens.map((it) => `<li>${it.qtd > 1 ? `<b>${it.qtd}×</b> ` : ""}${esc(it.nome)}${rotuloVerso(it.versos)}${nomeArq(it)}</li>`).join("")}</ul>`) + `</details>`).join("") + `</section>`).join("");
-    corpo.querySelectorAll("img[data-fb]").forEach((im) => im.addEventListener("error", function again() { const f = (im.dataset.fb || "").split(" ").filter(Boolean); if (!f.length) return; im.src = f.shift(); im.dataset.fb = f.join(" "); if (f.length) im.addEventListener("error", again, { once: true }); }, { once: true }));
+  // ---------- visualização (iframe com o mesmo visor da vitrine do cliente) ----------
+  let montes = [], comPasta = false;
+  async function abrirVisor() {
+    let f = $("#visor");
+    if (!f) {
+      f = Object.assign(document.createElement("iframe"), { id: "visor", src: "/vit/visor.html", title: "Visualização" });
+      f.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;background:#08090c";
+      document.body.append(f);
+      await new Promise((r) => f.addEventListener("load", r, { once: true }));
+    }
+    f.hidden = false; document.documentElement.style.overflow = "hidden";
+    f.contentWindow.mostrar(montes, { comPasta, voltar: () => { f.hidden = true; document.documentElement.style.overflow = ""; $("#sep-ler").focus(); } });
+    f.contentWindow.focus();
   }
   async function separar() {
     if (rodando) return;
     if (!fontes.length) { $("#sep-estado").innerHTML = `<span class="aviso">Traga ao menos um XML ou uma lista.</span>`; return; }
     rodando = true; $("#sep-ler").disabled = true; $("#sep-estado").textContent = "";
     try {
-      arquivosPasta = await indicePasta();
+      const arquivosPasta = await indicePasta();
+      comPasta = !!arquivosPasta;
       $("#sep-pasta").innerHTML = arquivosPasta ? `<span class="ok">Pasta: ${esc(pasta.nome)}</span>` : `<span class="suave">Sem pasta: miniaturas do MPCFill e sem nome de arquivo.</span>`;
-      desenhar();
       const lista = Separar.pedidos(fontes).filter((p) => !cache.has(p.chave));
-      if (lista.length) await Separar.buscar(lista, { cache, progresso: (a, b) => { $("#sep-estado").textContent = `Buscando cores no Scryfall: ${a} de ${b}…`; } });
-      desenhar();
+      let aviso = "";
+      if (lista.length) {
+        try { await Separar.buscar(lista, { cache, progresso: (a, b) => { $("#sep-estado").textContent = `Buscando cores no Scryfall: ${a} de ${b}…`; } }); }
+        catch (e) { aviso = `${e.message || e} As cartas sem cor ficam em “Cor não encontrada”.`; }
+      }
+      montes = Separar.montar(fontes, cache, undefined, arquivosPasta);
       const sem = Separar.pedidos(fontes).filter((p) => !cache.get(p.chave) || cache.get(p.chave).cor === "?").length;
-      $("#sep-estado").innerHTML = sem ? `<span class="aviso">${sem} carta(s) não achadas no Scryfall: ficam em “Cor não encontrada”.</span>` : `<span class="ok">Cores conferidas no Scryfall.</span>`;
-    } catch (e) { $("#sep-estado").innerHTML = `<span class="alerta">${esc(e.message || e)}</span> As cartas aparecem sem cor até funcionar.`; }
+      $("#sep-estado").innerHTML = aviso ? `<span class="alerta">${esc(aviso)}</span>` : sem ? `<span class="aviso">${sem} carta(s) não achadas no Scryfall: ficam em “Cor não encontrada”.</span>` : `<span class="ok">Cores conferidas no Scryfall.</span>`;
+      $("#sep-abrir").hidden = false;
+      await abrirVisor();
+    } catch (e) { $("#sep-estado").innerHTML = `<span class="alerta">${esc(e.message || e)}</span>`; }
     finally { rodando = false; $("#sep-ler").disabled = false; }
   }
   $("#sep-ler").onclick = separar;
-  $("#sep-mini").onchange = () => { if (fontes.length) desenhar(); };
+  $("#sep-abrir").onclick = abrirVisor;
 })();

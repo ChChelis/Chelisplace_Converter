@@ -106,6 +106,6 @@ const Separar = (() => {
     }
     return cache;
   }
-  return { montar, pedidos, buscar, corDe, limparNome, chaveCarta, COR_ORDEM, COR_ROTULO };
+  return { montar, pedidos, buscar, corDe, limparNome, chaveCarta, sa, COR_ORDEM, COR_ROTULO };
 })();
 if (typeof module !== "undefined") module.exports = Separar;

@@ -22,7 +22,7 @@
 </details>
 <section id="sep">
   <h2>Separar pedido de grupo</h2>
-  <p class="suave">Pedido que já foi impresso e colado: traga os XMLs e/ou listas (cada um vira um monte) e veja as cartas de cada um por cor e em ordem alfabética. Nada é enviado nem gravado; a cor vem do Scryfall. Se escolher a pasta do pedido, mostra a imagem e o nome do arquivo de cada carta do XML.</p>
+  <p class="suave">Pedido que já foi impresso e colado: traga os XMLs e/ou listas (cada um vira um monte) e veja as cartas de cada um por cor e em ordem alfabética. Nada é enviado nem gravado; a cor vem do Scryfall. Ao clicar em <b>Separar</b> abre a visualização igual à vitrine do cliente (grade ou roleta), com a troca <b>por cor</b> ou <b>A–Z</b>. Se escolher a pasta do pedido, mostra a imagem e o nome do arquivo de cada carta do XML.</p>
   <div class="linha">
     <div class="cartao"><h3>XML do MPCFill</h3><p class="suave">Um ou vários de uma vez (Ctrl ou Shift).</p><input id="s-xml" type="file" accept=".xml" multiple></div>
     <div class="cartao"><h3>Lista colada</h3><input id="s-lista-nome" type="text" placeholder="Nome do monte (ex.: Rodrigo, deck 3)" size="28"><textarea id="s-lista" rows="5" placeholder="1 Sol Ring (C21) 263&#10;4 Island"></textarea><button class="acao" id="s-lista-add">Adicionar esta lista</button></div>
@@ -39,9 +39,7 @@
   <div id="s-pc" hidden><button class="acao sec" id="s-pasta-pc">Escolher pasta</button></div>
   <button class="acao" id="s-pasta-ler" disabled>Usar esta pasta</button> <span id="s-pasta-estado" class="suave"></span>
   <hr>
-  <label><input type="checkbox" id="sep-mini" checked> Mostrar miniaturas</label>
-  <button class="acao" id="sep-ler">Separar</button> <span id="sep-estado" class="suave"></span> <span id="sep-pasta"></span>
-  <div id="sep-corpo"></div>
+  <button class="acao" id="sep-ler">Separar</button> <button class="acao sec" id="sep-abrir" hidden>Abrir a visualização de novo</button> <span id="sep-estado" class="suave"></span> <span id="sep-pasta"></span>
 </section>
 </main>
 <script src="drive.js"></script>
