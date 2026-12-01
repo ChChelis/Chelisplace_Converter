@@ -70,3 +70,13 @@ button.peq:disabled{opacity:.4;cursor:not-allowed}
 .vit-item.off{opacity:.4}
 .vit-no-ar-item{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:8px 0;border-top:1px solid var(--linha)}
 .p-acoes{margin:6px 0}
+
+/* Separar pedido de grupo */
+.sep-monte{margin:18px 0}.sep-monte h3{margin:0 0 6px}
+.sep-cor{margin:8px 0;border:1px solid var(--linha);border-radius:10px;background:var(--cartao);padding:6px 12px}
+.sep-cor summary{cursor:pointer;display:flex;gap:8px;align-items:center}
+.sep-cor summary i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.sep-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:10px 0}
+.sep-grade figure{margin:0;font-size:12px}.sep-grade img{width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:6px;background:var(--cartao2)}
+.sep-grade figcaption{margin-top:3px;line-height:1.25}.sep-sem{display:block;aspect-ratio:5/7;border:1px dashed var(--linha);border-radius:6px;color:var(--suave);text-align:center;padding-top:40%}
+.sep-lista{columns:2 240px;margin:8px 0;padding-left:20px}

@@ -40,6 +40,13 @@
   </div>
   <div id="vit-no-ar"></div>
 </details>
+<details id="sep-det" class="conf">
+  <summary>Separar pedido de grupo (por XML, cor e ordem alfabética): <span class="suave">só para olhar na tela</span></summary>
+  <p class="suave">Um bloco para cada pedido (XML, lista ou decklist) já trazido na etapa 1; dentro dele as cartas por cor (branco, azul, preto, vermelho, verde, multicolor, incolor, terrenos) e em ordem alfabética. A cor vem do Scryfall. O verso de dupla-face aparece junto da frente.</p>
+  <label><input type="checkbox" id="sep-mini" checked> Mostrar miniaturas</label>
+  <button class="acao sec" id="sep-ler">Atualizar</button> <span id="sep-estado" class="suave"></span>
+  <div id="sep-corpo"></div>
+</details>
 <nav role="tablist" id="passos">
   <button role="tab" data-aba="entrada" aria-selected="true"><b>1</b> Entrada</button>
   <button role="tab" data-aba="orcamento" aria-selected="false"><b>2</b> Orçamento</button>
@@ -210,6 +217,7 @@
 <script src="lista.js"></script>
 <script src="vitrine_lib.js"></script>
 <script src="pedido.js"></script>
+<script src="separar.js"></script>
 <script src="vitrine_pub.js"></script>
 </body>
 </html>
