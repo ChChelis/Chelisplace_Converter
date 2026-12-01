@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Separar pedido de grupo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%232b5fd9%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Chelisplace · separar pedido de grupo</h1><span class="atalhos"><a href="/">Pedidos</a> · <a href="/separar">Separar pedido de grupo</a> · <a href="/vitrine-cliente">Vitrine do cliente</a></span></header>
+<main>
+<details id="drive" class="conf">
+  <summary>Google Drive: <span id="drive-estado">desconectado</span></summary>
+  <p class="suave">Mesmo login da página de pedidos (o Client ID fica guardado neste navegador). O acesso fica só nesta página.</p>
+  <label for="drive-id">Client ID do Google (público, não é senha)</label>
+  <input id="drive-id" type="text" size="50" placeholder="1234-abc.apps.googleusercontent.com">
+  <br><button class="acao" id="drive-entrar">Entrar com Google</button><button class="acao sec" id="drive-sair" hidden>Sair</button>
+  <div id="drive-erro" class="alerta"></div>
+</details>
+<section id="sep">
+  <h2>Separar pedido de grupo</h2>
+  <p class="suave">Pedido que já foi impresso e colado: traga os XMLs e/ou listas (cada um vira um monte) e veja as cartas de cada um por cor e em ordem alfabética. Nada é enviado nem gravado; a cor vem do Scryfall. Se escolher a pasta do pedido, mostra a imagem e o nome do arquivo de cada carta do XML.</p>
+  <div class="linha">
+    <div class="cartao"><h3>XML do MPCFill</h3><p class="suave">Um ou vários de uma vez (Ctrl ou Shift).</p><input id="s-xml" type="file" accept=".xml" multiple></div>
+    <div class="cartao"><h3>Lista colada</h3><input id="s-lista-nome" type="text" placeholder="Nome do monte (ex.: Rodrigo, deck 3)" size="28"><textarea id="s-lista" rows="5" placeholder="1 Sol Ring (C21) 263&#10;4 Island"></textarea><button class="acao" id="s-lista-add">Adicionar esta lista</button></div>
+    <div class="cartao"><h3>Lista em arquivo</h3><p class="suave">decklist.txt (<code>2x Nome</code>).</p><input id="s-txt" type="file" accept=".txt" multiple></div>
+  </div>
+  <div id="s-fontes"></div>
+  <div id="s-erro" class="alerta"></div>
+  <h3>Pasta do pedido <span class="suave">(opcional, para ver as imagens e os nomes dos arquivos)</span></h3>
+  <div class="linha suave">
+    <label><input type="radio" name="s-origem" value="drive" checked> Google Drive</label>
+    <label><input type="radio" name="s-origem" value="pc"> Computador</label>
+  </div>
+  <div id="s-drive"><select id="s-pedido"><option value="">Entre com o Google e clique em “Ler pedidos”</option></select> <button class="acao sec" id="s-ler-pedidos">Ler pedidos</button></div>
+  <div id="s-pc" hidden><button class="acao sec" id="s-pasta-pc">Escolher pasta</button></div>
+  <button class="acao" id="s-pasta-ler" disabled>Usar esta pasta</button> <span id="s-pasta-estado" class="suave"></span>
+  <hr>
+  <label><input type="checkbox" id="sep-mini" checked> Mostrar miniaturas</label>
+  <button class="acao" id="sep-ler">Separar</button> <span id="sep-estado" class="suave"></span> <span id="sep-pasta"></span>
+  <div id="sep-corpo"></div>
+</section>
+</main>
+<script src="drive.js"></script>
+<script src="comum.js"></script>
+<script src="xml_mpc.js"></script>
+<script src="lista.js"></script>
+<script src="separar.js"></script>
+<script src="separar_pag.js"></script>
+</body>
+</html>

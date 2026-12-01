@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>Chelisplace · pedidos</h1><span id="estado">Carregando o motor…</span> <span id="versao" class="suave"></span></header>
+<header><h1>Chelisplace · pedidos</h1><span id="estado">Carregando o motor…</span> <span id="versao" class="suave"></span> <span class="atalhos"><a href="/separar">Separar pedido de grupo</a> · <a href="/vitrine-cliente">Vitrine do cliente</a></span></header>
 <main>
 <details id="drive" class="conf">
   <summary>Google Drive: <span id="drive-estado">desconectado</span></summary>
@@ -18,34 +18,6 @@
   <input id="drive-id" type="text" size="50" placeholder="1234-abc.apps.googleusercontent.com">
   <br><button class="acao" id="drive-entrar">Entrar com Google</button><button class="acao sec" id="drive-sair" hidden>Sair</button>
   <div id="drive-erro" class="alerta"></div>
-</details>
-<details id="vit-det" class="conf">
-  <summary>Vitrine para o cliente (link só para ver as imagens): <span id="vit-estado" class="suave">nenhuma no ar</span></summary>
-  <p class="suave">Escolha uma pasta do Drive, confira as legendas e publique. O cliente recebe um link com <b>só rolagem e grade</b>. O link para de funcionar no fim do prazo, mas as imagens que esta página compartilhou continuam <b>visíveis para quem tiver o link direto</b> do Drive até você clicar em <b>Despublicar</b> (ou, passado o prazo, até esta página, aberta e com o Google conectado, desfazer sozinha). Imagens que <b>já eram públicas</b> (por exemplo, a pasta está compartilhada por link) não são mexidas: a página avisa quais.</p>
-  <div class="linha">
-    <div><label for="vit-pedido">Pedido (pasta em “Novo Processo Proxies”)</label><select id="vit-pedido"><option value="">Entre com o Google e clique em “Ler pedidos”</option></select></div>
-    <div><label for="vit-sub">Pasta dentro do pedido</label><select id="vit-sub" disabled><option value="">(raiz do pedido)</option></select></div>
-  </div>
-  <button class="acao sec" id="vit-ler-pedidos">Ler pedidos</button><button class="acao" id="vit-ler" disabled>Ler imagens</button><span id="vit-aviso" class="suave"></span>
-  <div id="vit-config" hidden>
-    <div class="linha">
-      <div><label for="vit-titulo">Título da página</label><input id="vit-titulo" type="text" maxlength="80" size="32"></div>
-      <div><label for="vit-min">Fica no ar por (minutos)</label><input id="vit-min" type="number" min="5" max="10080" value="120"></div>
-    </div>
-    <label><input type="checkbox" id="vit-rep" checked> Mostrar cada imagem uma vez (cópias do mesmo ID do MPCFill ficam de fora)</label>
-    <p class="suave"><span id="vit-conta"></span> <button class="peq" id="vit-todas">Marcar todas</button><button class="peq" id="vit-nenhuma">Nenhuma</button></p>
-    <div id="vit-lista" class="vit-lista"></div>
-    <button class="acao" id="vit-publicar" disabled>Publicar</button><span id="vit-motivo" class="suave"></span>
-    <div id="vit-conf"></div>
-  </div>
-  <div id="vit-no-ar"></div>
-</details>
-<details id="sep-det" class="conf">
-  <summary>Separar pedido de grupo (por XML, cor e ordem alfabética): <span class="suave">só para olhar na tela</span></summary>
-  <p class="suave">Um bloco para cada pedido (XML, lista ou decklist) já trazido na etapa 1; dentro dele as cartas por cor (branco, azul, preto, vermelho, verde, multicolor, incolor, terrenos) e em ordem alfabética. Se a pasta do pedido já estiver escolhida na etapa 4, mostra a imagem e o nome do arquivo de cada carta e avisa as que não têm arquivo; a cor vem do Scryfall. O verso de dupla-face aparece junto da frente.</p>
-  <label><input type="checkbox" id="sep-mini" checked> Mostrar miniaturas</label>
-  <button class="acao sec" id="sep-ler">Atualizar</button> <span id="sep-estado" class="suave"></span> <span id="sep-pasta"></span>
-  <div id="sep-corpo"></div>
 </details>
 <nav role="tablist" id="passos">
   <button role="tab" data-aba="entrada" aria-selected="true"><b>1</b> Entrada</button>
@@ -214,10 +186,9 @@
 <script src="qrcode.min.js"></script>
 <script src="drive.js"></script>
 <script src="app.js"></script>
+<script src="xml_mpc.js"></script>
 <script src="lista.js"></script>
-<script src="vitrine_lib.js"></script>
 <script src="pedido.js"></script>
-<script src="separar.js"></script>
-<script src="vitrine_pub.js"></script>
+
 </body>
 </html>

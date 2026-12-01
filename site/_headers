@@ -7,3 +7,7 @@
 /vit/vitrine
   X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: no-store
+/separar
+  X-Robots-Tag: noindex, nofollow, noarchive
+/vitrine-cliente
+  X-Robots-Tag: noindex, nofollow, noarchive
