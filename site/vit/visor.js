@@ -8,6 +8,7 @@ function criarVisor(opts) {
   const itens = opts.itens, linhas = opts.linhas || itens.map((it, k) => ({ ...it, k }));
   if (!opts.linhas) itens.forEach((it, k) => (it.k = k));
   const limpar = [];
+  document.documentElement.classList.toggle("selecionavel", !!opts.selecionavel);
   const ouvir = (alvo, ev, fn, o) => { alvo.addEventListener(ev, fn, o); limpar.push(() => alvo.removeEventListener(ev, fn, o)); };
   const velho = $("#main"), main = velho.cloneNode(false); velho.replaceWith(main);   // sem os ouvintes de um visor anterior
   document.documentElement.classList.remove("rolagem", "travado");
@@ -40,7 +41,7 @@ function imagem(el) {
   const meta = () => { $("#meta").textContent = opts.meta(modo, idx, itens.length, itens[idx] || {}); };
   meta();
   let k = 0;
-  $("#main").innerHTML = `<div class="grid" id="grade">${linhas.map((i) => i.divisor ? `<div class="sep-div" data-cor="${esc(i.cor || "")}"><i style="background:${esc(i.cor || "#888")}"></i>${esc(i.divisor)}</div>` : (k = i.k, `<figure class="gc"><div class="hit" tabindex="0" role="button" aria-label="${esc(i.legenda || "Ver carta")}"><div class="tilt"><div class="img"><img alt="${esc(i.legenda)}" data-k="${k}" decoding="async" draggable="false"><div class="shine"></div><div class="glare"></div></div></div></div>${i.legenda ? `<figcaption>${i.cor ? `<i class="dot" style="background:${esc(i.cor)}"></i>` : ""}${esc(i.legenda)}</figcaption>` : ""}</figure>`)).join("")}</div>`;
+  $("#main").innerHTML = `<div class="grid" id="grade">${linhas.map((i) => i.divisor ? `<div class="sep-div" data-cor="${esc(i.cor || "")}"><i style="background:${esc(i.cor || "#888")}"></i>${esc(i.divisor)}</div>` : (k = i.k, `<figure class="gc${i.sel ? " sel" : ""}"><div class="hit" tabindex="0" role="button"${opts.selecionavel ? ` aria-pressed="${i.sel ? "true" : "false"}"` : ""} aria-label="${esc(i.legenda || "Ver carta")}"><div class="tilt"><div class="img"><img alt="${esc(i.legenda)}" data-k="${k}" decoding="async" draggable="false"><div class="shine"></div><div class="glare"></div>${opts.selecionavel ? `<div class="chk" aria-hidden="true">✓</div>` : ""}</div></div></div>${i.legenda ? `<figcaption>${i.cor ? `<i class="dot" style="background:${esc(i.cor)}"></i>` : ""}${esc(i.legenda)}</figcaption>` : ""}</figure>`)).join("")}</div>`;
   // carrega só o que está perto da tela (centenas de imagens sem travar o Drive)
   const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); imagem(e.target); } }), { rootMargin: "600px" }) : null;
   document.querySelectorAll(".img").forEach((el) => { if (io) io.observe(el); else imagem(el); });
@@ -118,15 +119,23 @@ function imagem(el) {
   ouvir(document, "keydown", (e) => {
     if (modo !== "rolagem" || aberta || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key; if (k === "ArrowDown" || k === "PageDown" || k === "ArrowRight") ir(1); else if (k === "ArrowUp" || k === "PageUp" || k === "ArrowLeft") ir(-1);
-    else if (k === "Home") ir(-N); else if (k === "End") ir(N); else return;
+    else if (k === "Home") ir(-N); else if (k === "End") ir(N);
+    else if (opts.selecionavel && (k === "Enter" || k === " ")) marcar(figuras[idx]); else return;
     e.preventDefault();
   });
   main.addEventListener("click", (e) => {
     const h = e.target.closest(".hit"); if (!h) return; const f = h.closest(".gc");
-    if (modo === "rolagem") { if (!f.classList.contains("cur")) ir(figuras.indexOf(f) - idx); }   // na roleta a carta já está no tamanho cheio: sem popup; clicar na vizinha só a traz para o centro
-    else abrir(f);
+    if (modo === "rolagem") { if (!f.classList.contains("cur")) ir(figuras.indexOf(f) - idx); else if (opts.selecionavel) marcar(f); }   // na roleta a carta já está no tamanho cheio: sem popup; clicar na vizinha só a traz para o centro
+    else if (opts.selecionavel) marcar(f); else abrir(f);
   });
-  main.addEventListener("keydown", (e) => { if (modo === "grade" && (e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("hit")) { e.preventDefault(); abrir(e.target.closest(".gc")); } });
+  // seleção (Separar pedido de grupo): clicar, Enter ou Espaço marca/desmarca em vez de ampliar
+  function marcar(f) {
+    const it = itens[+f.querySelector("img").dataset.k];
+    it.sel = !it.sel; f.classList.toggle("sel", it.sel);
+    f.querySelector(".hit").setAttribute("aria-pressed", String(it.sel));
+    if (opts.aoSelecionar) opts.aoSelecionar(it, it.sel);
+  }
+  main.addEventListener("keydown", (e) => { if (modo === "grade" && (e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("hit")) { e.preventDefault(); const f = e.target.closest(".gc"); if (opts.selecionavel) marcar(f); else abrir(f); } });
   const trocar = (m) => {
     if (m === modo) return; soltar();
     if (m === "rolagem") {   // começa pela carta da fileira mais perto do centro da tela (a mais à esquerda, em empate)

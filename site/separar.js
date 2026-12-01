@@ -33,7 +33,7 @@ const Separar = (() => {
       const itens = new Map(); let semArquivo = 0;
       for (const c of frentes) {
         const chave = c.id ? "id:" + c.id : chaveCarta(c);
-        const e = itens.get(chave) || { nome: limparNome(c.nome), id: c.id || "", chave: chaveCarta(c), qtd: 0, versos: new Set(), pendente: !!c.pendente };
+        const e = itens.get(chave) || { uid: chave, nome: limparNome(c.nome), id: c.id || "", chave: chaveCarta(c), qtd: 0, versos: new Set(), pendente: !!c.pendente };
         e.qtd++;
         for (const v of porSlot.get(c.slot) || []) e.versos.add(v);
         itens.set(chave, e);
@@ -45,7 +45,7 @@ const Separar = (() => {
         const g = grupos.get(cor) || { cor, rotulo: COR_ROTULO[cor], itens: [], total: 0 };
         const arq = arquivos && e.id ? arquivos.get(e.id) || null : null;
         if (arquivos && e.id && !arq) semArquivo += e.qtd;
-        g.itens.push({ nome: e.nome, id: e.id, qtd: e.qtd, img: i.img || "", versos: [...e.versos], pendente: e.pendente, arquivo: arq });
+        g.itens.push({ uid: e.uid, nome: e.nome, id: e.id, qtd: e.qtd, img: i.img || "", versos: [...e.versos], pendente: e.pendente, arquivo: arq });
         g.total += e.qtd;
         grupos.set(cor, g);
       }

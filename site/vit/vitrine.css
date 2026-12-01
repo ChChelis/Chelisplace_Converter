@@ -82,3 +82,12 @@ html.travado,html.travado body{overflow:hidden}
 .barra-visor{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .barra-visor select,.barra-visor .voltar{font:inherit;color:var(--fg);background:rgba(16,19,26,.7);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
 .barra-visor .seg{margin-left:0}
+
+/* seleção (Separar pedido de grupo) */
+.gc.sel .img{box-shadow:0 0 0 3px var(--accent),0 14px 30px -14px #000d}.gc.sel .img img{filter:brightness(.5)}.gc.sel figcaption{color:var(--accent)}
+.chk{position:absolute;right:8%;top:6%;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#1b1200;font:800 20px/34px var(--f-disp);text-align:center;transform:scale(0);transition:transform .25s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:2}
+.gc.sel .chk{transform:scale(1)}
+.rolagem .gc.sel .chk{width:48px;height:48px;font-size:28px;line-height:48px}
+.sel-pill{font:600 13px var(--f-mono);color:var(--fg);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:linear-gradient(90deg,#f2b84b55 var(--pct,0%),rgba(16,19,26,.7) var(--pct,0%))}
+.sel-pill.completo{border-color:var(--accent);color:var(--accent)}
+html.selecionavel .hit,html.selecionavel .pop .hit{cursor:pointer}
