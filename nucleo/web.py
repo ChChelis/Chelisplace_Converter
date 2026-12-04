@@ -10,7 +10,11 @@ def orcar(frentes, versos, modo, precos=None):
 
 
 def orcamento_padrao():
-    return json.dumps({m: orcamento.padrao(m) for m in orcamento.TABELAS})
+    return json.dumps({m: orcamento.padrao(m) for m in (*orcamento.TABELAS, orcamento.MODO_FOLHA_A4)})
+
+
+def orcar_misto(grupos):
+    return json.dumps(orcamento.calcular_misto(grupos))
 
 
 def checar(pasta, xml_path, faltantes_path=None, ignorar=None):

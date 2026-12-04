@@ -16,7 +16,10 @@ def _n(x):
 
 def raciocinio(r, p, slots, descontos, pago, partes=None, modo="normal", precos=None):
     """Linhas (confidenciais) que explicam o preço: divisão em kits, descontos possíveis e custo."""
-    L = ["Como o valor foi calculado", f"\t- {slots} slots = {r['paginas']} páginas"]
+    a4 = r.get("formato") == "A4"
+    L = ["Como o valor foi calculado", f"\t- {slots} slots = {r['paginas']} " + ("folhas A4 (8 slots cada)" if a4 else "páginas")]
+    if a4:
+        L.append(f"\t- {r['paginas']} folha(s) A4 × {_n(r['folha_preco']) if r.get('folha_preco') is not None else '?'} (cada folha é cobrada inteira) = {_n(r['pago'])}")
     for u in r["usados"]:
         L.append(f"\t- {u['qtd']} × kit de {u['slots']} slots ({_n(u['qtd'] * u['slots'] / orcamento.SLOTS_POR_PAGINA)} pág.) = {_n(u['qtd'] * u['preco'])}")
     kf = r.get("kit_final")
@@ -91,7 +94,7 @@ def gerar(cliente, telefone, fontes, alteracoes, conclusao, modo, precos, chave_
     L += [f"### Valor do pedido: {_n(pago)} reais", "#### Confidencial", f"Pago = {_n(pago)}"]
     partes = [(f["titulo"], len(f.get("frentes", [])) + len(f.get("versos", []))) for f in fontes]
     L += raciocinio(r, p, n_orc, descontos, pago, partes if slots_orc is None or slots_orc == slots else None, modo, precos)
-    L += ["Custo", f"\t- Impressão: {imp}", f"\t- Colagem: {r['paginas']} páginas x {orcamento.SLOTS_POR_PAGINA} adesivos x{_n(col)} = {_n(r['colagem'])}",
+    L += ["Custo", f"\t- Impressão: {imp}", f"\t- Colagem: {r['paginas']} {'folhas A4' if r.get('formato') == 'A4' else 'páginas'} x {r.get('slots_por_pagina', orcamento.SLOTS_POR_PAGINA)} adesivos x{_n(col)} = {_n(r['colagem'])}",
           "\t- Bulk: 0", f"\t- Lucro: {_n(pago)}-{_n(r['impressao'])}-{_n(r['colagem'])} = {_n(lucro)}",
           "### Pix", chave_pix]
     return "\n".join(L) + "\n", r

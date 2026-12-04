@@ -96,7 +96,7 @@ const totais = () => ({
 function atualizarResumo() {
   const t = totais();
   $("#resumo").innerHTML = pedido.fontes.length
-    ? `<span><b>${t.frentes}</b> frentes</span><span><b>${t.versos}</b> versos</span><span><b>${t.frentes + t.versos}</b> slots</span><span><b>${Math.ceil((t.frentes + t.versos) / 18)}</b> páginas</span>`
+    ? `<span><b>${t.frentes}</b> frentes</span><span><b>${t.versos}</b> versos</span><span><b>${t.frentes + t.versos}</b> slots</span><span><b>${Math.ceil((t.frentes + t.versos) / slotsPorFolha())}</b> ${ehA4($("#o-modo").value) ? "folhas A4" : "páginas"}</span>`
     : `<span>Nenhum pedido carregado ainda.</span>`;
 }
 $("#e-lista-add").onclick = () => {
@@ -136,7 +136,7 @@ async function carregarPrecos() {
   await pronto;
   pedido.padrao = await chamar("orcamento_padrao");
   const salvo = lerJson("precos", {});
-  pedido.precos = { normal: { ...pedido.padrao.normal, ...(salvo.normal || {}) }, foil: { ...pedido.padrao.foil, ...(salvo.foil || {}) } };
+  pedido.precos = { normal: { ...pedido.padrao.normal, ...(salvo.normal || {}) }, foil: { ...pedido.padrao.foil, ...(salvo.foil || {}) }, foil_a4: { ...pedido.padrao.foil_a4, ...(salvo.foil_a4 || {}) } };
   for (const m of ["normal", "foil"]) {  // quem tem um kit de até 18 slots quer o resto como kit fechado, a menos que já tenha escolhido
     const q = pedido.precos[m];
     if (q.resto_em_kit === undefined) q.resto_em_kit = !!menorKit(q) && menorKit(q).slots <= 18;
@@ -157,8 +157,20 @@ function precosEfetivos(modo) {
   if (p.avulso_auto === true && k) p.avulso = k.preco / k.slots;  // avulso = preço do menor kit ÷ slots dele
   return p;
 }
+const ehA4 = (modo) => modo === "foil_a4";
+const slotsPorFolha = (modo = $("#o-modo").value) => (ehA4(modo) ? 8 : 18);   // folha A4: 4x2 cartas; A3: 3x6 (confere com nucleo/formatos.py)
+function desenharPrecosA4(p) {   // folha A4: sem kits por enquanto; o preço da folha e o custo de impressão começam vazios até a gráfica passar os valores
+  $("#o-kits").innerHTML = ""; $("#o-kit-add").hidden = true;
+  const campo = (id, rot, v, dica) => `<div><label>${rot}</label><input type="number" min="0" step="0.01" data-pa4="${id}" value="${v ?? ""}" placeholder="${dica}"></div>`;
+  $("#o-campos").innerHTML = campo("folha_preco", "Valor cobrado do cliente por folha A4 (R$; a folha é cobrada inteira, mesmo incompleta)", p.folha_preco, "ainda sem valor") +
+    campo("impressao_folha", "Custo de impressão por folha A4 (R$; só para você)", p.impressao_folha, "ainda sem valor") +
+    `<div><label>Colagem por adesivo (R$; paga pela folha inteira de 8)</label><input type="number" min="0" step="0.0001" data-pa4="colagem" value="${p.colagem}"></div>`;
+  $("#o-campos").querySelectorAll("input[data-pa4]").forEach((el) => (el.oninput = () => { p[el.dataset.pa4] = el.value === "" ? (el.dataset.pa4 === "colagem" ? 0 : null) : +el.value; salvarPrecos(); orcar(); }));
+}
 function desenharPrecos() {
   const modo = $("#o-modo").value, p = pedido.precos[modo];
+  $("#o-kit-add").hidden = false;
+  if (ehA4(modo)) return desenharPrecosA4(p);
   $("#o-kits").innerHTML = `<tr><th>Kit (slots)</th><th>Preço (R$)</th><th class="suave">Equivale a</th><th class="suave">Neste pedido</th><th></th></tr>` + p.kits.map((k, i) =>
     `<tr><td><input type="number" min="1" data-k="${i}" data-c="slots" value="${k.slots}"></td><td><input type="number" min="0" step="0.01" data-k="${i}" data-c="preco" value="${k.preco}"></td>
      <td class="suave" id="o-eq-${i}"></td><td id="o-uso-${i}"></td><td><button class="peq" data-krm="${i}">Remover</button></td></tr>`).join("") + `<tr><td colspan="5" class="suave" id="o-uso-resto"></td></tr>`;
@@ -190,15 +202,17 @@ async function orcar() {
   if (!pagoEditado) $("#o-pago").value = r.pago;  // o valor cobrado começa igual ao calculado
   const pago = valorFinal();
   // divisão automática: primeiro os kits maiores, depois os menores; o que sobra vira um kit final, cobrado pelo preço avulso
-  const contas = [...r.usados.map((u) => `${u.qtd} × kit de ${u.slots} slots (${u.qtd * u.slots / 18} pág.) = ${reais(u.qtd * u.preco)}`),
+  const a4 = r.formato === "A4";
+  const contas = a4 ? [`${r.paginas} folha(s) A4 × ${r.folha_preco == null ? "?" : reais(r.folha_preco)} = ${reais(r.pago)}`] : [...r.usados.map((u) => `${u.qtd} × kit de ${u.slots} slots (${u.qtd * u.slots / 18} pág.) = ${reais(u.qtd * u.preco)}`),
     ...(r.kit_final ? [r.kit_final.kit
       ? `${r.kit_final.qtd} × kit final de ${r.kit_final.kit} slots (sobraram ${r.kit_final.slots}) = ${reais(r.kit_final.preco)}`
       : `${r.kit_final.slots} slots avulsos × R$ ${fmt(pr.avulso)} = ${reais(r.kit_final.preco)}`] : [])];
   $("#o-tabela").innerHTML = [
-    ["Slots (frentes + versos)", r.slots], ["Páginas A3", r.paginas],
+    ["Slots (frentes + versos)", r.slots], [a4 ? "Folhas A4 (8 slots cada)" : "Páginas A3", r.paginas],
+    ...((r.faltam_precos || []).length ? [["Falta preencher", `<span class="alerta">${r.faltam_precos.map((k) => ({ folha_preco: "valor da folha A4", impressao_folha: "custo de impressão da folha A4" }[k] || k)).join(" e ")} (na tabela de preços acima)</span>`]] : []),
     ["Como o valor foi calculado", contas.length ? contas.join("<br>") + `<br><span class="suave">total: ${reais(r.pago)}</span>` : "—"],
     ["Valor cobrado do cliente" + (pago !== r.pago ? " (combinado)" : ""), `<b>${reais(pago)}</b>`],
-    [`<span class="aviso">Só para você</span> · impressão`, reais(r.impressao)], [`Colagem <span class="suave">(${r.paginas} págs × 18 adesivos)</span>`, reais(r.colagem)], ["Lucro", reais(pago - r.impressao - r.colagem)],
+    [`<span class="aviso">Só para você</span> · impressão`, reais(r.impressao)], [`Colagem <span class="suave">(${r.paginas} ${a4 ? "folhas × 8" : "págs × 18"} adesivos)</span>`, reais(r.colagem)], ["Lucro", reais(pago - r.impressao - r.colagem)],
   ].map(([k, v]) => `<tr><td>${k}</td><td class="n">${v}</td></tr>`).join("");
   preencherUso(r, pr);
   desenharDescontos(r);
@@ -1161,7 +1175,7 @@ $("#t-criar").onclick = async () => {
   if (!ultimoOrc || !(valorFinal() > 0)) { av.textContent = " Faça o orçamento antes (valor cobrado e slots)."; return; }
   const slots = ultimoOrc.slots, alts = pedido.alteracoes.filter((a) => a.titulo.trim() && a.itens.some((i) => i.texto.trim())).map((a) => ({ titulo: a.titulo.trim(), itens: a.itens.map((i) => i.texto.trim()).filter(Boolean) }));  // o Worker põe o resumo na descrição e o texto inteiro em comentários
   const corpo = {
-    cliente: $("#f-cliente").value.trim(), nomeCliente: $("#f-nome-cliente").value.trim(), telefone: $("#f-tel").value.trim(), slots, paginas: Math.ceil(slots / 18), valor: valorFinal(),
+    cliente: $("#f-cliente").value.trim(), nomeCliente: $("#f-nome-cliente").value.trim(), telefone: $("#f-tel").value.trim(), slots, paginas: ultimoOrc.paginas, adesivos: ultimoOrc.adesivos || ultimoOrc.paginas * 18, valor: valorFinal(),
     pastaUrl: sessao.pasta && sessao.pasta.drive ? `https://drive.google.com/drive/folders/${sessao.pasta.drive.id}` : "",
     alteracoes: alts, cardId: pedido.cardId || undefined,
   };

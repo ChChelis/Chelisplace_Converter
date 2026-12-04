@@ -1,5 +1,5 @@
 // Lógica pura dos avisos (sem rede): leitura de cards, resumo, mensagens, links.
-import { prazoFinal, atrasado, somarUtil, fimDiaUtil, alinharLoja, minutosColagem, inicioJanela, COLADOR, COLADOR_COM_DOMINGO, COLADORES, EXPEDIENTE, chaveDia, chaveProximoDiaUtil } from "./prazos.js";
+import { prazoFinal, atrasado, somarUtil, fimDiaUtil, alinharLoja, minutosColagem, minutosColagemAdesivos, inicioJanela, COLADOR, COLADOR_COM_DOMINGO, COLADORES, EXPEDIENTE, chaveDia, chaveProximoDiaUtil } from "./prazos.js";
 import { feriadosNacionais } from "./feriados.js";
 export { feriadosNacionais };
 
@@ -35,13 +35,15 @@ export function lerCard(card) {
     return m ? Date.UTC(+m[3], +m[2] - 1, +m[1], (+m[4] || 0) + 3, +m[5] || 0) : null; // hora de Brasília -> UTC
   };
   const paginas = parseInt(linha("Páginas"), 10) || 0;
+  const adesivos = parseInt(linha("Adesivos a colar"), 10) || 0;   // pedido com folhas A3 (18) e A4 (8): soma dos slots das folhas; sem ele vale páginas x 18
   const entrouEm = dataBR(linha("Entrou na coluna"));
   const prazoManual = dataBR(linha("Prazo"));
   const confirmadaEm = dataBR(linha("Entrada confirmada em"));
   return {
     id: card.id, pos: Number(card.pos) || 0,   // posição na coluna do Trello (ordem da lista, de cima para baixo)
-    entrouEm, prazoManual, confirmadaEm, paginas,
-    slotsPrazo: paginas ? paginas * 18 : slots, // Colagem conta pela página inteira (páginas x 18)
+    entrouEm, prazoManual, confirmadaEm, paginas, adesivos,
+    slotsPrazo: adesivos || (paginas ? paginas * 18 : slots), // Colagem conta pela página inteira (páginas x 18; no A4, 8 por folha)
+    colagemMin: adesivos ? minutosColagemAdesivos(adesivos) : null, // com o campo novo o tempo é proporcional aos adesivos; sem ele vale a regra de sempre
     previsao: (desc.match(RE_PREVISAO) || [""])[0].trim(), // linha de prazo/previsão da etapa atual, se houver
     previsaoMs: dataBR(((desc.match(RE_PREVISAO) || [""])[0].split(":").slice(1).join(":")).trim()),
     previsaoDomMs: dataBR(((desc.match(RE_PREVISAO) || [""])[0].match(/com domingo:\s*(\d[^)]*)\)/) || [, ""])[1].trim()),   // 2ª conta da Colagem (se o colador trabalhar no domingo)
@@ -59,7 +61,7 @@ export function lerCard(card) {
 export function prazoDe(coluna, entradaMs, info, fila) {
   if (info.prazoManual && info.entrouEm && info.entrouEm === entradaMs) return info.prazoManual;
   if (fila && norm(coluna).includes("colagem") && fila.has(info.id)) return fila.get(info.id);
-  return prazoFinal(coluna, entradaMs, info.slotsPrazo ?? info.slots);
+  return prazoFinal(coluna, entradaMs, info.slotsPrazo ?? info.slots, info.colagemMin);
 }
 
 // Episódios passados na Colagem, vistos no histórico do quadro: {id, entrou, saiu}. Quem já saiu (finalizado) ocupou o colador até a hora em que saiu, então o pedido
@@ -92,7 +94,7 @@ export function prazosColagem(cards, entradas, coladores = COLADORES, janela = C
     const k = livres.indexOf(Math.min(...livres));
     if (saiu) { livres[k] = Math.max(livres[k], saiu); continue; }   // já terminou: o colador ficou ocupado até aqui
     const manual = info.prazoManual && info.entrouEm && info.entrouEm === ent;
-    const prazo = manual ? info.prazoManual : somarUtil(Math.max(ent, livres[k]), minutosColagem(info.slotsPrazo ?? info.slots), janela);
+    const prazo = manual ? info.prazoManual : somarUtil(Math.max(ent, livres[k]), info.colagemMin ?? minutosColagem(info.slotsPrazo ?? info.slots), janela);
     saida.set(info.id, prazo); livres[k] = Math.max(livres[k], prazo);
   }
   return saida;
@@ -136,7 +138,7 @@ export function linhaPrevisao(coluna, entradaMs, info, agoraMs, irmaos = []) {
   if (n.includes("colagem")) {
     // sempre duas contas: sem domingo (colador de segunda a sábado) e com domingo (folga facultativa); cada uma segue a fila dos cards que já estão na coluna
     const ocupadoAte = (campo) => { const ps = irmaos.map((c) => lerCard(c)).filter((i) => i.id !== info.id).map((i) => i[campo] || i.previsaoMs || 0).sort((a, b) => b - a); return ps.length >= COLADORES ? ps[COLADORES - 1] : 0; };
-    const min = minutosColagem(slots);
+    const min = info.colagemMin ?? minutosColagem(slots);
     return linhaColagem(somarUtil(Math.max(entradaMs, ocupadoAte("previsaoMs")), min, COLADOR), somarUtil(Math.max(entradaMs, ocupadoAte("previsaoDomMs")), min, COLADOR_COM_DOMINGO));
   }
   return null;
@@ -222,7 +224,7 @@ export function mensagemCliente(tipo, cards, agoraMs) {
   const nome = infos[0].nomeCliente;
   let t = `Olá ${nome}! Tudo joia? Seu pedido acabou de ${ACAO[tipo]}. O conteúdo é:\n\n${infos.map((i) => `* ${i.itemPedido}`).join("\n")}\n\n`;
   if (tipo === "retirada") {
-    const paginas = infos.reduce((n, i) => n + (i.paginas || Math.max(1, Math.ceil(i.slots / 18))), 0), min = paginas * 30;   // meia hora por página (3h a cada kit de 6 páginas), sem arredondar
+    const paginas = infos.reduce((n, i) => n + (i.paginas || Math.max(1, Math.ceil(i.slots / 18))), 0), min = infos.reduce((n, i) => n + (i.colagemMin ?? 30 * (i.paginas || Math.max(1, Math.ceil(i.slots / 18)))), 0);   // meia hora por página (3h a cada kit de 6 páginas), sem arredondar
     const abre = COLADOR.seg[0].ini, fecha = COLADOR.seg.at(-1).fim, h = (m) => `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, "0") : ""}`;   // janela fixa diária do colador (10h–23h)
     t += `Começando na próxima janela apta, entre ${h(abre)} e ${h(fecha)}, seu pedido precisa de ${fmtHoras(min)} horas para ser finalizado por um de nossos colaboradores. Te dou mais notícias assim que terminarmos!`;
   } else if (tipo === "grafica") {
@@ -317,7 +319,7 @@ export function previsaoFila({ listas, cards, entradas, agoraMs, filtro = "", ep
     else if (ret.has(c.idList)) { origem = "retirada"; ent = Math.max(ent0, agoraMs); }
     else if (gra.has(c.idList)) { origem = "grafica"; entra = info.previsaoMs || pegadaGrafica(ent0, info, agoraMs); ent = Math.max(entra, agoraMs); }
     else continue;
-    const paginas = info.paginas || Math.max(1, Math.ceil(info.slots / 18)), min = minutosColagem(info.slotsPrazo ?? info.slots);
+    const paginas = info.paginas || Math.max(1, Math.ceil(info.slots / 18)), min = info.colagemMin ?? minutosColagem(info.slotsPrazo ?? info.slots);
     itens.push({ info, origem, ent, min, paginas });
   }
   // empate de entrada (ex.: a Retirada inteira entra "agora"): vale a ordem da lista do Trello (de cima para baixo)
@@ -364,7 +366,7 @@ export function previsaoFila({ listas, cards, entradas, agoraMs, filtro = "", ep
 
 // Valor da colagem (custo pago ao colador): páginas x 18 x R$ 0,13, arredondado (mesma regra do orçamento).
 export const COLAGEM_POR_SLOT = 0.13;
-export const valorColagem = (info) => (info.slots ? Math.round((info.paginas || Math.ceil(info.slots / 18)) * 18 * COLAGEM_POR_SLOT) : 0); // sem adesivos (ex.: caixas), sem colagem
+export const valorColagem = (info) => (info.slots ? Math.round((info.adesivos || (info.paginas || Math.ceil(info.slots / 18)) * 18) * COLAGEM_POR_SLOT) : 0); // sem adesivos (ex.: caixas), sem colagem
 
 // Descrição do card para os avisos: sem as linhas de controle do Worker, o telefone nem o valor cobrado; com valor de colagem e a linha da etapa.
 export function descricaoParaAviso(desc, linha) {
@@ -429,6 +431,7 @@ export function montarCard(b) {
     `Telefone: ${txt(b.telefone, 40)}`,
     `Slots: ${slots}`,
     `Páginas: ${paginas}`,
+    ...(Math.round(num(b.adesivos)) > 0 ? [`Adesivos a colar: ${Math.round(num(b.adesivos))}`] : []),
     `Valor cobrado: R$ ${valor.toFixed(2).replace(".", ",")}`,
   ];
   if (b.entrouEm) {

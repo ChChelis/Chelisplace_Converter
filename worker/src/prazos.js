@@ -77,23 +77,25 @@ export function alinharLoja(ms) {
 
 // Minutos de colagem: meia hora por página inteira de 18 (3 h por kit de 6 páginas), sem arredondar para o kit; o mesmo número que a mensagem ao cliente informa.
 export const minutosColagem = (slots) => 30 * Math.max(1, Math.ceil(slots / 18));
+// Pedido com folhas de formatos diferentes (A3 de 18, A4 de 8): o tempo por adesivo é o mesmo (meia hora a cada 18), então 8 adesivos = 13 min.
+export const minutosColagemAdesivos = (adesivos) => Math.round(30 * adesivos / 18);
 
 // Primeiro instante em que o colador pode trabalhar a partir de `ms` (dentro da janela, em dia de trabalho da janela).
 export function inicioJanela(ms, janela = COLADOR) { return somarUtil(ms, 1, janela) - MIN; }
 
 // Prazo por coluna. Gráfica: 3 dias úteis (entrada = dia 1) até 18h. Colagem: tamanho do pedido, janela do colador.
-export function regraDaColuna(nome, slots = 0) {
+export function regraDaColuna(nome, slots = 0, minColagem = null) {
   const n = nome.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   if (n.includes("novo")) return { min: 7 * 60, janela: EXPEDIENTE };
   if (n.includes("montagem")) return { min: 7 * 60, janela: EXPEDIENTE };
   if (n.includes("grafica")) return { dias: 3 };
   if (n.includes("retirada")) return { min: 7 * 60, janela: EXPEDIENTE };
-  if (n.includes("colagem")) return { min: minutosColagem(slots), janela: COLADOR };
+  if (n.includes("colagem")) return { min: minColagem ?? minutosColagem(slots), janela: COLADOR };
   return null; // Pronto para entrega, Finalizado: sem prazo
 }
 
-export function prazoFinal(coluna, entradaMs, slots = 0) {
-  const r = regraDaColuna(coluna, slots);
+export function prazoFinal(coluna, entradaMs, slots = 0, minColagem = null) {
+  const r = regraDaColuna(coluna, slots, minColagem);
   if (!r) return null;
   if (r.dias) return fimDiaUtil(entradaMs, r.dias, GRAFICA.fim);
   return somarUtil(entradaMs, r.min, r.janela);
