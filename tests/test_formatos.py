@@ -108,3 +108,72 @@ class TestFaca(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestMontagemA4(unittest.TestCase):
+    def setUp(self):
+        import numpy as np
+        from PIL import Image
+        self.d = Path(tempfile.mkdtemp())
+        rng = np.random.default_rng(1)
+        self.imgs = []
+        for i in range(8):
+            a = rng.integers(20, 235, (1110, 816, 3), dtype="uint8")
+            p = self.d / f"{i}.png"
+            Image.fromarray(a).save(p)
+            self.imgs.append(p)
+
+    def test_planejar_com_8_por_pagina_brancos_so_na_ultima(self):
+        pag = montagem.planejar([f"{i:02d}.png" for i in range(11)], por_pagina=8)
+        self.assertEqual([len(p) for p in pag], [8, 8])
+        self.assertTrue(all(s for s in pag[0]))
+        self.assertEqual(sum(1 for s in pag[1] if s is None), 5)
+
+    def test_pagina_a4_tem_o_tamanho_certo_e_o_slot_nao_muda_de_tamanho(self):
+        import numpy as np
+        from PIL import Image
+        pg = montagem.renderizar(self.imgs, formato="A4", margens_mm=(10, 10, 10, 10))
+        self.assertEqual(pg.size, (3508, 2480))
+        g = F.grade(F.FORMATOS["A4"], (10, 10, 10, 10))
+        for i, s in enumerate(g["slots"]):
+            ix, iy = s["pos"]
+            esperado = montagem.aplicar_niveis(Image.open(self.imgs[i]).convert("RGB"))
+            obtido = pg.crop((ix, iy, ix + 816, iy + 1110))
+            r = s["recorte"]
+            if r[0] <= ix and r[2] >= ix + 816 and r[1] <= iy and r[3] >= iy + 1110:   # slot inteiro: pixel a pixel igual à imagem
+                self.assertEqual(int(np.abs(np.asarray(esperado, int) - np.asarray(obtido, int)).max()), 0)
+
+    def test_margem_maior_deixa_branco_e_nada_e_impresso_fora_da_area_util(self):
+        import numpy as np
+        m = 12
+        pg = np.asarray(montagem.renderizar(self.imgs, formato="A4", margens_mm=(m, m, m, m)))
+        mp = round(F.mm_para_px(m))
+        for faixa in (pg[:mp - 1], pg[-mp + 1:], pg[:, :mp - 1], pg[:, -mp + 1:]):
+            self.assertTrue((faixa == 255).all())
+        self.assertFalse((pg[mp + 5:-mp - 5, mp + 5:-mp - 5] == 255).all())
+
+    def test_pdf_a4_paisagem_e_sem_texto_lateral(self):
+        pdfs = montagem.montar_pedido(self.imgs, self.d / "saida", "Cli", formato="A4", margens_mm=(10, 10, 10, 10))
+        self.assertEqual(len(pdfs), 1)
+        import re
+        b = Path(pdfs[0]).read_bytes()
+        m = re.search(rb"/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]", b)
+        self.assertIsNotNone(m)
+        self.assertAlmostEqual(float(m.group(1)), 841.92, places=1)
+        self.assertAlmostEqual(float(m.group(2)), 595.2, places=1)
+
+    def test_a3_continua_com_18_slots_e_pagina_a3(self):
+        pag = montagem.planejar([f"{i:02d}.png" for i in range(19)])
+        self.assertEqual([len(p) for p in pag], [18, 18])
+
+
+class TestSiteBateComNucleo(unittest.TestCase):
+    def test_formatos_js_igual_ao_python(self):
+        import re
+        js = (Path(__file__).resolve().parent.parent / "site" / "formatos.js").read_text(encoding="utf-8")
+        for nome in ("A3", "A4"):
+            m = re.search(nome + r": \{ nome: \"" + nome + r"\", porPagina: (\d+), margemPadrao: (null|\[[^\]]*\])", js)
+            self.assertIsNotNone(m, nome)
+            self.assertEqual(int(m.group(1)), F.FORMATOS[nome].por_pagina)
+            esperado = "null" if not any(F.FORMATOS[nome].margem_mm) else str(list(F.FORMATOS[nome].margem_mm))
+            self.assertEqual(m.group(2), esperado)

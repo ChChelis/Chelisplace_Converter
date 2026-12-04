@@ -158,7 +158,7 @@
 
 <section id="montagem" hidden>
   <h2>Montagem das páginas</h2>
-  <p class="suave">Imagens soltas na pasta formam o pedido; a subpasta <b>pares</b> vai para os últimos slots (na ordem do XML). Cada página é um PDF A3 com 18 cartas.</p>
+  <p class="suave">Imagens soltas na pasta formam o pedido; a subpasta <b>pares</b> vai para os últimos slots (na ordem do XML). Cada página é um PDF: <b>A3 com 18 cartas</b> ou <b>A4 com 8 cartas</b> (folha foil).</p>
   <p id="m-resumo"></p>
   <div id="m-plano"></div>
   <div id="m-sg-host"></div>
@@ -173,7 +173,20 @@
     <label for="m-xml">XML do pedido</label>
     <input id="m-xml" type="file" accept=".xml"> <span id="m-xml-nome" class="suave"></span>
   </details>
-  <label for="m-cliente">Nome do cliente (aparece na lateral da página)</label>
+  <div class="conf" id="m-formato">
+    <label for="m-fmt">Formato da folha</label>
+    <select id="m-fmt"><option value="A3">A3 · 18 cartas por página</option><option value="A4">A4 · 8 cartas por página (foil)</option></select>
+    <div id="m-a4" hidden>
+      <p class="suave">Margem da folha A4, em mm (a impressora não imprime ali; o tamanho das cartas nunca muda: o que não couber fica branco e a página avisa). Fica salvo neste navegador.</p>
+      <label>Cima <input class="m-marg" type="text" inputmode="decimal" size="4" data-i="0"></label>
+      <label>Baixo <input class="m-marg" type="text" inputmode="decimal" size="4" data-i="1"></label>
+      <label>Esquerda <input class="m-marg" type="text" inputmode="decimal" size="4" data-i="2"></label>
+      <label>Direita <input class="m-marg" type="text" inputmode="decimal" size="4" data-i="3"></label>
+      <button class="peq" id="m-marg-padrao">Voltar ao padrão (10 mm)</button>
+      <div id="m-fmt-aviso"></div>
+    </div>
+  </div>
+  <label for="m-cliente">Nome do cliente (aparece na lateral da página A3; o A4 não leva texto)</label>
   <input id="m-cliente" type="text" placeholder="Cliente">
   <br>
   <button class="acao" id="m-rodar" disabled>Montar PDFs</button>
@@ -185,6 +198,7 @@
 </main>
 <script src="qrcode.min.js"></script>
 <script src="drive.js"></script>
+<script src="formatos.js"></script>
 <script src="app.js"></script>
 <script src="xml_mpc.js"></script>
 <script src="lista.js"></script>

@@ -100,10 +100,14 @@ const acoes = {
     limpar("/w/in");
     return true;
   },
-  async montar_pdfs({ cliente, xml }) {
+  async info_formato({ formato, margens }) {
+    py.globals.set("a", [formato, margens ? py.toPy(margens) : null]);
+    return JSON.parse(py.runPython("web.info_formato(*a)"));
+  },
+  async montar_pdfs({ cliente, xml, formato, margens }) {
     let caminhoXml = null;
     if (xml) { gravar("/w/xml", [["pedido.xml", new Uint8Array(xml)]]); caminhoXml = "/w/xml/pedido.xml"; }
-    py.globals.set("a", ["/w/png", "/w/png_pares", "/w/pdf", cliente, caminhoXml, "/w/png_extras"]);
+    py.globals.set("a", ["/w/png", "/w/png_pares", "/w/pdf", cliente, caminhoXml, "/w/png_extras", formato || "A3", formato === "A4" && margens ? py.toPy(margens) : null]);
     const caminhos = JSON.parse(py.runPython("web.montar(*a)"));
     return caminhos.map((c) => [c.split("/").pop(), py.FS.readFile(c)]);
   },

@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from . import checagem, ficha, ficha_pdf, imagem, montagem, orcamento, pix, xml_mpc
+from . import checagem, ficha, ficha_pdf, formatos, imagem, montagem, orcamento, pix, xml_mpc
 
 
 def orcar(frentes, versos, modo, precos=None):
@@ -55,13 +55,21 @@ def redimensionar_pasta(entrada, saida):
     return feitos
 
 
-def plano(n_raiz, n_pares):
+def plano(n_raiz, n_pares, formato="A3"):
     """Quantas páginas e o progresso de cada uma (para mostrar antes de montar)."""
-    pag = montagem.planejar(["x"] * n_raiz, ["p"] * n_pares)
+    pag = montagem.planejar(["x"] * n_raiz, ["p"] * n_pares, por_pagina=formatos.FORMATOS[formato].por_pagina)
     return json.dumps(dict(paginas=len(pag), progresso=montagem.progresso(pag)))
 
 
-def montar(pasta_raiz, pasta_pares, pasta_saida, cliente, xml_path=None, pasta_extras=None):
+def info_formato(formato, margens_mm=None):
+    """Slots por página, margem usada e avisos de sangria (para a página mostrar antes de montar)."""
+    f = formatos.FORMATOS[formato]
+    g = formatos.grade(f, margens_mm)
+    return json.dumps(dict(por_pagina=f.por_pagina, nivel=g["nivel"], avisos=g["avisos"], margem_padrao_mm=list(f.margem_mm),
+                           retida_mm=list(g["retida_mm"]), natural_mm=list(g["natural_mm"])))
+
+
+def montar(pasta_raiz, pasta_pares, pasta_saida, cliente, xml_path=None, pasta_extras=None, formato="A3", margens_mm=None):
     """Monta os PDFs; devolve os caminhos. Pares vão para os últimos slots, na ordem do XML se ele vier."""
     lista = lambda p: sorted(x for x in Path(p).iterdir() if x.suffix.lower() == ".png") if Path(p).exists() else []
     pares = lista(pasta_pares)
@@ -70,7 +78,7 @@ def montar(pasta_raiz, pasta_pares, pasta_saida, cliente, xml_path=None, pasta_e
         ordem = checagem.ordem_pares(xml_mpc.ler(xml_path), list(por_nome))
         pares = [por_nome[n] for n in ordem] + [p for p in pares if p.name not in ordem]
     extras = lista(pasta_extras) if pasta_extras else []  # a página numera os nomes para fixar a ordem
-    pdfs = montagem.montar_pedido(lista(pasta_raiz), pasta_saida, cliente, pares=pares, extras=extras)
+    pdfs = montagem.montar_pedido(lista(pasta_raiz), pasta_saida, cliente, pares=pares, extras=extras, formato=formato, margens_mm=margens_mm)
     return json.dumps([str(p) for p in pdfs])
 
 

@@ -9,6 +9,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from . import formatos
+
 PAGINA = (3508, 4961)
 COLUNAS, LINHAS = 3, 6
 POR_PAGINA = COLUNAS * LINHAS
@@ -95,8 +97,13 @@ def aplicar_niveis(im, niveis=NIVEIS):
     return im.point(lut * 3)
 
 
-def renderizar(slots, cliente="", progresso_txt="", girar=GIRAR, fonte=None):
-    """slots: 18 itens (caminho da imagem 816x1110 pronta, ou None)."""
+def renderizar(slots, cliente="", progresso_txt="", girar=GIRAR, fonte=None, formato="A3", margens_mm=None):
+    """slots: itens da página (caminho da imagem 816x1110 pronta, ou None). A3: 18 slots como sempre; A4: 8 slots (nucleo/formatos.py).
+
+    Em qualquer formato a imagem do slot NÃO muda de tamanho: no A4 a margem só recorta (fica branco) o que não cabe.
+    """
+    if formato != "A3":
+        return _renderizar_formato(slots, formatos.FORMATOS[formato], margens_mm)
     pagina = Image.new("RGB", PAGINA, "white")
     for i, caminho in enumerate(slots):
         if not caminho:
@@ -112,18 +119,38 @@ def renderizar(slots, cliente="", progresso_txt="", girar=GIRAR, fonte=None):
     return pagina
 
 
+def _renderizar_formato(slots, f, margens_mm):
+    g = formatos.grade(f, margens_mm)
+    pagina = Image.new("RGB", f.pagina, "white")
+    for caminho, s in zip(slots, g["slots"]):
+        if not caminho:
+            continue
+        ix, iy = s["pos"]
+        x0, y0, x1, y1 = (round(v) for v in s["recorte"])
+        with Image.open(caminho) as im:
+            im = im.convert("RGB")
+            if f.girar % 360:
+                im = im.rotate(f.girar, expand=True)
+            x0, y0 = max(x0, ix), max(y0, iy)
+            x1, y1 = min(x1, ix + im.width), min(y1, iy + im.height)
+            if x1 > x0 and y1 > y0:
+                pagina.paste(im.crop((x0 - ix, y0 - iy, x1 - ix, y1 - iy)), (x0, y0))
+    return aplicar_niveis(pagina)  # sem texto lateral no A4 (economiza área de impressão)
+
+
 def exportar_pdf(pagina, destino, qualidade=QUALIDADE_PDF):
-    """PDF A3 (841,9 x 1190,6 pt), JPEG sem subamostragem de cor: é para impressão."""
+    """PDF da página (A3 841,9 x 1190,6 pt; A4 paisagem 841,9 x 595,2 pt), JPEG sem subamostragem de cor: é para impressão."""
     Path(destino).parent.mkdir(parents=True, exist_ok=True)
     pagina.save(destino, "PDF", resolution=300.0, quality=qualidade, subsampling=0)
     return destino
 
 
-def montar_pedido(raiz, pasta_saida, cliente, pares=(), preenchimento=(), extras=(), **kw):
-    paginas = planejar(raiz, pares, preenchimento, extras)
+def montar_pedido(raiz, pasta_saida, cliente, pares=(), preenchimento=(), extras=(), formato="A3", margens_mm=None, **kw):
+    por_pagina = formatos.FORMATOS[formato].por_pagina
+    paginas = planejar(raiz, pares, preenchimento, extras, por_pagina=por_pagina)
     prog = progresso(paginas)
     pdfs = []
     for n, (slots, p) in enumerate(zip(paginas, prog), 1):
-        img = renderizar(slots, cliente, p, **kw)
+        img = renderizar(slots, cliente, p, formato=formato, margens_mm=margens_mm, **kw)
         pdfs.append(exportar_pdf(img, Path(pasta_saida) / f"{n:03d}_{cliente}.pdf"))
     return pdfs
