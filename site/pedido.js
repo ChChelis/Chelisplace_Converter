@@ -1,6 +1,6 @@
 "use strict";
 // Fluxo do pedido: entrada → orçamento → conferência (bot local) → ficha e Pix. Usa as peças de app.js (sessao, chamar, pronto…).
-const pedido = { fontes: [], alteracoes: [], modo: "normal", precos: {}, padrao: null, cardId: null };
+const pedido = { fontes: [], alteracoes: [], modo: "normal", precos: {}, padrao: null, cardId: null, foil: {} };   // foil: { [id da arte]: cópias em foil } (pedido misto)
 const lerJson = (k, pad) => { try { return JSON.parse(guardado.ler(k)) || pad; } catch { return pad; } };
 
 // ---------- entrada ----------
@@ -146,6 +146,7 @@ async function carregarPrecos() {
 }
 const salvarPrecos = () => guardado.gravar("precos", JSON.stringify(pedido.precos));
 function preencherOrcamento() {
+  foilDesenhar();
   const t = totais();
   $("#o-frentes").value = t.frentes; $("#o-versos").value = t.versos;
   $("#o-origem").textContent = pedido.fontes.length ? `Vindo do pedido: ${pedido.fontes.map((f) => f.titulo).join(" + ")}. Pode ajustar os números à mão.` : "Sem pedido carregado: digite as quantidades à mão ou volte à etapa 1.";
@@ -192,27 +193,49 @@ function desenharPrecos() {
 }
 $("#o-kit-add").onclick = () => { pedido.precos[$("#o-modo").value].kits.push({ slots: 18, preco: 30 }); salvarPrecos(); desenharPrecos(); orcar(); };
 $("#o-restaurar").onclick = () => { pedido.precos[$("#o-modo").value] = JSON.parse(JSON.stringify(pedido.padrao[$("#o-modo").value])); salvarPrecos(); desenharPrecos(); orcar(); };
+const foilAtivo = () => Object.keys(foilValido(pedido.fontes, pedido.foil)).length > 0;
+function foilDesenhar() {
+  const cartas = cartasParaFoil(pedido.fontes), busca = semAcento($("#o-foil-busca").value.trim()), marc = foilValido(pedido.fontes, pedido.foil);
+  const n = Object.values(marc).reduce((t, v) => t + v, 0);
+  $("#o-foil-resumo").textContent = n ? `· ${n} carta(s) em foil` : "";
+  if (!cartas.length) { $("#o-foil-lista").innerHTML = `<p class="suave">Nenhuma carta de XML carregada ainda (só cartas com ID do MPCFill podem ser marcadas).</p>`; return; }
+  const vis = cartas.filter((c) => !busca || semAcento(c.nome).includes(busca));
+  $("#o-foil-lista").innerHTML = `<table>` + vis.slice(0, 400).map((c) => `<tr><td>${esc(c.nome)} <span class="suave">× ${c.qtd}</span></td>
+    <td>foil: <input type="number" min="0" max="${c.qtd}" style="width:4.5em" data-foil="${esc(c.id)}" value="${marc[c.id] || 0}"> <button class="peq" data-foil-todas="${esc(c.id)}">todas</button></td></tr>`).join("") + `</table>` + (vis.length > 400 ? `<p class="suave">Mostrando 400 de ${vis.length}: use o filtro.</p>` : "");
+  const mudar = (id, v) => { const novo = { ...pedido.foil, [id]: v }; if (!v) delete novo[id]; pedido.foil = novo; setTimeout(() => { foilDesenhar(); orcar(); }, 0); };   // adia: redesenhar a lista dentro do próprio evento do campo dá erro de blur
+  $("#o-foil-lista").querySelectorAll("[data-foil]").forEach((el) => (el.onchange = () => mudar(el.dataset.foil, Math.max(0, Math.min(+el.max, Math.round(+el.value) || 0)))));
+  $("#o-foil-lista").querySelectorAll("[data-foil-todas]").forEach((b) => (b.onclick = () => mudar(b.dataset.foilTodas, cartas.find((c) => c.id === b.dataset.foilTodas).qtd)));
+}
+$("#o-foil-busca").addEventListener("input", foilDesenhar);
+$("#o-foil-limpar").onclick = () => { pedido.foil = {}; foilDesenhar(); orcar(); };
 let ultimoOrc = null, pagoEditado = false;
 async function orcar() {
   if (!pedido.padrao) return;
   pedido.modo = $("#o-modo").value;
   const pr = precosEfetivos(pedido.modo);
-  ultimoOrc = await chamar("orcar", { frentes: +$("#o-frentes").value || 0, versos: +$("#o-versos").value || 0, modo: pedido.modo, precos: pr });
+  const mix = foilAtivo() ? contarFoil(pedido.fontes, pedido.foil) : null;
+  if (mix) {   // pedido misto: o que não é foil fica normal (A3); o foil vai em folhas A4. Cada grupo com os seus preços; o total soma os dois.
+    const fr = +$("#o-frentes").value || 0, ve = +$("#o-versos").value || 0;
+    const grupos = [{ frentes: Math.max(0, fr - mix.frentes), versos: Math.max(0, ve - mix.versos), modo: "normal", precos: precosEfetivos("normal") },
+                    { frentes: mix.frentes, versos: mix.versos, modo: "foil_a4", precos: precosEfetivos("foil_a4") }];
+    const m = await chamar("orcar_misto", { grupos });
+    ultimoOrc = { ...m, formato: "misto", entradaGrupos: grupos, usados: [], kit_final: null, kits: 0, resto: 0, paginas: m.paginas_a3 + m.paginas_a4 };
+  } else ultimoOrc = await chamar("orcar", { frentes: +$("#o-frentes").value || 0, versos: +$("#o-versos").value || 0, modo: pedido.modo, precos: pr });
   const r = ultimoOrc;
   if (!pagoEditado) $("#o-pago").value = r.pago;  // o valor cobrado começa igual ao calculado
   const pago = valorFinal();
   // divisão automática: primeiro os kits maiores, depois os menores; o que sobra vira um kit final, cobrado pelo preço avulso
-  const a4 = r.formato === "A4";
-  const contas = a4 ? [`${r.paginas} folha(s) A4 × ${r.folha_preco == null ? "?" : reais(r.folha_preco)} = ${reais(r.pago)}`] : [...r.usados.map((u) => `${u.qtd} × kit de ${u.slots} slots (${u.qtd * u.slots / 18} pág.) = ${reais(u.qtd * u.preco)}`),
+  const a4 = r.formato === "A4", misto = r.formato === "misto";
+  const contas = misto ? r.grupos.map((g) => g.formato === "A4" ? `Foil: ${g.slots} slots = ${g.paginas} folha(s) A4 × ${g.folha_preco == null ? "?" : reais(g.folha_preco)} = ${reais(g.pago)}` : `Normal: ${g.slots} slots = ${g.paginas} página(s) A3 = ${reais(g.pago)}`) : a4 ? [`${r.paginas} folha(s) A4 × ${r.folha_preco == null ? "?" : reais(r.folha_preco)} = ${reais(r.pago)}`] : [...r.usados.map((u) => `${u.qtd} × kit de ${u.slots} slots (${u.qtd * u.slots / 18} pág.) = ${reais(u.qtd * u.preco)}`),
     ...(r.kit_final ? [r.kit_final.kit
       ? `${r.kit_final.qtd} × kit final de ${r.kit_final.kit} slots (sobraram ${r.kit_final.slots}) = ${reais(r.kit_final.preco)}`
       : `${r.kit_final.slots} slots avulsos × R$ ${fmt(pr.avulso)} = ${reais(r.kit_final.preco)}`] : [])];
   $("#o-tabela").innerHTML = [
-    ["Slots (frentes + versos)", r.slots], [a4 ? "Folhas A4 (8 slots cada)" : "Páginas A3", r.paginas],
+    ["Slots (frentes + versos)", r.slots], misto ? ["Folhas", `${r.paginas_a3} página(s) A3 + ${r.paginas_a4} folha(s) A4`] : [a4 ? "Folhas A4 (8 slots cada)" : "Páginas A3", r.paginas],
     ...((r.faltam_precos || []).length ? [["Falta preencher", `<span class="alerta">${r.faltam_precos.map((k) => ({ folha_preco: "valor da folha A4", impressao_folha: "custo de impressão da folha A4" }[k] || k)).join(" e ")} (na tabela de preços acima)</span>`]] : []),
     ["Como o valor foi calculado", contas.length ? contas.join("<br>") + `<br><span class="suave">total: ${reais(r.pago)}</span>` : "—"],
     ["Valor cobrado do cliente" + (pago !== r.pago ? " (combinado)" : ""), `<b>${reais(pago)}</b>`],
-    [`<span class="aviso">Só para você</span> · impressão`, reais(r.impressao)], [`Colagem <span class="suave">(${r.paginas} ${a4 ? "folhas × 8" : "págs × 18"} adesivos)</span>`, reais(r.colagem)], ["Lucro", reais(pago - r.impressao - r.colagem)],
+    [`<span class="aviso">Só para você</span> · impressão`, reais(r.impressao)], [`Colagem <span class="suave">(${misto ? `${r.adesivos} adesivos` : `${r.paginas} ${a4 ? "folhas × 8" : "págs × 18"} adesivos`})</span>`, reais(r.colagem)], ["Lucro", reais(pago - r.impressao - r.colagem)],
   ].map(([k, v]) => `<tr><td>${k}</td><td class="n">${v}</td></tr>`).join("");
   preencherUso(r, pr);
   desenharDescontos(r);
@@ -237,7 +260,7 @@ function preencherUso(r, pr) {
 let juntosSeq = 0;
 async function desenharJuntos(r) {
   const el = $("#o-juntos"), seq = ++juntosSeq;
-  if (pedido.fontes.length < 2) { el.innerHTML = ""; return; }
+  if (pedido.fontes.length < 2 || r.formato === "misto") { el.innerHTML = ""; return; }
   const pr = precosEfetivos(pedido.modo), sep = [];
   for (const f of pedido.fontes) {
     const n = f.frentes.length + f.versos.length;
@@ -473,10 +496,11 @@ async function renderFicha() {
   try {
     const r = await chamar("ficha", {
       cliente: $("#f-cliente").value.trim() || "<CLIENTE>", telefone: $("#f-tel").value.trim() || "<TELEFONE>",
-      fontes: pedido.fontes.map((f) => { const mk = marcarFicha(f.frentes); return { titulo: f.titulo, frentes: mk.frentes, versos: f.versos.map((x) => x.nome), nota: mk.nota }; }),
+      fontes: pedido.fontes.map((f, i) => { const mk = marcarFicha(f.frentes), sl = foilAtivo() ? contarFoil(pedido.fontes, pedido.foil).porFonte[i] : null; return { titulo: f.titulo, frentes: sl ? mk.frentes.map((n, k) => n + (f.frentes[k].id && sl.has(f.frentes[k].slot) ? " (foil)" : "")) : mk.frentes, versos: f.versos.map((x) => x.nome), nota: mk.nota }; }),
       alteracoes: alts, conclusao: $("#f-conclusao").value.trim(), modo: pedido.modo, precos: precosEfetivos(pedido.modo),
       chave_pix: $("#p-chave").value.trim() || "<CHAVE_PIX>", pago: ultimoOrc ? valorFinal() : null,
       descontos: { slot: +$("#d-slot").value || null, pct: $("#d-pct").value === "" ? 10 : +$("#d-pct").value }, slots_orc: ultimoOrc ? ultimoOrc.slots : null,
+      grupos: ultimoOrc && ultimoOrc.formato === "misto" ? ultimoOrc.entradaGrupos : null,
     });
     if (!fichaManual) { fichaMd = r.markdown; $("#f-previa").value = fichaMd; }
   } catch (e) { if (!fichaManual) $("#f-previa").value = "Erro: " + e.message; }
@@ -1132,7 +1156,7 @@ window.podeAbrirAba = podeAbrirAba;
 
 // ---------- Novo pedido: zera tudo menos o Google Drive e as configurações ----------
 function novoPedido() {
-  pedido.fontes = []; pedido.alteracoes = []; pedido.cardId = null; pedido.botNome = null; $("#t-criar").textContent = "Criar card no Trello";
+  pedido.fontes = []; pedido.alteracoes = []; pedido.foil = {}; pedido.cardId = null; pedido.botNome = null; $("#t-criar").textContent = "Criar card no Trello";
   sessao.pasta = null; sessao.xml = null; sessao.xmlNome = ""; sessao.ignorar = new Set(); sessao.conferencia = null;
   Object.assign(MONT, { incluirExtras: null, chaveExtras: "", adicionadas: [], copiasAdd: new Map(), permitirBranco: false, chaveBranco: "", pronta: false, plano: null });
   sessao.extrasDecisao = null; sessao.trocas = {}; sessao.atribManuais = []; sessao.atribBloqueios = []; sessao.substituicoes = []; sessao.subIncluidas = []; sessao.copiasExtra = {};

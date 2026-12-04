@@ -39,6 +39,10 @@ const acoes = {
     py.globals.set("a", [frentes, versos, modo, py.toPy(precos || {})]);
     return JSON.parse(py.runPython("web.orcar(*a)"));
   },
+  async orcar_misto({ grupos }) {
+    py.globals.set("a", [py.toPy(grupos)]);
+    return JSON.parse(py.runPython("web.orcar_misto(*a)"));
+  },
   async orcamento_padrao() { return JSON.parse(py.runPython("web.orcamento_padrao()")); },
   async ficha(args) {
     py.globals.set("a", py.toPy(args));
@@ -88,13 +92,13 @@ const acoes = {
     return r;
   },
   async iniciar_montagem() {
-    for (const d of ["/w/png", "/w/png_pares", "/w/png_extras", "/w/pdf"]) { limpar(d); py.FS.mkdirTree(d); }
+    for (const d of ["/w/png", "/w/png_pares", "/w/png_extras", "/w/pdf", "/w/png_f", "/w/png_f_pares", "/w/png_f_extras", "/w/pdf_f"]) { limpar(d); py.FS.mkdirTree(d); }
     return true;
   },
   // Um lote de imagens por vez, para não estourar a memória do navegador.
   async redim({ grupo, arquivos }) {
     gravar("/w/in", arquivos);
-    const dest = { pares: "/w/png_pares", extras: "/w/png_extras" }[grupo] || "/w/png";
+    const dest = { pares: "/w/png_pares", extras: "/w/png_extras", f_raiz: "/w/png_f", f_pares: "/w/png_f_pares" }[grupo] || "/w/png";
     py.globals.set("a", ["/w/in", dest]);
     py.runPython("web.redimensionar_pasta(*a)");
     limpar("/w/in");
@@ -104,10 +108,11 @@ const acoes = {
     py.globals.set("a", [formato, margens ? py.toPy(margens) : null]);
     return JSON.parse(py.runPython("web.info_formato(*a)"));
   },
-  async montar_pdfs({ cliente, xml, formato, margens }) {
+  async montar_pdfs({ cliente, xml, formato, margens, foil }) {
     let caminhoXml = null;
     if (xml) { gravar("/w/xml", [["pedido.xml", new Uint8Array(xml)]]); caminhoXml = "/w/xml/pedido.xml"; }
-    py.globals.set("a", ["/w/png", "/w/png_pares", "/w/pdf", cliente, caminhoXml, "/w/png_extras", formato || "A3", formato === "A4" && margens ? py.toPy(margens) : null]);
+    const fm = formato || "A3", mg = fm === "A4" && margens ? py.toPy(margens) : null;
+    py.globals.set("a", foil ? ["/w/png_f", "/w/png_f_pares", "/w/pdf_f", cliente, caminhoXml, "/w/png_f_extras", fm, mg] : ["/w/png", "/w/png_pares", "/w/pdf", cliente, caminhoXml, "/w/png_extras", fm, mg]);
     const caminhos = JSON.parse(py.runPython("web.montar(*a)"));
     return caminhos.map((c) => [c.split("/").pop(), py.FS.readFile(c)]);
   },

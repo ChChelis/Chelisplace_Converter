@@ -52,16 +52,17 @@ def raciocinio(r, p, slots, descontos, pago, partes=None, modo="normal", precos=
     return L
 
 
-def gerar(cliente, telefone, fontes, alteracoes, conclusao, modo, precos, chave_pix="<CHAVE_PIX>", pago=None, descontos=None, slots_orc=None):
+def gerar(cliente, telefone, fontes, alteracoes, conclusao, modo, precos, chave_pix="<CHAVE_PIX>", pago=None, descontos=None, slots_orc=None, grupos=None):
     """fontes: [{titulo, frentes:[...], versos:[...]}]; alteracoes: [{titulo, itens:[{texto, ...}]}].
 
     descontos: {slot, pct} (preço por slot do desconto e % do lucro); slots_orc: slots do orçamento (se diferir da lista).
+    grupos: pedido misto (ex.: A3 normal + A4 foil), lista de dict(frentes, versos, modo, precos): o valor é a soma dos grupos.
     Devolve (markdown, resumo do orçamento). Tudo antes de '#### Confidencial' vai ao cliente; o raciocínio do preço fica dentro dele.
     """
     slots = sum(len(f.get("frentes", [])) + len(f.get("versos", [])) for f in fontes)
     n_orc = slots_orc if slots_orc is not None else slots
     p = {**orcamento.padrao(modo), **(precos or {})}
-    r = orcamento.calcular(n_orc, 0, modo, precos)
+    r = orcamento.calcular(n_orc, 0, modo, precos) if not grupos else orcamento.calcular_misto(grupos)
     if pago is None:
         pago = r["pago"]
     L = ["#### Nome", cliente, "#### Número", telefone, f"### Pedido: {slots} slots"]
@@ -84,6 +85,8 @@ def gerar(cliente, telefone, fontes, alteracoes, conclusao, modo, precos, chave_
             L.append("\n".join(linhas))
     if conclusao:
         L += ["#### Conclusão", conclusao]
+    if grupos:
+        return _fim_misto(L, r, pago, chave_pix), r
     pag = r["paginas"]
     col = float(p["colagem"])
     if modo == "normal":
@@ -98,3 +101,33 @@ def gerar(cliente, telefone, fontes, alteracoes, conclusao, modo, precos, chave_
           "\t- Bulk: 0", f"\t- Lucro: {_n(pago)}-{_n(r['impressao'])}-{_n(r['colagem'])} = {_n(lucro)}",
           "### Pix", chave_pix]
     return "\n".join(L) + "\n", r
+
+
+def _linhas_grupo(rotulo, g):
+    """Como o valor de UM grupo (A3 normal ou A4 foil) foi calculado."""
+    if g.get("formato") == "A4":
+        pre = _n(g["folha_preco"]) if g.get("folha_preco") is not None else "?"
+        return [f"\t- {rotulo}: {g['slots']} slots = {g['paginas']} folha(s) A4 de 8 × {pre} (cada folha é cobrada inteira) = {_n(g['pago'])}"]
+    L = [f"\t- {rotulo}: {g['slots']} slots = {g['paginas']} página(s) A3"]
+    for u in g["usados"]:
+        L.append(f"\t\t- {u['qtd']} × kit de {u['slots']} slots = {_n(u['qtd'] * u['preco'])}")
+    kf = g.get("kit_final")
+    if kf:
+        L.append(f"\t\t- {kf['qtd']} × kit final de {kf['kit']} slots (sobraram {kf['slots']}) = {_n(kf['preco'])}" if kf["kit"] else f"\t\t- {kf['slots']} slots avulsos = {_n(kf['preco'])}")
+    return L
+
+
+def _fim_misto(L, r, pago, chave_pix):
+    """Valor, raciocínio e custo de um pedido com folhas A3 normais e A4 foil."""
+    L += [f"### Valor do pedido: {_n(pago)} reais", "#### Confidencial", f"Pago = {_n(pago)}", "Como o valor foi calculado (pedido misto)"]
+    for g in r["grupos"]:
+        L += _linhas_grupo("Foil, folhas A4" if g.get("formato") == "A4" else "Normal, páginas A3", g)
+    L.append(f"\t- Valor da tabela = {_n(r['pago'])}")
+    if pago != r["pago"]:
+        L.append(f"\t- Valor cobrado = {_n(pago)} ({'desconto de ' + _n(r['pago'] - pago) if pago < r['pago'] else 'acréscimo de ' + _n(pago - r['pago'])} sobre a tabela)")
+    if r["faltam_precos"]:
+        L.append("\t- ATENÇÃO: faltam preencher na tabela: " + ", ".join(r["faltam_precos"]))
+    lucro = pago - r["impressao"] - r["colagem"]
+    L += ["Custo", f"\t- Impressão: {_n(r['impressao'])}", f"\t- Colagem: {r['adesivos']} adesivos ({r['paginas_a3']} págs A3 x 18 + {r['paginas_a4']} folhas A4 x 8) = {_n(r['colagem'])}",
+          "\t- Bulk: 0", f"\t- Lucro: {_n(pago)}-{_n(r['impressao'])}-{_n(r['colagem'])} = {_n(lucro)}", "### Pix", chave_pix]
+    return "\n".join(L) + "\n"

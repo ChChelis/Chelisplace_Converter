@@ -63,6 +63,11 @@
     <div class="linha" id="o-campos"></div>
     <button class="peq" id="o-restaurar">Voltar aos preços de fábrica</button>
   </details>
+  <details class="conf" id="o-foil-det"><summary>Cartas em foil <span class="suave" id="o-foil-resumo"></span></summary>
+    <p class="suave">Pedido misto: as cartas marcadas aqui vão para <b>folhas A4 foil (8 por folha)</b> e o resto fica normal em páginas A3. Só cartas de <b>XML</b> (com ID) podem ser marcadas. Dupla-face: o verso acompanha a frente. Cada folha A4 é cobrada inteira.</p>
+    <div class="linha"><input id="o-foil-busca" type="search" placeholder="Filtrar pelo nome da carta"> <button class="peq" id="o-foil-limpar">Tirar tudo do foil</button></div>
+    <div id="o-foil-lista"></div>
+  </details>
   <div id="o-juntos" class="conf"></div>
   <table id="o-tabela"></table>
   <div class="linha"><div><label for="o-pago">Valor cobrado do cliente (começa igual ao calculado; mude só se combinou outro)</label><input id="o-pago" type="number" min="0" step="1"><button class="peq" id="o-pago-auto">Usar o calculado</button></div></div>
@@ -199,6 +204,7 @@
 <script src="qrcode.min.js"></script>
 <script src="drive.js"></script>
 <script src="formatos.js"></script>
+<script src="foil.js"></script>
 <script src="app.js"></script>
 <script src="xml_mpc.js"></script>
 <script src="lista.js"></script>

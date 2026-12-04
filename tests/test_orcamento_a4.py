@@ -51,5 +51,17 @@ class TestOrcamentoA4(unittest.TestCase):
         self.assertEqual(r["pago"], 80)
 
 
+    def test_ficha_de_pedido_misto_soma_os_grupos_e_explica(self):
+        from nucleo import ficha
+        grupos = [dict(frentes=36, versos=0, modo="normal"), dict(frentes=5, versos=0, modo="foil_a4", precos=dict(folha_preco=40.0, impressao_folha=6.0))]
+        md, r = ficha.gerar("Ana", "", [dict(titulo="x", frentes=["a"] * 41, versos=[])], [], "", "normal", None, pago=None, grupos=grupos)
+        n = orcamento.calcular(36, 0, "normal")["pago"]
+        self.assertEqual(r["pago"], n + 40)
+        self.assertIn(f"### Valor do pedido: {n + 40} reais", md)
+        self.assertIn("pedido misto", md)
+        self.assertIn("1 folha(s) A4 de 8 × 40", md)
+        self.assertIn("44 adesivos (2 págs A3 x 18 + 1 folhas A4 x 8)", md)
+
+
 if __name__ == "__main__":
     unittest.main()
