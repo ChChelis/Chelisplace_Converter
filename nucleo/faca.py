@@ -1,11 +1,11 @@
 """Faca em curvas (PDF vetorial, sem imagem) gerada a partir do mesmo layout da montagem (nucleo/formatos.py).
 
-Cada slot tem um retângulo de quinas arredondadas (faca da A3: 749x1038 px em pé, raio 26, centrado na imagem 816x1110), desenhado
+Cada slot tem um retângulo de quinas arredondadas (faca A3 real medida: linha de corte 752,4x1041,6 px em pé, raio 36,5, traço 0,6 pt magenta, centrada na imagem 816x1110), desenhado
 com curvas de Bézier. Sem dependências; a página tem o tamanho exato da folha (A3 841,92x1190,64 pt; A4 paisagem 841,92x595,2 pt).
 """
 from pathlib import Path
 
-from .formatos import FORMATOS, RAIO_CORTE, grade
+from .formatos import FORMATOS, RAIO_CORTE, TRACO_PX, grade
 
 K = 0.5522847498  # Bézier de um quarto de círculo
 
@@ -19,13 +19,13 @@ def _retangulo(x0, y0, x1, y1, r):
             f"{x0:.3f} {y0 + r:.3f} l {x0:.3f} {y0 + k:.3f} {x0 + k:.3f} {y0:.3f} {x0 + r:.3f} {y0:.3f} c h")
 
 
-def gerar(formato, destino, margens_mm=None, cor=(0, 1, 0, 0), espessura_pt=0.25):
+def gerar(formato, destino, margens_mm=None, cor=(0, 1, 0, 0), espessura_pt=TRACO_PX * 72 / 300):
     """Grava o PDF da faca. cor em CMYK (padrão: magenta 100%, o mais comum para linha de corte)."""
     f = FORMATOS[formato] if isinstance(formato, str) else formato
     g = grade(f, margens_mm)
     W, H = f.pagina
     pt = 72 / 300
-    ops = [f"{espessura_pt} w", " ".join(str(c) for c in cor) + " K"]
+    ops = [f"{espessura_pt:.3f} w", " ".join(str(c) for c in cor) + " K"]
     for s in g["slots"]:
         x0, y0, x1, y1 = s["corte"]
         ops.append(_retangulo(x0 * pt, (H - y1) * pt, x1 * pt, (H - y0) * pt, RAIO_CORTE * pt) + " S")

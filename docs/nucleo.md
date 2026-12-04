@@ -9,8 +9,8 @@ Escrito a partir de `docs/referencia_processo.md`. Roda em qualquer máquina com
 | `checagem.py` | /checagem: faltando, a duplicar, excesso, fora da lista, verso padrão, pares, XML dos faltantes. `analisar` só lê; `duplicar` só copia; `separar_pares` move e só deve ser chamada após confirmação. **Nada é apagado.** |
 | `orcamento.py` | Fórmulas do /clientrundown (normal e foil), tabelas de preço no topo do arquivo |
 | `imagem.py` | Qualquer origem → 816×1110, 300 dpi, RGB, PNG |
-| `formatos.py` | Formatos A3 (3x6) e A4 (3x3 paisagem, 9 slots): grade, margem da folha em mm (cima/baixo/esquerda/direita) e a sangria que sobra além da faca. A imagem do slot nunca muda de tamanho; o que não cabe na margem fica branco e gera aviso (`completa`/`reduzida`/`baixa`/`invalida`). Ainda não ligado à montagem. |
-| `faca.py` | Faca em curvas (PDF vetorial, sem imagem) gerada do mesmo layout: `faca.gerar("A4", "faca_a4.pdf", margens_mm)`; 749x1038 px, raio 26, centrada em cada slot (medidas da faca A3). |
+| `formatos.py` | Formatos A3 (3x6) e A4 (4x2 em pé = 8 slots, paisagem, margem padrão 10 mm): grade, margem da folha em mm (cima/baixo/esquerda/direita) e a sangria que sobra além da faca. A imagem do slot nunca muda de tamanho; o que não cabe na margem fica branco e gera aviso (`completa`/`reduzida`/`baixa`/`invalida`). Ainda não ligado à montagem. |
+| `faca.py` | Faca em curvas (PDF vetorial, sem imagem) gerada do mesmo layout: `faca.gerar("A4", "faca_a4.pdf", margens_mm)`; linha de corte 752,4x1041,6 px, raio 36,5, traço 0,6 pt magenta, centrada em cada slot (medido na faca A3 real, 000 - FACA_UNICA.pdf). |
 | `montagem.py` | Plano de páginas (raiz, preenchimento, pares no fim), página A3 3508×4961 com 18 slots, texto lateral, PDF |
 
 CLI: `python -m nucleo checagem|orcamento|redimensionar|montar` (ver `python -m nucleo`).

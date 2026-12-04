@@ -5,14 +5,15 @@ decide onde a grade fica e, quando não cabe, quanto da sangria (a parte da imag
 cada imagem é recortada (fica branco) na linha do meio entre a sua faca e a vizinha, ou na margem da folha.
 
 O A3 (3x6, 3508x4961) continua exatamente como era em montagem.py: sem margem, grade a partir de (0, 0).
-O A4 (3x3, paisagem 3508x2480, as cartas giradas como no A3) é a metade de cima do A3: cabe 3 linhas de passo 828,6.
+O A4 (4x2 = 8 cartas em pé, paisagem 3508x2480, sem texto lateral) tem margem padrão de 10 mm; acima de ≈10,3 mm a sangria começa a ser sacrificada.
 """
 from dataclasses import dataclass
 
 MM_PX = 300 / 25.4                 # pixels por milímetro a 300 dpi
 IMAGEM = (816, 1110)               # imagem do slot em pé (carta 744x1040 + sangria)
-CORTE = (749, 1038)                # faca (FACA_CHELISPLACE.pdf), em pé: medido na A3, ver docs/site.md
-RAIO_CORTE = 26                    # raio das quinas da faca, em px
+CORTE = (752.4, 1041.6)            # linha de corte (centro do traço) da faca A3 real (000 - FACA_UNICA.pdf), em pé, medida em dez/2026
+RAIO_CORTE = 36.5                  # raio das quinas (centro do traço), px
+TRACO_PX = 2.48                    # espessura do traço da faca real (≈0,6 pt)
 SANGRIA_MIN_PX = MM_PX              # abaixo de 1 mm além da faca o aviso fica vermelho; configurável
 FOLGA_CORTE_MIN_PX = 6             # menos que isso entre duas facas (≈0,5 mm) não dá para cortar
 
@@ -47,7 +48,8 @@ class Formato:
 
 FORMATOS = {
     "A3": Formato("A3", (3508, 4961), 3, 6, (1111, 828.6), texto_lateral=True),
-    "A4": Formato("A4", (3508, 2480), 3, 3, (1111, 828.6), centralizar=True),
+    # A4 paisagem: 8 cartas em pé (4x2), como o PSD antigo; sem texto lateral. Margem padrão 10 mm (limite da sangria completa ≈ 10,3 mm).
+    "A4": Formato("A4", (3508, 2480), 4, 2, (828.6, 1111), girar=0, centralizar=True, margem_mm=(10, 10, 10, 10)),
 }
 
 
