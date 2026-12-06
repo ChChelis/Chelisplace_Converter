@@ -132,7 +132,7 @@ $("#e-deck").onchange = async (e) => {
 };
 
 // ---------- orçamento ----------
-const VERSAO_PRECOS = 4;   // 4: Holográfico cobrado por adesivo (avulso 9, lote de 100 a 6,75) e caixa 0,10; 3: Leitoso 1,50 no lote de 100 (kit de 108 a R$ 150) e unidade 2,00
+const VERSAO_PRECOS = 5;   // 5: Holográfico avulso 10; 4: Holográfico cobrado por adesivo (avulso 9, lote de 100 a 6,75) e caixa 0,10; 3: Leitoso 1,50 no lote de 100 (kit de 108 a R$ 150) e unidade 2,00
 async function carregarPrecos() {
   await pronto;
   pedido.padrao = await chamar("orcamento_padrao");
@@ -145,7 +145,9 @@ async function carregarPrecos() {
       const n = pedido.padrao.normal, q = pedido.precos.normal;
       Object.assign(q, { kits: JSON.parse(JSON.stringify(n.kits)), avulso: n.avulso, avulso_auto: false, resto_em_kit: false, caixa: n.caixa, bulk: n.bulk, papel: n.papel });
     }
-    pedido.precos.foil_a4 = JSON.parse(JSON.stringify(pedido.padrao.foil_a4));   // v4: Holográfico por adesivo (avulso 9, lote de 100 a 6,75), caixa 0,10
+    if (vSalva < 4) pedido.precos.foil_a4 = JSON.parse(JSON.stringify(pedido.padrao.foil_a4));   // v5: só o avulso do Holográfico muda (para 10); o resto do que você salvou fica
+    else pedido.precos.foil_a4.avulso = pedido.padrao.foil_a4.avulso;
+    // v4: Holográfico por adesivo (avulso 9, lote de 100 a 6,75), caixa 0,10
     guardado.gravar("precos_v", String(VERSAO_PRECOS)); salvarPrecos();
   }
   for (const m of ["normal", "foil"]) {  // quem tem um kit de até 18 slots quer o resto como kit fechado, a menos que já tenha escolhido

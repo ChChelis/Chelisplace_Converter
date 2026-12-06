@@ -12,16 +12,16 @@ class TestOrcamentoA4(unittest.TestCase):
     def test_holografico_cobra_por_adesivo_e_custa_a_folha_inteira(self):
         r = orcamento.calcular(10, 0, "foil_a4")   # 2 folhas de 8 (16 adesivos impressos), 10 slots pedidos
         self.assertEqual((r["paginas"], r["formato"], r["adesivos"]), (2, "A4", 16))
-        self.assertEqual(r["pago"], 90)                           # 10 x R$ 9,00 avulso: o cliente paga os slots, não a folha inteira
+        self.assertEqual(r["pago"], 100)                          # 10 x R$ 10,00 avulso: o cliente paga os slots, não a folha inteira
         self.assertEqual(r["impressao"], round(16 * 1.275, 2))   # 10,20 por folha: a pior faixa da gráfica, para todos os pedidos
         self.assertEqual(r["papel"], 6.0)                        # R$ 3 por folha = 0,375 por adesivo, folha inteira (16 adesivos)
         self.assertEqual(r["colagem"], round(2 * 8 * 0.13))      # colagem pela folha inteira
         self.assertEqual((r["caixa"], r["bulk"]), (1.0, 0.5))    # caixa 0,10 no foil; só os 10 slots do pedido
         self.assertEqual(r["custo"], round(20.4 + 6.0 + r["colagem"] + 1.0 + 0.5, 2))
-        self.assertEqual(r["lucro"], round(90 - r["custo"], 2))
+        self.assertEqual(r["lucro"], round(100 - r["custo"], 2))
 
     def test_holografico_lote_de_100_a_6_75_e_nunca_mais_que_o_kit(self):
-        for slots, esperado in ((1, 9), (8, 72), (40, 360), (75, 675), (100, 675), (104, 675), (108, 711)):
+        for slots, esperado in ((1, 10), (8, 80), (40, 400), (67, 670), (68, 675), (100, 675), (104, 675), (108, 715)):
             self.assertEqual(orcamento.calcular(slots, 0, "foil_a4")["pago"], esperado, slots)
         self.assertEqual(orcamento.padrao("foil_a4")["caixa"], 0.10)
         # custo por adesivo da conta do Chelis: 1,275 + 0,375 + 0,13 + 0,10 + 0,05 = 1,93
