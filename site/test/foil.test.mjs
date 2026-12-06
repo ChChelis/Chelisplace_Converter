@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-const { cartasParaFoil, foilValido, contarFoil, nomesComFoil, dividirFoil } = createRequire(import.meta.url)("../foil.js");
+const { foilTudo, cartasParaFoil, foilValido, contarFoil, nomesComFoil, dividirFoil } = createRequire(import.meta.url)("../foil.js");
 
 const c = (id, nome, slot) => ({ id, nome, slot });
 const fontes = [{
@@ -40,4 +40,10 @@ test("dividir arquivos: N cópias foil por ID, par inteiro pelo ID da frente ou 
   assert.equal(d.faltam, 0);
   assert.equal(dividirFoil({ raiz: [], pares: [], extras: [] }, fx, {}, idDe), null);
   assert.equal(dividirFoil({ raiz: [arq("Sol Ring (A).png")], pares: [], extras: [] }, fx, { B: 2 }, idDe).faltam, 2);   // marcou 2 do Comandante, a pasta não tem nenhum
+});
+
+test("escolher tudo foil: todas as cópias de todas as cartas com ID (pendentes ficam de fora)", () => {
+  assert.deepEqual(foilTudo(fontes), { A: 1, B: 2, C: 1 });
+  const r = contarFoil(fontes, foilTudo(fontes));
+  assert.deepEqual([r.frentes, r.versos], [4, 1]);
 });

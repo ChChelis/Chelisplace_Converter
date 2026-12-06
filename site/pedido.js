@@ -207,6 +207,7 @@ function foilDesenhar() {
   $("#o-foil-lista").querySelectorAll("[data-foil-todas]").forEach((b) => (b.onclick = () => mudar(b.dataset.foilTodas, cartas.find((c) => c.id === b.dataset.foilTodas).qtd)));
 }
 $("#o-foil-busca").addEventListener("input", foilDesenhar);
+$("#o-foil-tudo").onclick = () => { pedido.foil = foilTudo(pedido.fontes); foilDesenhar(); orcar(); };
 $("#o-foil-limpar").onclick = () => { pedido.foil = {}; foilDesenhar(); orcar(); };
 let ultimoOrc = null, pagoEditado = false;
 async function orcar() {

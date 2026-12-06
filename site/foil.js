@@ -13,6 +13,8 @@ function cartasParaFoil(fontes) {
   }
   return [...m.values()];
 }
+// Tudo em foil: todas as cópias de todas as cartas com ID
+function foilTudo(fontes) { return Object.fromEntries(cartasParaFoil(fontes).map((c) => [c.id, c.qtd])); }
 // Limita a marcação à quantidade que o pedido tem de cada carta e descarta zeros.
 function foilValido(fontes, foil) {
   const qtd = new Map(cartasParaFoil(fontes).map((c) => [c.id, c.qtd])), r = {};
@@ -54,4 +56,4 @@ function dividirFoil({ raiz, pares, extras }, fontes, foil, idDoArq) {
   const faltam = Object.values(resto).reduce((s, n) => s + n, 0);   // cópias marcadas sem arquivo na pasta
   return { normal: { raiz: nR, pares: nP, extras: extras || [] }, foil: { raiz: fR, pares: fP, extras: [] }, faltam };
 }
-if (typeof module !== "undefined") module.exports = { cartasParaFoil, foilValido, contarFoil, nomesComFoil, dividirFoil };
+if (typeof module !== "undefined") module.exports = { foilTudo, cartasParaFoil, foilValido, contarFoil, nomesComFoil, dividirFoil };
