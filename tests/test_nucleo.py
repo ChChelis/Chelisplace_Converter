@@ -86,11 +86,21 @@ class TestChecagem(Base):
 class TestOrcamento(unittest.TestCase):
     def test_exemplo_da_referencia(self):
         r = orcamento.calcular(120)
-        self.assertEqual((r["kits"], r["resto"], r["pago"], r["paginas"]), (1, 12, 155, 7))
-        self.assertEqual((r["impressao"], r["colagem"], r["caixa"], r["bulk"], r["lucro"]), (98, 16, 4.8, 6.0, 30.2))   # custo por adesivo: caixa 0,04 e bulk 0,05 (dez/2026)
+        self.assertEqual((r["kits"], r["resto"], r["pago"], r["paginas"]), (1, 12, 174, 7))   # kit de 108 a 150 + 12 avulsos a 2,00
+        self.assertEqual((r["impressao"], r["colagem"], r["caixa"], r["bulk"], r["lucro"]), (98, 16, 4.8, 6.0, 49.2))   # custo por adesivo: caixa 0,04 e bulk 0,05 (dez/2026)
 
     def test_kit_fechado(self):
-        self.assertEqual(orcamento.calcular(108)["pago"], 135)
+        self.assertEqual(orcamento.calcular(108)["pago"], 150)
+
+    def test_lote_de_100_custa_o_kit_de_108_e_nunca_mais_que_ele(self):
+        # preço novo (dez/2026): 1,50 por slot no lote de 100, mas o kit conta 108 (cobre o pedido ir "mal" até 108); unidade 2,00 (folha de 18 = 36)
+        self.assertEqual(orcamento.calcular(100)["pago"], 150)
+        self.assertEqual(orcamento.calcular(108)["pago"], 150)
+        self.assertEqual(orcamento.calcular(70)["pago"], 140)       # 70 x 2 < 150: segue o avulso
+        self.assertEqual(orcamento.calcular(18)["pago"], 36)        # a folha avulsa
+        r = orcamento.calcular(100)
+        self.assertEqual((r["kit_final"]["kit"], r["kit_final"]["slots"]), (108, 100))
+        self.assertEqual(orcamento.calcular(120)["pago"], 174)      # o resto de 12 não vira outro kit de 150
 
     def test_foil(self):
         r = orcamento.calcular(180, modo="foil")

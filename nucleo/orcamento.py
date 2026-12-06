@@ -3,7 +3,8 @@ import math
 from decimal import ROUND_HALF_UP, Decimal
 
 TABELAS = {
-    "normal": dict(kit_slots=108, kit_preco=135.0, avulso=1.6667, kit_pag=6),
+    # Vinil Adesivo Leitoso (não foil, A3): lote de 100 a R$ 1,50 (150), mas o kit conta 108 slots (o preço já cobre o pedido ir "mal" até 108); unidade 2,00 (folha de 18 = 36)
+    "normal": dict(kit_slots=108, kit_preco=150.0, avulso=2.0, kit_pag=6),
     "foil": dict(kit_slots=180, kit_preco=330.0, avulso=2.44441, kit_pag=10),
 }
 IMPRESSAO_PAGINA = 14.0      # normal: R$ por página
@@ -18,7 +19,8 @@ MODO_FOLHA_A4 = "foil_a4"    # cada folha A4 é cobrada inteira (o preço vem do
 CAIXA_SLOT = 0.04
 BULK_SLOT = 0.05
 IMPRESSAO_SLOT_A4 = 1.275    # Vinil Adesivo Holográfico (foil, A4): pior faixa da gráfica, 10,20 por folha / 8 slots
-PAPEL_SLOT_A4 = 3.0
+PAPEL_SLOT_A4 = 0.375         # R$ 3 por folha A4 ÷ 8 slots
+PRECO_ADESIVO_A4 = 9.0        # Vinil Adesivo Holográfico (foil, A4): adesivo avulso (a folha de 8 sai por 72), enquanto for A4
 # Faixas da gráfica para a folha A4 (R$ por folha), pelo número de folhas ARREDONDADO PARA CIMA: [de, até (None = sem limite), preço]
 FAIXAS_A4 = [[1, 5, 10.20], [6, 10, 9.20], [11, 50, 7.20], [51, 100, 6.00], [101, None, 5.80]]
 
@@ -31,7 +33,7 @@ def inteiro(x):
 def padrao(modo="normal"):
     """Preços de partida de um modo (cópia editável): kits [{slots, preco}], avulso, impressão e colagem."""
     if modo == MODO_FOLHA_A4:  # folha A4: sem kit por enquanto; preço da folha e custo de impressão da folha começam vazios (None)
-        return dict(kits=[], avulso=0, colagem=COLAGEM_SLOT, folha_preco=None, impressao_slot=IMPRESSAO_SLOT_A4, papel=PAPEL_SLOT_A4,
+        return dict(kits=[], avulso=0, colagem=COLAGEM_SLOT, preco_adesivo=PRECO_ADESIVO_A4, folha_preco=None, impressao_slot=IMPRESSAO_SLOT_A4, papel=PAPEL_SLOT_A4,
                     caixa=CAIXA_SLOT, bulk=BULK_SLOT, faixas_a4=[list(f) for f in FAIXAS_A4])
     t = TABELAS[modo]
     d = dict(kits=[dict(slots=t["kit_slots"], preco=t["kit_preco"])], avulso=t["avulso"], colagem=COLAGEM_SLOT)
@@ -68,7 +70,12 @@ def calcular(frentes, versos=0, modo="normal", precos=None):
         qtd = math.ceil(resto / int(menor["slots"]))
         kit_final = dict(slots=resto, kit=int(menor["slots"]), qtd=qtd, preco=inteiro(qtd * float(menor["preco"])))
     elif resto:
-        kit_final = dict(slots=resto, kit=None, qtd=1, preco=inteiro(resto * float(p["avulso"])))  # sem kit menor: cobra por slot avulso
+        avulso_total = inteiro(resto * float(p["avulso"]))
+        menor = kits_def[-1] if kits_def else None
+        if menor and avulso_total > float(menor["preco"]):  # nunca cobra mais por menos slots: o avulso é limitado ao preço do menor kit (ex.: 100 slots = o kit de 108, R$ 150, e não 100 x 2)
+            kit_final = dict(slots=resto, kit=int(menor["slots"]), qtd=1, preco=inteiro(menor["preco"]))
+        else:
+            kit_final = dict(slots=resto, kit=None, qtd=1, preco=avulso_total)  # sem kit menor: cobra por slot avulso
     pago = inteiro(pago) + (kit_final["preco"] if kit_final else 0)
     if modo == "normal":
         impressao = paginas * float(p["impressao_pagina"])
@@ -112,12 +119,14 @@ def _calcular_folhas_a4(slots, p):
     Custo: impressão e papel pelos adesivos da folha inteira (folhas x 8 x valor por adesivo), colagem idem, caixa e bulk pelos slots.
     A impressão da tabela usa 1,275 por adesivo (10,20 por folha, a pior faixa da gráfica) para todos os pedidos; `impressao_real` usa a faixa
     da gráfica para o número de folhas (arredondado para cima) e serve para saber o custo verdadeiro antes de dar desconto.
-    O preço da folha vazio (ainda sem valor) vale 0 e vem em `faltam_precos`.
+    Sem preço (adesivo avulso nem folha) vale 0 e vem em `faltam_precos`.
     """
     paginas = math.ceil(slots / SLOTS_POR_FOLHA_A4)
     adesivos = paginas * SLOTS_POR_FOLHA_A4
-    preco = _numero(p.get("folha_preco"))
-    faltam = [k for k, v in (("folha_preco", preco),) if v is None]
+    preco = _numero(p.get("folha_preco"))   # preço da folha dado à mão; sem ele vale o adesivo avulso x 8
+    if preco is None and _numero(p.get("preco_adesivo")) is not None:
+        preco = round(float(p["preco_adesivo"]) * SLOTS_POR_FOLHA_A4, 2)
+    faltam = [k for k, v in (("preco_adesivo", preco),) if v is None]
     pago = inteiro(paginas * (preco or 0))
     impressao = round(adesivos * float(_numero(p.get("impressao_slot")) or 0), 2)
     faixa = preco_folha_a4(paginas, p.get("faixas_a4")) if paginas else 0.0

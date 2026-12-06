@@ -14,10 +14,10 @@ class TestOrcamentoA4(unittest.TestCase):
         self.assertEqual((r["paginas"], r["formato"], r["adesivos"]), (2, "A4", 16))   # 10 slots = 2 folhas (a 2ª incompleta, paga inteira)
         self.assertEqual(r["pago"], 60)
         self.assertEqual(r["impressao"], round(16 * 1.275, 2))   # 10,20 por folha: a pior faixa da gráfica, para todos os pedidos
-        self.assertEqual(r["papel"], 48.0)                       # 3 por adesivo da folha inteira
+        self.assertEqual(r["papel"], 6.0)                        # R$ 3 por folha = 0,375 por adesivo, folha inteira (16 adesivos)
         self.assertEqual(r["colagem"], round(2 * 8 * 0.13))      # colagem pela folha inteira
         self.assertEqual((r["caixa"], r["bulk"]), (0.4, 0.5))    # só os 10 slots do pedido
-        self.assertEqual(r["custo"], round(20.4 + 48.0 + r["colagem"] + 0.4 + 0.5, 2))
+        self.assertEqual(r["custo"], round(20.4 + 6.0 + r["colagem"] + 0.4 + 0.5, 2))
         self.assertEqual(r["lucro"], round(60 - r["custo"], 2))
         self.assertEqual(r["faltam_precos"], [])
 
@@ -41,11 +41,17 @@ class TestOrcamentoA4(unittest.TestCase):
         self.assertEqual(r["impressao_real"], round(13 * 7.2, 2))    # 93,60 de verdade
         self.assertEqual(round(r["custo"] - r["custo_real"], 2), 39.0)
 
-    def test_precos_vazios_avisam_em_vez_de_inventar(self):
-        r = orcamento.calcular(16, 0, "foil_a4")
+    def test_holografico_adesivo_avulso_9_a_folha_de_8_sai_por_72(self):
+        r = orcamento.calcular(10, 0, "foil_a4")   # 2 folhas, cada uma cobrada inteira
+        self.assertEqual((r["folha_preco"], r["pago"], r["faltam_precos"]), (72.0, 144, []))
+        self.assertEqual(orcamento.calcular(9, 0, "foil_a4")["pago"], 144)   # 9 slots = 2 folhas, as duas pagas inteiras
+
+    def test_sem_preco_nenhum_avisa_em_vez_de_inventar(self):
+        r = orcamento.calcular(16, 0, "foil_a4", dict(preco_adesivo=None, folha_preco=None))
         self.assertEqual((r["paginas"], r["pago"]), (2, 0))
-        self.assertEqual(r["faltam_precos"], ["folha_preco"])
-        self.assertIsNone(orcamento.padrao("foil_a4")["folha_preco"])
+        self.assertEqual(r["faltam_precos"], ["preco_adesivo"])
+        self.assertEqual(orcamento.padrao("foil_a4")["preco_adesivo"], 9.0)
+        self.assertEqual(orcamento.padrao("foil_a4")["papel"], 0.375)
 
     def test_equivalencias_a3_a4(self):
         # 72 slots: 4 folhas A3 ou 9 folhas A4; colagem igual (mesmo valor por adesivo)
