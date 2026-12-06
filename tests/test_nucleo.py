@@ -87,7 +87,7 @@ class TestOrcamento(unittest.TestCase):
     def test_exemplo_da_referencia(self):
         r = orcamento.calcular(120)
         self.assertEqual((r["kits"], r["resto"], r["pago"], r["paginas"]), (1, 12, 155, 7))
-        self.assertEqual((r["impressao"], r["colagem"], r["lucro"]), (98, 16, 41))
+        self.assertEqual((r["impressao"], r["colagem"], r["caixa"], r["bulk"], r["lucro"]), (98, 16, 4.8, 6.0, 30.2))   # custo por adesivo: caixa 0,04 e bulk 0,05 (dez/2026)
 
     def test_kit_fechado(self):
         self.assertEqual(orcamento.calcular(108)["pago"], 135)
@@ -345,7 +345,7 @@ class TestPixFicha(unittest.TestCase):
         md, r = ficha.gerar("X", "1", [dict(titulo="t", frentes=["A"] * 191, versos=["V"] * 3)], [], "", "normal", p, "chave", 285, dict(slot=1.25, pct=10))
         conf = md.split("#### Confidencial")[1]
         for trecho in ("1 × kit de 108 slots (6 pág.) = 135", "1 × kit de 72 slots (4 pág.) = 120", "1 × kit final de 18 slots (sobraram 14) = 30",
-                       "Valor da tabela = 285", "Todos os slots a 1,25: 194x1,25 = 243", "Desconto de 10% sobre o pedido (28,5 → 29): 256 (lucro 76)", "Lucro: 285-154-26 = 105", "Colagem: 11 páginas x 18 adesivos x0,13 = 26"):
+                       "Valor da tabela = 285", "Todos os slots a 1,25: 194x1,25 = 243", "Desconto de 10% sobre o pedido (28,5 → 29): 256 (lucro 58,54)", "Lucro: 285-197,46 = 87,54", "Caixa: 7,76", "Bulk: 9,7", "Colagem: 11 páginas x 18 adesivos x0,13 = 26"):
             self.assertIn(trecho, conf)
         md2, _ = ficha.gerar("X", "1", [dict(titulo="t", frentes=["A"] * 172)], [], "", "normal", p, "chave", 243, dict(slot=1.25, pct=10))
         self.assertIn("3 × kit de 18 slots (3 pág.) = 90", md2)

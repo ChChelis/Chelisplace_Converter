@@ -54,7 +54,7 @@
   <div class="linha">
     <div><label for="o-frentes">Frentes</label><input id="o-frentes" type="number" min="0" value="0"></div>
     <div><label for="o-versos">Versos distintos</label><input id="o-versos" type="number" min="0" value="0"></div>
-    <div><label for="o-modo">Modo</label><select id="o-modo"><option value="normal">Normal (A3, 18 por página)</option><option value="foil">Foil</option><option value="foil_a4">Foil A4 (8 por folha)</option></select></div>
+    <div><label for="o-modo">Modo</label><select id="o-modo"><option value="normal">Vinil Adesivo Leitoso (não foil, A3 · 18 por página)</option><option value="foil">Foil A3 (antigo)</option><option value="foil_a4">Vinil Adesivo Holográfico (foil, A4 · 8 por folha)</option></select></div>
   </div>
   <details class="conf" id="o-precos" open><summary>Tabela de preços: kits e preços (valem para este modo)</summary>
     <p class="suave">Esta é a sua tabela de preços: você preenche uma vez e <b>não precisa mexer por pedido</b>. O pedido é dividido sozinho com ela: primeiro o maior kit que couber, depois os menores, e o que sobrar vira um kit final do menor tamanho. A coluna <b>Neste pedido</b> mostra como o pedido atual foi dividido (a conta completa está logo abaixo, em “Como o valor foi calculado”).</p>
@@ -64,7 +64,7 @@
     <button class="peq" id="o-restaurar">Voltar aos preços de fábrica</button>
   </details>
   <details class="conf" id="o-foil-det"><summary>Cartas em foil <span class="suave" id="o-foil-resumo"></span></summary>
-    <p class="suave">Pedido misto: as cartas marcadas aqui vão para <b>folhas A4 foil (8 por folha)</b> e o resto fica normal em páginas A3. Só cartas de <b>XML</b> (com ID) podem ser marcadas. Dupla-face: o verso acompanha a frente. Cada folha A4 é cobrada inteira.</p>
+    <p class="suave">Pedido misto: as cartas marcadas aqui vão para <b>Vinil Adesivo Holográfico (foil, A4, 8 por folha)</b> e o resto fica em <b>Vinil Adesivo Leitoso (não foil, A3, 18 por página)</b>. Só cartas de <b>XML</b> (com ID) podem ser marcadas. Dupla-face: o verso acompanha a frente. Cada folha A4 é cobrada inteira.</p>
     <div class="linha"><input id="o-foil-busca" type="search" placeholder="Filtrar pelo nome da carta"> <button class="peq" id="o-foil-tudo">Escolher tudo foil</button> <button class="peq" id="o-foil-limpar">Tirar tudo do foil</button></div>
     <div id="o-foil-lista"></div>
   </details>
@@ -163,7 +163,7 @@
 
 <section id="montagem" hidden>
   <h2>Montagem das páginas</h2>
-  <p class="suave">Imagens soltas na pasta formam o pedido; a subpasta <b>pares</b> vai para os últimos slots (na ordem do XML). Cada página é um PDF: <b>A3 com 18 cartas</b> ou <b>A4 com 8 cartas</b> (folha foil).</p>
+  <p class="suave">Imagens soltas na pasta formam o pedido; a subpasta <b>pares</b> vai para os últimos slots (na ordem do XML). Cada página é um PDF: <b>Vinil Adesivo Leitoso (não foil, A3) com 18 cartas</b> ou <b>Vinil Adesivo Holográfico (foil, A4) com 8 cartas</b>.</p>
   <p id="m-resumo"></p>
   <div id="m-plano"></div>
   <div id="m-sg-host"></div>
@@ -180,7 +180,7 @@
   </details>
   <div class="conf" id="m-formato">
     <label for="m-fmt">Formato da folha</label>
-    <select id="m-fmt"><option value="A3">A3 · 18 cartas por página</option><option value="A4">A4 · 8 cartas por página (foil)</option></select>
+    <select id="m-fmt"><option value="A3">Vinil Adesivo Leitoso (não foil, A3) · 18 cartas por página</option><option value="A4">Vinil Adesivo Holográfico (foil, A4) · 8 cartas por folha</option></select>
     <div id="m-a4" hidden>
       <p class="suave">Margem da folha A4, em mm (a impressora não imprime ali; o tamanho das cartas nunca muda: o que não couber fica branco e a página avisa). Fica salvo neste navegador.</p>
       <label>Cima <input class="m-marg" type="text" inputmode="decimal" size="4" data-i="0"></label>

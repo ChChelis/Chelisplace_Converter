@@ -409,7 +409,7 @@ async function prepararMontagem() {
   MONT.plano = { raizXml, pares: p.pares, extras: extrasUsados, div };
   MONT.pronta = total > 0 && MONT.incluirExtras !== null && !aguardando && (falta === 0 || MONT.permitirBranco);
 
-  let h = div ? `<p><b>Pedido misto:</b> <b>${nN}</b> slot(s) normais → <b>${Math.ceil(nN / 18)}</b> página(s) A3 de 18 + <b>${nF}</b> slot(s) foil → <b>${Math.ceil(nF / 8)}</b> folha(s) A4 de 8 (${Object.values(foilValido(pedido.fontes, pedido.foil)).reduce((t, v) => t + v, 0)} carta(s) marcada(s) na etapa 2).</p>` + (div.faltam ? `<p class="aviso">${div.faltam} cópia(s) marcada(s) como foil não têm imagem na pasta (veja a Checagem).</p>` : "") : "";
+  let h = div ? `<p><b>Pedido misto:</b> <b>${nN}</b> slot(s) em Vinil Adesivo Leitoso (não foil, A3) → <b>${Math.ceil(nN / 18)}</b> página(s) de 18 + <b>${nF}</b> slot(s) em Vinil Adesivo Holográfico (foil, A4) → <b>${Math.ceil(nF / 8)}</b> folha(s) de 8 (${Object.values(foilValido(pedido.fontes, pedido.foil)).reduce((t, v) => t + v, 0)} carta(s) marcada(s) na etapa 2).</p>` + (div.faltam ? `<p class="aviso">${div.faltam} cópia(s) marcada(s) como foil não têm imagem na pasta (veja a Checagem).</p>` : "") : "";
   h += div ? "" : `<p><b>${raizXml.length}</b> carta(s) do pedido + <b>${p.pares.length}</b> de pares + <b>${nExtras}</b> extra(s) = <b>${total}</b> slot(s) → <b>${Math.ceil(total / pp) || 0}</b> página(s) ${fmtMont.formato} de ${pp}.</p>`;
   if (ignorados) h += `<p class="suave">${ignorados} par(es) ignorado(s) na Checagem: não entram na montagem.</p>`;
   if (faltando) h += `<p class="aviso">${faltando} imagem(ns) do XML ainda não estão na pasta (veja a Checagem).</p>`;
@@ -432,11 +432,11 @@ async function prepararMontagem() {
   }
   if (MONT.adicionadas.length) h += `<div class="conf"><b>${MONT.adicionadas.length} imagem(ns) adicionada(s) aqui</b> <span class="suave">(${nAdd} slot(s); entram depois dos pares; multiplique as cópias de cada uma)</span><ul>${MONT.adicionadas.map((f, k) => `<li>${esc(f.name)} × <input type="number" min="1" max="99" value="${copiasAdd(f)}" style="width:4.5em" data-mca="${k}"> cópia(s)</li>`).join("")}</ul><button class="peq" id="m-add-limpar">Remover as adicionadas</button></div>`;
   if (falta && !aguardando) {
-    h += `<div class="conf"><b class="alerta">${div ? `Faltam ${falta} slot(s) para fechar as páginas (A3: ${nN % 18 ? 18 - (nN % 18) : 0} · folha A4: ${nF % 8 ? 8 - (nF % 8) : 0}; as imagens adicionadas aqui entram no A3 normal).` : `A última página tem ${resto} de ${pp} slots: faltam ${falta}.`}</b><br>Adicione ${falta} imagem(ns) para completar (entram depois dos pares) ou monte assim mesmo, com ${falta} slot(s) em branco <b>só na última página</b> (as demais saem cheias).`;
+    h += `<div class="conf"><b class="alerta">${div ? `Faltam ${falta} slot(s) para fechar as páginas (Leitoso A3: ${nN % 18 ? 18 - (nN % 18) : 0} · Holográfico A4: ${nF % 8 ? 8 - (nF % 8) : 0}; as imagens adicionadas aqui entram no Vinil Adesivo Leitoso (A3)).` : `A última página tem ${resto} de ${pp} slots: faltam ${falta}.`}</b><br>Adicione ${falta} imagem(ns) para completar (entram depois dos pares) ou monte assim mesmo, com ${falta} slot(s) em branco <b>só na última página</b> (as demais saem cheias).`;
     h += `<br><input id="m-add" type="file" accept="image/*" multiple> `;
     h += MONT.permitirBranco ? `<span class="suave">Vai montar com ${falta} slot(s) em branco.</span> <button class="peq" id="m-branco-nao">Desfazer</button>` : `<button class="acao sec" id="m-branco">Montar com ${falta} slot(s) em branco</button>`;
     h += `</div>`;
-  } else if (total && !aguardando) h += `<p class="ok">${div ? "As páginas A3 fecham em 18 e as folhas A4 em 8." : `As páginas fecham em múltiplos de ${pp}.`}</p>`;
+  } else if (total && !aguardando) h += `<p class="ok">${div ? "As páginas do Vinil Adesivo Leitoso (A3) fecham em 18 e as folhas do Holográfico (A4) em 8." : `As páginas fecham em múltiplos de ${pp}.`}</p>`;
   // o que da pasta NÃO entra na montagem (para conferir antes de gerar)
   const fora = [...padrao.map((x) => [x.nome, "verso padrão"]), ...(MONT.incluirExtras === false ? sobra.map((x) => [x.nome, "extra não incluído"]) : [])];
   if (fora.length) h += `<details class="conf"><summary class="suave">${fora.length} imagem(ns) da pasta <b>não entram</b> na montagem</summary><ul>${fora.slice(0, 40).map(([n, why]) => `<li>${esc(n)} <span class="suave">(${why})</span></li>`).join("")}${fora.length > 40 ? `<li class="suave">… e mais ${fora.length - 40}</li>` : ""}</ul></details>`;
@@ -541,7 +541,7 @@ async function avisoFormato() {
     const r = await chamar("info_formato", { formato: "A4", margens: fmtMont.margens });
     const cor = { completa: "ok", reduzida: "aviso", baixa: "alerta", invalida: "alerta" }[r.nivel];
     caixa.innerHTML = r.nivel === "completa"
-      ? `<p class="ok">Cabem 8 cartas por folha com a sangria completa (${r.natural_mm[0].toFixed(1)} mm além do corte).</p>`
+      ? `<p class="ok">Vinil Adesivo Holográfico (foil, A4): cabem 8 cartas por folha com a sangria completa (${r.natural_mm[0].toFixed(1)} mm além do corte).</p>`
       : r.avisos.map((t) => `<p class="${cor}">${esc(t)}</p>`).join("") + (r.nivel === "invalida" ? `<p class="alerta">Com essa margem a montagem sai com as cartas cortadas: diminua a margem.</p>` : "");
   } catch (e) { caixa.innerHTML = `<p class="alerta">${esc(e.message)}</p>`; }
 }
