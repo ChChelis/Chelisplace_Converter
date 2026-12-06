@@ -432,6 +432,9 @@ export function montarCard(b) {
     `Slots: ${slots}`,
     `Páginas: ${paginas}`,
     ...(Math.round(num(b.adesivos)) > 0 ? [`Adesivos a colar: ${Math.round(num(b.adesivos))}`] : []),
+    // material de cada parte do pedido (ex.: "Vinil Adesivo Leitoso (não foil, A3): 2 páginas"); a página manda { nome, folhas, unidade }
+    ...(Array.isArray(b.materiais) ? b.materiais.slice(0, 4).filter((m) => m && txt(m.nome, 80) && Math.round(num(m.folhas)) > 0)
+      .map((m) => `Material: ${txt(m.nome, 80)}: ${Math.round(num(m.folhas))} ${/folha/i.test(txt(m.unidade, 10)) ? (Math.round(num(m.folhas)) === 1 ? "folha" : "folhas") : (Math.round(num(m.folhas)) === 1 ? "página" : "páginas")}`) : []),
     `Valor cobrado: R$ ${valor.toFixed(2).replace(".", ",")}`,
   ];
   if (b.entrouEm) {

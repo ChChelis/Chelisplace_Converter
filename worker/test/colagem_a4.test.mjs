@@ -42,3 +42,12 @@ test("montarCard grava 'Adesivos a colar' só quando vem; lerCard lê de volta",
   assert.equal(lerCard({ id: "1", name: "x", desc }).adesivos, 44);
   assert.doesNotMatch(montarCard({ cliente: "Ana", slots: 18, paginas: 1, valor: 10 }).desc, /Adesivos a colar/);
 });
+
+test("card leva uma linha 'Material:' para cada parte do pedido", () => {
+  const { desc } = montarCard({ cliente: "Ana", slots: 41, paginas: 3, adesivos: 44, valor: 100,
+    materiais: [{ nome: "Vinil Adesivo Leitoso (não foil, A3)", folhas: 2, unidade: "página" }, { nome: "Vinil Adesivo Holográfico (foil, A4)", folhas: 1, unidade: "folha" }] });
+  assert.match(desc, /^Material: Vinil Adesivo Leitoso \(não foil, A3\): 2 páginas$/m);
+  assert.match(desc, /^Material: Vinil Adesivo Holográfico \(foil, A4\): 1 folha$/m);
+  assert.doesNotMatch(montarCard({ cliente: "Ana", slots: 18, paginas: 1, valor: 10 }).desc, /Material:/);   // sem o campo (página antiga): nada muda
+  assert.doesNotMatch(montarCard({ cliente: "Ana", slots: 18, paginas: 1, valor: 10, materiais: [{ nome: "x", folhas: 0 }] }).desc, /Material:/);
+});

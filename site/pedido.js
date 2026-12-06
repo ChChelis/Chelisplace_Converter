@@ -200,6 +200,14 @@ function desenharPrecos() {
 }
 $("#o-kit-add").onclick = () => { pedido.precos[$("#o-modo").value].kits.push({ slots: 18, preco: 30 }); salvarPrecos(); desenharPrecos(); orcar(); };
 $("#o-restaurar").onclick = () => { pedido.precos[$("#o-modo").value] = JSON.parse(JSON.stringify(pedido.padrao[$("#o-modo").value])); salvarPrecos(); desenharPrecos(); orcar(); };
+const MATERIAL_LEITOSO = "Vinil Adesivo Leitoso (não foil, A3)", MATERIAL_HOLO = "Vinil Adesivo Holográfico (foil, A4)";
+// Material de cada parte do pedido, para a linha "Material:" do card do Trello
+function materiaisDoPedido(r) {
+  const partes = r.formato === "misto" ? r.grupos.map((g) => ({ nome: g.formato === "A4" ? MATERIAL_HOLO : MATERIAL_LEITOSO, folhas: g.paginas, unidade: g.formato === "A4" ? "folha" : "página" }))
+    : r.formato === "A4" ? [{ nome: MATERIAL_HOLO, folhas: r.paginas, unidade: "folha" }]
+    : [{ nome: pedido.modo === "foil" ? "Foil A3 (antigo)" : MATERIAL_LEITOSO, folhas: r.paginas, unidade: "página" }];
+  return partes.filter((m) => m.folhas > 0);
+}
 const foilAtivo = () => Object.keys(foilValido(pedido.fontes, pedido.foil)).length > 0;
 function foilDesenhar() {
   const cartas = cartasParaFoil(pedido.fontes), busca = semAcento($("#o-foil-busca").value.trim()), marc = foilValido(pedido.fontes, pedido.foil);
@@ -1216,7 +1224,7 @@ $("#t-criar").onclick = async () => {
   if (!ultimoOrc || !(valorFinal() > 0)) { av.textContent = " Faça o orçamento antes (valor cobrado e slots)."; return; }
   const slots = ultimoOrc.slots, alts = pedido.alteracoes.filter((a) => a.titulo.trim() && a.itens.some((i) => i.texto.trim())).map((a) => ({ titulo: a.titulo.trim(), itens: a.itens.map((i) => i.texto.trim()).filter(Boolean) }));  // o Worker põe o resumo na descrição e o texto inteiro em comentários
   const corpo = {
-    cliente: $("#f-cliente").value.trim(), nomeCliente: $("#f-nome-cliente").value.trim(), telefone: $("#f-tel").value.trim(), slots, paginas: ultimoOrc.paginas, adesivos: ultimoOrc.adesivos || ultimoOrc.paginas * 18, valor: valorFinal(),
+    cliente: $("#f-cliente").value.trim(), nomeCliente: $("#f-nome-cliente").value.trim(), telefone: $("#f-tel").value.trim(), slots, paginas: ultimoOrc.paginas, materiais: materiaisDoPedido(ultimoOrc), adesivos: ultimoOrc.adesivos || ultimoOrc.paginas * 18, valor: valorFinal(),
     pastaUrl: sessao.pasta && sessao.pasta.drive ? `https://drive.google.com/drive/folders/${sessao.pasta.drive.id}` : "",
     alteracoes: alts, cardId: pedido.cardId || undefined,
   };
