@@ -17,10 +17,13 @@ MODO_FOLHA_A4 = "foil_a4"    # cada folha A4 é cobrada inteira (o preço vem do
 # Custo por adesivo (dez/2026, vale daqui para frente). Impressão, papel e colagem pagam a folha inteira (folhas x slots por folha);
 # caixa e bulk contam só os slots do pedido (sem caixa o pedido, é só lucro). Vinil Adesivo Leitoso (A3): impressão 14/18 já embutida o papel.
 CAIXA_SLOT = 0.04
+CAIXA_SLOT_A4 = 0.10         # no foil a caixa pesa mais por adesivo: a gráfica cobra o mesmo até 5 folhas (40 slots), então não dilui melhor que isso
 BULK_SLOT = 0.05
 IMPRESSAO_SLOT_A4 = 1.275    # Vinil Adesivo Holográfico (foil, A4): pior faixa da gráfica, 10,20 por folha / 8 slots
 PAPEL_SLOT_A4 = 0.375         # R$ 3 por folha A4 ÷ 8 slots
-PRECO_ADESIVO_A4 = 9.0        # Vinil Adesivo Holográfico (foil, A4): adesivo avulso (a folha de 8 sai por 72), enquanto for A4
+PRECO_ADESIVO_A4 = 9.0        # Vinil Adesivo Holográfico (foil, A4): adesivo avulso (1 unidade) a R$ 9,00, enquanto for A4
+PRECO_KIT_A4 = 675.0          # no lote de 100: 6,75 por adesivo; conta 104 slots (13 folhas de 8), como o Leitoso conta 108 (6 páginas) para o lote de 100
+KIT_SLOTS_A4 = 104
 # Faixas da gráfica para a folha A4 (R$ por folha), pelo número de folhas ARREDONDADO PARA CIMA: [de, até (None = sem limite), preço]
 FAIXAS_A4 = [[1, 5, 10.20], [6, 10, 9.20], [11, 50, 7.20], [51, 100, 6.00], [101, None, 5.80]]
 
@@ -32,9 +35,9 @@ def inteiro(x):
 
 def padrao(modo="normal"):
     """Preços de partida de um modo (cópia editável): kits [{slots, preco}], avulso, impressão e colagem."""
-    if modo == MODO_FOLHA_A4:  # folha A4: sem kit por enquanto; preço da folha e custo de impressão da folha começam vazios (None)
-        return dict(kits=[], avulso=0, colagem=COLAGEM_SLOT, preco_adesivo=PRECO_ADESIVO_A4, folha_preco=None, impressao_slot=IMPRESSAO_SLOT_A4, papel=PAPEL_SLOT_A4,
-                    caixa=CAIXA_SLOT, bulk=BULK_SLOT, faixas_a4=[list(f) for f in FAIXAS_A4])
+    if modo == MODO_FOLHA_A4:  
+        return dict(kits=[dict(slots=KIT_SLOTS_A4, preco=PRECO_KIT_A4)], avulso=PRECO_ADESIVO_A4, colagem=COLAGEM_SLOT, impressao_slot=IMPRESSAO_SLOT_A4,
+                    papel=PAPEL_SLOT_A4, caixa=CAIXA_SLOT_A4, bulk=BULK_SLOT, faixas_a4=[list(f) for f in FAIXAS_A4])
     t = TABELAS[modo]
     d = dict(kits=[dict(slots=t["kit_slots"], preco=t["kit_preco"])], avulso=t["avulso"], colagem=COLAGEM_SLOT)
     if modo == "normal":
@@ -52,9 +55,8 @@ def calcular(frentes, versos=0, modo="normal", precos=None):
     """
     p = {**padrao(modo), **(precos or {})}
     slots = int(frentes) + int(versos)
-    if modo == MODO_FOLHA_A4:
-        return _calcular_folhas_a4(slots, p)
-    paginas = math.ceil(slots / SLOTS_POR_PAGINA)
+    a4 = modo == MODO_FOLHA_A4
+    paginas = math.ceil(slots / (SLOTS_POR_FOLHA_A4 if a4 else SLOTS_POR_PAGINA))
     kits_def = sorted((k for k in p["kits"] if k["slots"] > 0), key=lambda k: -k["slots"])
     resto, kits, pago, usados = slots, 0, 0.0, []
     for k in kits_def:
@@ -77,6 +79,8 @@ def calcular(frentes, versos=0, modo="normal", precos=None):
         else:
             kit_final = dict(slots=resto, kit=None, qtd=1, preco=avulso_total)  # sem kit menor: cobra por slot avulso
     pago = inteiro(pago) + (kit_final["preco"] if kit_final else 0)
+    if a4:  # o preço é por adesivo (kit/avulso), como no Leitoso; as folhas incompletas ficam por conta do Chelis (completar, oferecer mais, esperar outros pedidos)
+        return _fechar_a4(slots, paginas, p, dict(kits=kits, usados=usados, kit_final=kit_final, resto=resto, pago=pago))
     if modo == "normal":
         impressao = paginas * float(p["impressao_pagina"])
     else:
@@ -113,21 +117,14 @@ def preco_folha_a4(folhas, faixas=None):
     return float((faixas or FAIXAS_A4)[-1][2])
 
 
-def _calcular_folhas_a4(slots, p):
-    """Folha A4 foil: 8 slots por folha, cada folha cobrada inteira ao cliente (mesmo que não complete) pelo preço da folha.
+def _fechar_a4(slots, paginas, p, preco):
+    """Custos do Vinil Adesivo Holográfico (foil, A4, 8 por folha); o valor cobrado (`preco`) vem do kit/avulso.
 
-    Custo: impressão e papel pelos adesivos da folha inteira (folhas x 8 x valor por adesivo), colagem idem, caixa e bulk pelos slots.
-    A impressão da tabela usa 1,275 por adesivo (10,20 por folha, a pior faixa da gráfica) para todos os pedidos; `impressao_real` usa a faixa
-    da gráfica para o número de folhas (arredondado para cima) e serve para saber o custo verdadeiro antes de dar desconto.
-    Sem preço (adesivo avulso nem folha) vale 0 e vem em `faltam_precos`.
+    Impressão, papel e colagem pagam a folha inteira (folhas x 8 x valor por adesivo); caixa e bulk contam só os slots do pedido.
+    A impressão da tabela usa 1,275 por adesivo (10,20 por folha, a pior faixa da gráfica) para todos os pedidos; `impressao_real`
+    usa a faixa da gráfica para o número de folhas (arredondado para cima) e serve para saber o custo verdadeiro antes de dar desconto.
     """
-    paginas = math.ceil(slots / SLOTS_POR_FOLHA_A4)
     adesivos = paginas * SLOTS_POR_FOLHA_A4
-    preco = _numero(p.get("folha_preco"))   # preço da folha dado à mão; sem ele vale o adesivo avulso x 8
-    if preco is None and _numero(p.get("preco_adesivo")) is not None:
-        preco = round(float(p["preco_adesivo"]) * SLOTS_POR_FOLHA_A4, 2)
-    faltam = [k for k, v in (("preco_adesivo", preco),) if v is None]
-    pago = inteiro(paginas * (preco or 0))
     impressao = round(adesivos * float(_numero(p.get("impressao_slot")) or 0), 2)
     faixa = preco_folha_a4(paginas, p.get("faixas_a4")) if paginas else 0.0
     impressao_real = round(paginas * faixa, 2)
@@ -135,9 +132,9 @@ def _calcular_folhas_a4(slots, p):
     papel, caixa, bulk = _outros_custos(slots, adesivos, p)
     custo = round(impressao + papel + colagem + caixa + bulk, 2)
     return dict(slots=slots, paginas=paginas, formato="A4", slots_por_pagina=SLOTS_POR_FOLHA_A4, adesivos=adesivos,
-                kits=0, usados=[], kit_final=None, resto=0, folha_preco=preco, pago=pago, impressao=impressao, impressao_real=impressao_real,
-                faixa_folha=faixa, papel=papel, colagem=colagem, caixa=caixa, bulk=bulk, custo=custo,
-                custo_real=round(custo - impressao + impressao_real, 2), lucro=round(pago - custo, 2), faltam_precos=faltam)
+                impressao=impressao, impressao_real=impressao_real, faixa_folha=faixa, papel=papel, colagem=colagem, caixa=caixa, bulk=bulk,
+                custo=custo, custo_real=round(custo - impressao + impressao_real, 2), lucro=round(preco["pago"] - custo, 2),
+                faltam_precos=[], **preco)
 
 
 def calcular_misto(grupos):

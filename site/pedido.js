@@ -132,17 +132,20 @@ $("#e-deck").onchange = async (e) => {
 };
 
 // ---------- orçamento ----------
-const VERSAO_PRECOS = 3;   // 3: Leitoso 1,50 no lote de 100 (kit de 108 a R$ 150) e unidade 2,00; Holográfico adesivo avulso 9 e custos novos
+const VERSAO_PRECOS = 4;   // 4: Holográfico cobrado por adesivo (avulso 9, lote de 100 a 6,75) e caixa 0,10; 3: Leitoso 1,50 no lote de 100 (kit de 108 a R$ 150) e unidade 2,00
 async function carregarPrecos() {
   await pronto;
   pedido.padrao = await chamar("orcamento_padrao");
   const salvo = lerJson("precos", {});
   pedido.precos = { normal: { ...pedido.padrao.normal, ...(salvo.normal || {}) }, foil: { ...pedido.padrao.foil, ...(salvo.foil || {}) }, foil_a4: { ...pedido.padrao.foil_a4, ...(salvo.foil_a4 || {}) } };
   // Atualização de preços (dez/2026): o que você salvou antes vale mais que o padrão, então a tabela nova é aplicada UMA vez (guarda a versão)
-  if ((+guardado.ler("precos_v") || 1) < VERSAO_PRECOS) {
-    const n = pedido.padrao.normal, q = pedido.precos.normal;
-    Object.assign(q, { kits: JSON.parse(JSON.stringify(n.kits)), avulso: n.avulso, avulso_auto: false, resto_em_kit: false, caixa: n.caixa, bulk: n.bulk, papel: n.papel });
-    pedido.precos.foil_a4 = JSON.parse(JSON.stringify(pedido.padrao.foil_a4));
+  const vSalva = +guardado.ler("precos_v") || 1;
+  if (vSalva < VERSAO_PRECOS) {
+    if (vSalva < 3) {   // v3: Leitoso lote de 100 (kit de 108 a 150) e avulso 2,00
+      const n = pedido.padrao.normal, q = pedido.precos.normal;
+      Object.assign(q, { kits: JSON.parse(JSON.stringify(n.kits)), avulso: n.avulso, avulso_auto: false, resto_em_kit: false, caixa: n.caixa, bulk: n.bulk, papel: n.papel });
+    }
+    pedido.precos.foil_a4 = JSON.parse(JSON.stringify(pedido.padrao.foil_a4));   // v4: Holográfico por adesivo (avulso 9, lote de 100 a 6,75), caixa 0,10
     guardado.gravar("precos_v", String(VERSAO_PRECOS)); salvarPrecos();
   }
   for (const m of ["normal", "foil"]) {  // quem tem um kit de até 18 slots quer o resto como kit fechado, a menos que já tenha escolhido
@@ -168,22 +171,8 @@ function precosEfetivos(modo) {
 }
 const ehA4 = (modo) => modo === "foil_a4";
 const slotsPorFolha = (modo = $("#o-modo").value) => (ehA4(modo) ? 8 : 18);   // folha A4: 4x2 cartas; A3: 3x6 (confere com nucleo/formatos.py)
-function desenharPrecosA4(p) {   // Vinil Adesivo Holográfico (foil, A4): o valor cobrado por folha começa vazio até você definir; os custos já vêm preenchidos
-  $("#o-kits").innerHTML = ""; $("#o-kit-add").hidden = true;
-  const campo = (id, rot, v, dica = "") => `<div><label>${rot}</label><input type="number" min="0" step="0.0001" data-pa4="${id}" value="${v ?? ""}" placeholder="${dica}"></div>`;
-  const faixas = (p.faixas_a4 || []).map((f, i) => `<tr><td>${f[0]}${f[1] == null ? " em diante" : " a " + f[1]} folhas</td><td><input type="number" min="0" step="0.01" data-faixa="${i}" value="${f[2]}"></td></tr>`).join("");
-  $("#o-campos").innerHTML = campo("preco_adesivo", `Valor cobrado do cliente por adesivo avulso (R$; a folha de 8 sai por R$ ${fmt((p.preco_adesivo || 0) * 8)}, cobrada inteira mesmo incompleta)`, p.preco_adesivo, "ainda sem valor") +
-    campo("impressao_slot", "Impressão por adesivo (R$; 1,275 = 10,20 por folha, a pior faixa da gráfica; vale para todos os pedidos)", p.impressao_slot) +
-    campo("papel", "Papel por adesivo (R$)", p.papel) + campo("colagem", "Colagem por adesivo (R$; paga pela folha inteira de 8)", p.colagem) +
-    campo("caixa", "Caixa por adesivo (R$; só os slots do pedido)", p.caixa) + campo("bulk", "Bulk por adesivo (R$; só os slots do pedido)", p.bulk) +
-    `<div><label>Faixas da gráfica (R$ por folha, pelo nº de folhas arredondado para cima; só para saber o custo real antes de dar desconto)</label><table>${faixas}</table></div>`;
-  $("#o-campos").querySelectorAll("input[data-pa4]").forEach((el) => (el.oninput = () => { p[el.dataset.pa4] = el.value === "" ? (el.dataset.pa4 === "preco_adesivo" ? null : 0) : +el.value; salvarPrecos(); orcar(); }));
-  $("#o-campos").querySelectorAll("input[data-faixa]").forEach((el) => (el.oninput = () => { p.faixas_a4[+el.dataset.faixa][2] = +el.value || 0; salvarPrecos(); orcar(); }));
-}
 function desenharPrecos() {
   const modo = $("#o-modo").value, p = pedido.precos[modo];
-  $("#o-kit-add").hidden = false;
-  if (ehA4(modo)) return desenharPrecosA4(p);
   $("#o-kits").innerHTML = `<tr><th>Kit (slots)</th><th>Preço (R$)</th><th class="suave">Equivale a</th><th class="suave">Neste pedido</th><th></th></tr>` + p.kits.map((k, i) =>
     `<tr><td><input type="number" min="1" data-k="${i}" data-c="slots" value="${k.slots}"></td><td><input type="number" min="0" step="0.01" data-k="${i}" data-c="preco" value="${k.preco}"></td>
      <td class="suave" id="o-eq-${i}"></td><td id="o-uso-${i}"></td><td><button class="peq" data-krm="${i}">Remover</button></td></tr>`).join("") + `<tr><td colspan="5" class="suave" id="o-uso-resto"></td></tr>`;
@@ -192,15 +181,18 @@ function desenharPrecos() {
   $("#o-campos").innerHTML = `<div><label>Preço por slot avulso (R$)</label><input type="number" min="0" step="0.0001" data-p="avulso" value="${+ef.avulso.toFixed(4)}" ${auto ? "disabled" : ""}>
       <label style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="checkbox" id="o-avulso-auto" ${auto ? "checked" : ""}> calcular pelo menor kit</label>
       <label style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="checkbox" id="o-resto-kit" ${p.resto_em_kit ? "checked" : ""}> o que sobrar vira um kit do menor tamanho</label></div>` +
-    campo("colagem", "Colagem por adesivo (R$; paga pela página inteira)", p.colagem) +
+    campo("colagem", `Colagem por adesivo (R$; paga pela ${ehA4(modo) ? "folha" : "página"} inteira)`, p.colagem) +
     (p.caixa !== undefined ? campo("caixa", "Caixa por adesivo (R$; só os slots do pedido; sem caixa é lucro)", p.caixa) + campo("bulk", "Bulk por adesivo (R$; a carta de trás; só os slots do pedido)", p.bulk) + campo("papel", "Papel por adesivo (R$; 0 = já embutido na impressão)", p.papel) : "") +
     (p.impressao_pagina !== undefined ? campo("impressao_pagina", "Impressão por página (R$)", p.impressao_pagina)
-      : campo("impressao_kit", "Impressão por kit foil (R$)", p.impressao_kit) + campo("impressao_pagina_extra", "Página extra foil (R$)", p.impressao_pagina_extra));
+      : p.impressao_slot !== undefined ? campo("impressao_slot", "Impressão por adesivo (R$; 1,275 = 10,20 por folha, a pior faixa da gráfica; vale para todos os pedidos)", p.impressao_slot)
+        + `<div><label>Faixas da gráfica (R$ por folha A4, pelo nº de folhas arredondado para cima; só para saber o custo real antes de dar desconto)</label><table>${(p.faixas_a4 || []).map((f, i) => `<tr><td>${f[0]}${f[1] == null ? " em diante" : " a " + f[1]} folhas</td><td><input type="number" min="0" step="0.01" data-faixa="${i}" value="${f[2]}"></td></tr>`).join("")}</table></div>`
+        : campo("impressao_kit", "Impressão por kit foil (R$)", p.impressao_kit) + campo("impressao_pagina_extra", "Página extra foil (R$)", p.impressao_pagina_extra));
   const eq = () => p.kits.forEach((k, i) => { const el = $("#o-eq-" + i); if (el) el.textContent = k.slots > 0 ? `${Math.ceil(k.slots / 18)} página(s) · R$ ${fmt(k.preco / k.slots)}/slot` : ""; });
   eq();
   $("#o-kits").querySelectorAll("input").forEach((el) => (el.oninput = () => { p.kits[+el.dataset.k][el.dataset.c] = +el.value; salvarPrecos(); eq(); const av = $("#o-campos [data-p=avulso]"); if (p.avulso_auto === true) av.value = +precosEfetivos(modo).avulso.toFixed(4); orcar(); }));
   $("#o-kits").querySelectorAll("[data-krm]").forEach((b) => (b.onclick = () => { p.kits.splice(+b.dataset.krm, 1); salvarPrecos(); desenharPrecos(); orcar(); }));
   $("#o-campos").querySelectorAll("input[data-p]").forEach((el) => (el.oninput = () => { p[el.dataset.p] = +el.value; salvarPrecos(); orcar(); }));
+  $("#o-campos").querySelectorAll("input[data-faixa]").forEach((el) => (el.oninput = () => { p.faixas_a4[+el.dataset.faixa][2] = +el.value || 0; salvarPrecos(); orcar(); }));
   $("#o-resto-kit").onchange = (e) => { p.resto_em_kit = e.target.checked; salvarPrecos(); orcar(); };
   $("#o-avulso-auto").onchange = (e) => { p.avulso_auto = e.target.checked; if (!e.target.checked) p.avulso = +precosEfetivos(modo).avulso.toFixed(4); salvarPrecos(); desenharPrecos(); orcar(); };
 }
@@ -240,13 +232,13 @@ async function orcar() {
   const pago = valorFinal();
   // divisão automática: primeiro os kits maiores, depois os menores; o que sobra vira um kit final, cobrado pelo preço avulso
   const a4 = r.formato === "A4", misto = r.formato === "misto";
-  const contas = misto ? r.grupos.filter((g) => g.slots > 0).map((g) => g.formato === "A4" ? `Vinil Adesivo Holográfico (foil, A4): ${g.slots} slots = ${g.paginas} folha(s) × ${g.folha_preco == null ? "?" : reais(g.folha_preco)} = ${reais(g.pago)}` : `Vinil Adesivo Leitoso (não foil, A3): ${g.slots} slots = ${g.paginas} página(s) = ${reais(g.pago)}`) : a4 ? [`${r.paginas} folha(s) A4 × ${r.folha_preco == null ? "?" : reais(r.folha_preco)} = ${reais(r.pago)}`] : [...r.usados.map((u) => `${u.qtd} × kit de ${u.slots} slots (${u.qtd * u.slots / 18} pág.) = ${reais(u.qtd * u.preco)}`),
+  const contas = misto ? r.grupos.filter((g) => g.slots > 0).map((g) => `${g.formato === "A4" ? "Vinil Adesivo Holográfico (foil, A4)" : "Vinil Adesivo Leitoso (não foil, A3)"}: ${g.slots} slots = ${g.paginas} ${g.formato === "A4" ? "folha(s) de 8" : "página(s) de 18"} = ${reais(g.pago)}`) : [...r.usados.map((u) => `${u.qtd} × kit de ${u.slots} slots (${u.qtd * u.slots / 18} pág.) = ${reais(u.qtd * u.preco)}`),
     ...(r.kit_final ? [r.kit_final.kit
       ? `${r.kit_final.qtd} × kit final de ${r.kit_final.kit} slots (sobraram ${r.kit_final.slots}) = ${reais(r.kit_final.preco)}`
       : `${r.kit_final.slots} slots avulsos × R$ ${fmt(pr.avulso)} = ${reais(r.kit_final.preco)}`] : [])];
   $("#o-tabela").innerHTML = [
     ["Slots (frentes + versos)", r.slots], misto ? ["Folhas", `${r.paginas_a3} página(s) A3 (Vinil Adesivo Leitoso) + ${r.paginas_a4} folha(s) A4 (Vinil Adesivo Holográfico)`] : [a4 ? "Folhas A4 (Vinil Adesivo Holográfico, 8 slots cada)" : "Páginas A3 (Vinil Adesivo Leitoso)", r.paginas],
-    ...((r.faltam_precos || []).length ? [["Falta preencher", `<span class="alerta">${r.faltam_precos.map((k) => ({ preco_adesivo: "valor do adesivo avulso (Vinil Adesivo Holográfico)", folha_preco: "valor da folha A4 (Vinil Adesivo Holográfico)" }[k] || k)).join(" e ")} (na tabela de preços acima)</span>`]] : []),
+    ...((r.faltam_precos || []).length ? [["Falta preencher", `<span class="alerta">${r.faltam_precos.map((k) => ({}[k] || k)).join(" e ")} (na tabela de preços acima)</span>`]] : []),
     ["Como o valor foi calculado", contas.length ? contas.join("<br>") + `<br><span class="suave">total: ${reais(r.pago)}</span>` : "—"],
     ["Valor cobrado do cliente" + (pago !== r.pago ? " (combinado)" : ""), `<b>${reais(pago)}</b>`],
     [`<span class="aviso">Só para você</span> · impressão${a4 || misto ? ' <span class="suave">(tabela: 10,20 por folha A4)</span>' : ""}`, reais(r.impressao)],
@@ -296,8 +288,6 @@ function desenharDescontos(r) {
   const p = pedido.precos[pedido.modo];
   if (!descSlotEditado) {  // começa no menor preço por slot que a tabela já pratica (o "primeiro nível", ex.: 135 ÷ 108 = 1,25)
     const taxas = p.kits.filter((k) => k.slots > 0).map((k) => k.preco / k.slots);
-    const fa4 = pedido.precos.foil_a4 && pedido.precos.foil_a4.preco_adesivo;   // Holográfico (A4) não tem kit: o "primeiro nível" é o preço do adesivo avulso
-    if (!taxas.length && fa4 > 0 && (ehA4(pedido.modo) || r.formato === "misto")) taxas.push(fa4);
     $("#d-slot").value = taxas.length ? +Math.min(...taxas).toFixed(4) : "";
   }
   const slot = +$("#d-slot").value || 0, pct = Math.min(Math.max(+$("#d-pct").value || 0, 0), 100);

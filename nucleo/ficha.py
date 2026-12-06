@@ -18,8 +18,6 @@ def raciocinio(r, p, slots, descontos, pago, partes=None, modo="normal", precos=
     """Linhas (confidenciais) que explicam o preço: divisão em kits, descontos possíveis e custo."""
     a4 = r.get("formato") == "A4"
     L = ["Como o valor foi calculado", f"\t- {slots} slots = {r['paginas']} " + ("folhas A4 de Vinil Adesivo Holográfico (foil, 8 slots cada)" if a4 else "páginas A3 de Vinil Adesivo Leitoso (não foil)")]
-    if a4:
-        L.append(f"\t- {r['paginas']} folha(s) A4 × {_n(r['folha_preco']) if r.get('folha_preco') is not None else '?'} (cada folha é cobrada inteira) = {_n(r['pago'])}")
     for u in r["usados"]:
         L.append(f"\t- {u['qtd']} × kit de {u['slots']} slots ({_n(u['qtd'] * u['slots'] / orcamento.SLOTS_POR_PAGINA)} pág.) = {_n(u['qtd'] * u['preco'])}")
     kf = r.get("kit_final")
@@ -101,11 +99,9 @@ def gerar(cliente, telefone, fontes, alteracoes, conclusao, modo, precos, chave_
 
 
 def _linhas_grupo(rotulo, g):
-    """Como o valor de UM grupo (A3 normal ou A4 foil) foi calculado."""
-    if g.get("formato") == "A4":
-        pre = _n(g["folha_preco"]) if g.get("folha_preco") is not None else "?"
-        return [f"\t- {rotulo}: {g['slots']} slots = {g['paginas']} folha(s) A4 de 8 × {pre} (cada folha é cobrada inteira) = {_n(g['pago'])}"]
-    L = [f"\t- {rotulo}: {g['slots']} slots = {g['paginas']} página(s) A3"]
+    """Como o valor de UM grupo (Leitoso A3 ou Holográfico A4) foi calculado."""
+    unidade = "folha(s) A4 de 8" if g.get("formato") == "A4" else "página(s) A3"
+    L = [f"\t- {rotulo}: {g['slots']} slots = {g['paginas']} {unidade}"]
     for u in g["usados"]:
         L.append(f"\t\t- {u['qtd']} × kit de {u['slots']} slots = {_n(u['qtd'] * u['preco'])}")
     kf = g.get("kit_final")
