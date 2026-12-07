@@ -112,6 +112,13 @@ def features(ref, rtok, cand, ctok):
 
 
 def pairs():
+    """Pares conferidos com a imagem de referência no cache; os sem referência (ex.: páginas da Liga que já não existem) ficam de fora."""
+    for k, g, cands, refp in _pairs():
+        if os.path.exists(refp):
+            yield k, g, cands, refp
+
+
+def _pairs():
     g = json.load(open(os.path.join(TS, "gabarito.json"), encoding="utf-8"))
     for k in sorted(g):
         meta = json.load(open(os.path.join(TS, k, "candidates.json"), encoding="utf-8"))
