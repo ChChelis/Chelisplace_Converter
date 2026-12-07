@@ -196,7 +196,8 @@ def montar_pdf(destino, modo, imagens, cont):
     ct = p.reservar(); fonte = p.add(b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>")
     cs = ""
     if modo == "rgb" and EMBUTIR_SRGB:
-        icc = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+        arq = Path(__file__).with_name("srgb.icc")   # perfil guardado em arquivo: o Pillow do Pyodide não tem lcms (createProfile falha)
+        icc = arq.read_bytes() if arq.is_file() else ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
         n_icc = p.add(p.stream("/N 3/Alternate/DeviceRGB/Filter/FlateDecode", zlib.compress(icc)))
         cs = f"/ColorSpace<</CS0[/ICCBased {n_icc} 0 R]>>"
     xo = ""
