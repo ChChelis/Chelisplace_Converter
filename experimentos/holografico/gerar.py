@@ -203,7 +203,15 @@ def montar_pdf(destino, modo, imagens, cont):
     xo = ""
     for nome, im in imagens.items():
         if modo == "cmyk":
-            dic = f"/Type/XObject/Subtype/Image/Width {im.width}/Height {im.height}/ColorSpace/DeviceCMYK/BitsPerComponent 8/Filter/DCTDecode/Decode[1 0 1 0 1 0 1 0]"
+            # CMYK sem perda (Flate + predictor PNG "Up"), sem Decode e sem marca Adobe: não depende da convenção de inversão do JPEG CMYK
+            # (que o Corel interpretava errado e mostrava as cartas como negativo; Windows e Affinity liam certo).
+            a = np.asarray(im, np.uint8).reshape(im.height, im.width * 4).astype(np.int16)
+            up = a.copy(); up[1:] = (a[1:] - a[:-1]) & 255
+            dados = zlib.compress(np.concatenate([np.full((im.height, 1), 2, np.uint8), up.astype(np.uint8)], 1).tobytes(), 9)
+            dic = (f"/Type/XObject/Subtype/Image/Width {im.width}/Height {im.height}/ColorSpace/DeviceCMYK/BitsPerComponent 8"
+                   f"/Filter/FlateDecode/DecodeParms<</Predictor 15/Colors 4/BitsPerComponent 8/Columns {im.width}>>")
+            xo += f"/{nome} {p.add(p.stream(dic, dados))} 0 R"
+            continue
         else:
             cspace = f"[/ICCBased {n_icc} 0 R]" if EMBUTIR_SRGB else "/DeviceRGB"
             dic = f"/Type/XObject/Subtype/Image/Width {im.width}/Height {im.height}/ColorSpace{cspace}/BitsPerComponent 8/Filter/DCTDecode"
