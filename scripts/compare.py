@@ -184,6 +184,8 @@ def cmd_ocr():
     for k, _, cands, refp in pairs():
         ocr_footer(refp, "ref_" + k)
         for c in cands:
+            if not os.path.exists(os.path.join(CACHE, f"mpc_{c['id']}.jpg")):
+                continue  # miniatura que o MPCFill já não tem: o treino também a ignora
             ocr_footer(os.path.join(CACHE, f"mpc_{c['id']}.jpg"), c["id"])
             n += 1
     print("ocr ok:", n, "candidatos")
