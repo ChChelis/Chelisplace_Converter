@@ -1,0 +1,61 @@
+{
+  "arte": "testset/mrd_98_krark-clan-shaman/ref.jpg",
+  "conversao_cmyk": "própria (GCR k=k0^1.6, TAC 260%), SEM perfil ICC",
+  "parametros": {
+    "expoente_curva": 0.7,
+    "calor_M": 0.05,
+    "calor_Y": 0.03,
+    "vibrance": 0.25,
+    "TAC": 260
+  },
+  "slots": {
+    "1": {
+      "curva": 1,
+      "calor": 1,
+      "saturacao": 1,
+      "descricao": "curva + calor + saturacao"
+    },
+    "2": {
+      "curva": 1,
+      "calor": 0,
+      "saturacao": 0,
+      "descricao": "curva"
+    },
+    "3": {
+      "curva": 1,
+      "calor": 1,
+      "saturacao": 0,
+      "descricao": "curva + calor"
+    },
+    "4": {
+      "curva": 0,
+      "calor": 1,
+      "saturacao": 0,
+      "descricao": "calor"
+    },
+    "5": {
+      "curva": 0,
+      "calor": 0,
+      "saturacao": 0,
+      "descricao": "referência (igual ao pipeline de hoje)"
+    },
+    "6": {
+      "curva": 0,
+      "calor": 1,
+      "saturacao": 1,
+      "descricao": "calor + saturacao"
+    },
+    "7": {
+      "curva": 0,
+      "calor": 0,
+      "saturacao": 1,
+      "descricao": "saturacao"
+    },
+    "8": {
+      "curva": 1,
+      "calor": 0,
+      "saturacao": 1,
+      "descricao": "curva + saturacao"
+    }
+  }
+}
