@@ -98,7 +98,7 @@ const acoes = {
   // Um lote de imagens por vez, para não estourar a memória do navegador.
   async redim({ grupo, arquivos }) {
     gravar("/w/in", arquivos);
-    const dest = { pares: "/w/png_pares", extras: "/w/png_extras", f_raiz: "/w/png_f", f_pares: "/w/png_f_pares" }[grupo] || "/w/png";
+    const dest = { pares: "/w/png_pares", extras: "/w/png_extras", f_raiz: "/w/png_f", f_pares: "/w/png_f_pares", f_extras: "/w/png_f_extras" }[grupo] || "/w/png";
     py.globals.set("a", ["/w/in", dest]);
     py.runPython("web.redimensionar_pasta(*a)");
     limpar("/w/in");

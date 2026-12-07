@@ -47,3 +47,11 @@ test("escolher tudo foil: todas as cópias de todas as cartas com ID (pendentes 
   const r = contarFoil(fontes, foilTudo(fontes));
   assert.deepEqual([r.frentes, r.versos], [4, 1]);
 });
+
+test("extras vão para o grupo escolhido (foil quando o pedido é quase todo foil)", () => {
+  const arq = (n) => ({ nome: n });
+  const args = [{ raiz: [arq("Comandante (B).png")], pares: [], extras: [arq("Extra (E).png")] }, [{ ...fontes[0] }], { B: 1 }, idDe];
+  const n = dividirFoil(...args), f = dividirFoil(...args, "foil");
+  assert.deepEqual([n.normal.extras.length, n.foil.extras.length], [1, 0]);
+  assert.deepEqual([f.normal.extras.length, f.foil.extras.length, f.destinoExtras], [0, 1, "foil"]);
+});

@@ -40,8 +40,8 @@ function nomesComFoil(fonte, slotsFoil, nomeDe = (c) => c.nome) {
 }
 // Divide os arquivos da montagem em dois grupos. `idDoArq(nome)` devolve o ID do nome do arquivo.
 // raiz: as primeiras N cópias (em ordem de nome) de cada ID marcado vão para o foil; pares: o par inteiro vai para o foil se a frente (ou o verso, ligado à frente
-// pelo XML) é de carta marcada; extras ficam no normal.
-function dividirFoil({ raiz, pares, extras }, fontes, foil, idDoArq) {
+// pelo XML) é de carta marcada; extras e imagens adicionadas vão para `destinoExtras` ("normal" ou "foil").
+function dividirFoil({ raiz, pares, extras }, fontes, foil, idDoArq, destinoExtras = "normal") {
   const valido = foilValido(fontes, foil);
   if (!Object.keys(valido).length) return null;
   const frenteDoVerso = new Map();
@@ -54,6 +54,7 @@ function dividirFoil({ raiz, pares, extras }, fontes, foil, idDoArq) {
     if (valido[id] || valido[frenteDoVerso.get(id)]) { fP.push(a); if (resto[id] > 0) resto[id]--; } else nP.push(a);   // a frente do par cobre uma cópia marcada
   }
   const faltam = Object.values(resto).reduce((s, n) => s + n, 0);   // cópias marcadas sem arquivo na pasta
-  return { normal: { raiz: nR, pares: nP, extras: extras || [] }, foil: { raiz: fR, pares: fP, extras: [] }, faltam };
+  const ex = extras || [], foilEx = destinoExtras === "foil";
+  return { normal: { raiz: nR, pares: nP, extras: foilEx ? [] : ex }, foil: { raiz: fR, pares: fP, extras: foilEx ? ex : [] }, faltam, destinoExtras: foilEx ? "foil" : "normal" };
 }
 if (typeof module !== "undefined") module.exports = { foilTudo, cartasParaFoil, foilValido, contarFoil, nomesComFoil, dividirFoil };

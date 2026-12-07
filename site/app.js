@@ -398,15 +398,21 @@ async function prepararMontagem() {
   const copiasAdd = (f) => MONT.copiasAdd.get(f) || 1, nAdd = MONT.adicionadas.reduce((n, f) => n + copiasAdd(f), 0);
   const nExtras = extrasUsados.length + nAdd;
   // pedido misto (cartas marcadas como foil na etapa 2): o foil vai em folhas A4 (8) e o resto em páginas A3 (18), cada um com os seus brancos na última página
-  const div = typeof dividirFoil === "function" && typeof pedido !== "undefined" && pedido.foil ? dividirFoil({ raiz: raizXml, pares: p.pares, extras: extrasUsados }, pedido.fontes, pedido.foil, idDoNomeArquivo) : null;
+  const temFoil = typeof dividirFoil === "function" && typeof pedido !== "undefined" && pedido.foil;
+  const div0 = temFoil ? dividirFoil({ raiz: raizXml, pares: p.pares, extras: [] }, pedido.fontes, pedido.foil, idDoNomeArquivo) : null;
+  // para onde vão as imagens extras e as adicionadas aqui: sugestão = o grupo que ainda precisa completar folha/página (ou o único que existe); você pode trocar
+  const base = (g) => g.raiz.length + g.pares.length, rest = (n, pp) => (n % pp ? pp - (n % pp) : 0);
+  const sugerido = !div0 ? "normal" : base(div0.normal) === 0 ? "foil" : base(div0.foil) === 0 ? "normal" : rest(base(div0.foil), 8) > 0 && rest(base(div0.normal), 18) === 0 ? "foil" : "normal";
+  const destino = MONT.destinoExtras || sugerido;
+  const div = temFoil ? dividirFoil({ raiz: raizXml, pares: p.pares, extras: extrasUsados }, pedido.fontes, pedido.foil, idDoNomeArquivo, destino) : null;
   if (!!MONT.misto !== !!div) { MONT.misto = !!div; avisoFormato(); }
-  const nN = div ? div.normal.raiz.length + div.normal.pares.length + div.normal.extras.length + nAdd : 0, nF = div ? div.foil.raiz.length + div.foil.pares.length : 0;
+  const nN = div ? base(div.normal) + div.normal.extras.length + (destino === "normal" ? nAdd : 0) : 0, nF = div ? base(div.foil) + div.foil.extras.length + (destino === "foil" ? nAdd : 0) : 0;
   const total = div ? nN + nF : raizXml.length + p.pares.length + nExtras;
   const pp = PP(), resto = total % pp, pendFalta = Math.max(0, pend.length - (nExtras - (sep.versos || []).length)), falta = div ? ((nN % 18) ? 18 - (nN % 18) : 0) + ((nF % 8) ? 8 - (nF % 8) : 0) : resto ? pp - resto : 0;
   if (MONT.chavePend !== String(pendFalta)) { MONT.chavePend = String(pendFalta); MONT.ignorarPend = false; }
   const aguardando = pendFalta > 0 && !MONT.ignorarPend;  // enquanto faltam imagens dos pendentes, os brancos da última página ainda não fazem sentido
   if (MONT.chaveBranco !== String(falta)) { MONT.chaveBranco = String(falta); MONT.permitirBranco = false; }
-  MONT.plano = { raizXml, pares: p.pares, extras: extrasUsados, div };
+  MONT.plano = { raizXml, pares: p.pares, extras: extrasUsados, div, destino };
   MONT.pronta = total > 0 && MONT.incluirExtras !== null && !aguardando && (falta === 0 || MONT.permitirBranco);
 
   let h = div ? `<p><b>Pedido misto:</b> <b>${nN}</b> slot(s) em Vinil Adesivo Leitoso (não foil, A3) → <b>${Math.ceil(nN / 18)}</b> página(s) de 18 + <b>${nF}</b> slot(s) em Vinil Adesivo Holográfico (foil, A4) → <b>${Math.ceil(nF / 8)}</b> folha(s) de 8 (${Object.values(foilValido(pedido.fontes, pedido.foil)).reduce((t, v) => t + v, 0)} carta(s) marcada(s) na etapa 2).</p>` + (div.faltam ? `<p class="aviso">${div.faltam} cópia(s) marcada(s) como foil não têm imagem na pasta (veja a Checagem).</p>` : "") : "";
@@ -432,7 +438,8 @@ async function prepararMontagem() {
   }
   if (MONT.adicionadas.length) h += `<div class="conf"><b>${MONT.adicionadas.length} imagem(ns) adicionada(s) aqui</b> <span class="suave">(${nAdd} slot(s); entram depois dos pares; multiplique as cópias de cada uma)</span><ul>${MONT.adicionadas.map((f, k) => `<li>${esc(f.name)} × <input type="number" min="1" max="99" value="${copiasAdd(f)}" style="width:4.5em" data-mca="${k}"> cópia(s)</li>`).join("")}</ul><button class="peq" id="m-add-limpar">Remover as adicionadas</button></div>`;
   if (falta && !aguardando) {
-    h += `<div class="conf"><b class="alerta">${div ? `Faltam ${falta} slot(s) para fechar as páginas (Leitoso A3: ${nN % 18 ? 18 - (nN % 18) : 0} · Holográfico A4: ${nF % 8 ? 8 - (nF % 8) : 0}; as imagens adicionadas aqui entram no Vinil Adesivo Leitoso (A3)).` : `A última página tem ${resto} de ${pp} slots: faltam ${falta}.`}</b><br>Adicione ${falta} imagem(ns) para completar (entram depois dos pares) ou monte assim mesmo, com ${falta} slot(s) em branco <b>só na última página</b> (as demais saem cheias).`;
+    h += `<div class="conf"><b class="alerta">${div ? `Faltam ${falta} slot(s) para fechar as páginas (Leitoso A3: ${nN % 18 ? 18 - (nN % 18) : 0} · Holográfico A4: ${nF % 8 ? 8 - (nF % 8) : 0}; as imagens adicionadas aqui entram no ${destino === "foil" ? "Vinil Adesivo Holográfico (A4)" : "Vinil Adesivo Leitoso (A3)"}).` : `A última página tem ${resto} de ${pp} slots: faltam ${falta}.`}</b><br>Adicione ${falta} imagem(ns) para completar (entram depois dos pares) ou monte assim mesmo, com ${falta} slot(s) em branco <b>só na última página</b> (as demais saem cheias).`;
+    if (div) h += `<br><label>Imagens extras e adicionadas entram em: <select id="m-destino"><option value="foil" ${destino === "foil" ? "selected" : ""}>Vinil Adesivo Holográfico (foil, A4)</option><option value="normal" ${destino === "normal" ? "selected" : ""}>Vinil Adesivo Leitoso (não foil, A3)</option></select></label>`;
     h += `<br><input id="m-add" type="file" accept="image/*" multiple> `;
     h += MONT.permitirBranco ? `<span class="suave">Vai montar com ${falta} slot(s) em branco.</span> <button class="peq" id="m-branco-nao">Desfazer</button>` : `<button class="acao sec" id="m-branco">Montar com ${falta} slot(s) em branco</button>`;
     h += `</div>`;
@@ -463,6 +470,7 @@ async function prepararMontagem() {
   const brl = $("#m-reler"); if (brl) brl.onclick = async () => { brl.disabled = true; brl.textContent = "Lendo a pasta…"; try { await relerPasta(); } catch (e) { /* mantém a pasta atual */ } await prepararMontagem(); };
   const bsg = $("#m-sg"); if (bsg) bsg.onclick = () => window.abrirSangriaMontagem && window.abrirSangriaMontagem();
   const addp = $("#m-add-pend"); if (addp) addp.onchange = async () => { MONT.adicionadas.push(...addp.files); await prepararMontagem(); };
+  const dsel = $("#m-destino"); if (dsel) dsel.onchange = async () => { MONT.destinoExtras = dsel.value; await prepararMontagem(); };
   const add = $("#m-add");
   if (add) add.onchange = async () => { MONT.adicionadas.push(...add.files); await prepararMontagem(); };
   atualizarRotulos();
@@ -479,10 +487,12 @@ $("#m-rodar").addEventListener("click", async () => {
     await prepararMontagem();
     if (!MONT.pronta) { status.innerHTML = `<span class="alerta">A pasta mudou: responda as perguntas acima antes de montar.</span>`; return; }
     const p = sessao.pasta, plano = MONT.plano, div = plano.div, raizXml = div ? div.normal.raiz : plano.raizXml, extras = div ? div.normal.extras : plano.extras;
-    // extras numerados para a ordem ficar: imagens da pasta (alfabética), depois as adicionadas
-    const todosExtras = [...extras, ...MONT.adicionadas.flatMap((f) => Array.from({ length: MONT.copiasAdd.get(f) || 1 }, () => ({ nome: f.name, ler: async () => f })))]
-      .map((it, i) => ({ nome: String(i + 1).padStart(4, "0") + "_" + it.nome.replace(/[\\/]/g, "_"), ler: it.ler }));
-    const grupos = div ? [["raiz", raizXml], ["pares", div.normal.pares], ["extras", todosExtras], ["f_raiz", div.foil.raiz], ["f_pares", div.foil.pares]] : [["raiz", raizXml], ["pares", p.pares], ["extras", todosExtras]];
+    // extras numerados para a ordem ficar: imagens da pasta (alfabética), depois as adicionadas; no pedido misto vão todos para o grupo escolhido
+    const adds = MONT.adicionadas.flatMap((f) => Array.from({ length: MONT.copiasAdd.get(f) || 1 }, () => ({ nome: f.name, ler: async () => f })));
+    const numerar = (l) => l.map((it, i) => ({ nome: String(i + 1).padStart(4, "0") + "_" + it.nome.replace(/[\\/]/g, "_"), ler: it.ler }));
+    const paraFoil = !!div && plano.destino === "foil";
+    const todosExtras = numerar([...extras, ...(paraFoil ? [] : adds)]), extrasFoil = div ? numerar([...div.foil.extras, ...(paraFoil ? adds : [])]) : [];
+    const grupos = div ? [["raiz", raizXml], ["pares", div.normal.pares], ["extras", todosExtras], ["f_raiz", div.foil.raiz], ["f_pares", div.foil.pares], ["f_extras", extrasFoil]] : [["raiz", raizXml], ["pares", p.pares], ["extras", todosExtras]];
     const total = grupos.reduce((n, [, it]) => n + it.length, 0);
     await chamar("iniciar_montagem");
     for (const [grupo, itens] of grupos) {
@@ -501,7 +511,7 @@ $("#m-rodar").addEventListener("click", async () => {
     if (div) {   // misto: PDFs A3 do que é normal e PDFs A4 do foil (nome com " foil A4", sem margem de texto)
       pdfs = [];
       if (raizXml.length + div.normal.pares.length + todosExtras.length) pdfs.push(...await chamar("montar_pdfs", { cliente, xml: xmlBuf(), formato: "A3", margens: null, foil: false }));
-      if (div.foil.raiz.length + div.foil.pares.length) pdfs.push(...await chamar("montar_pdfs", { cliente: cliente + " foil A4", xml: xmlBuf(), formato: "A4", margens: fmtMont.margens, foil: true }));
+      if (div.foil.raiz.length + div.foil.pares.length + extrasFoil.length) pdfs.push(...await chamar("montar_pdfs", { cliente: cliente + " foil A4", xml: xmlBuf(), formato: "A4", margens: fmtMont.margens, foil: true }));
     } else pdfs = await chamar("montar_pdfs", { cliente, xml: xmlBuf(), formato: fmtMont.formato, margens: fmtMont.margens });
     prog.style.width = "100%";
     status.textContent = `${pdfs.length} PDF(s) prontos.`;
