@@ -1,0 +1,1005 @@
+{
+ "000_sld_1032_archaeon-the-everchosen": {
+  "status": "ok",
+  "accept_ids": [
+   "12Za9SPN7vrXnRAIUwHhKwzfw1pHCvahe"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:20:45.600Z",
+  "reviewed_one_by_one": true
+ },
+ "001_tdc_51_ainok-strike-leader": {
+  "status": "ok",
+  "accept_ids": [
+   "153E2UTWGidy9AUNxh2JsizqWNG9fDF-z"
+  ],
+  "note": "",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:20:54.469Z",
+  "reviewed_one_by_one": true
+ },
+ "002_mh3_442_ajani-nacatl-avenger": {
+  "status": "ok",
+  "accept_ids": [
+   "1OC-gtozQBn9kbBZ_C9rLyDicex_WcVUk"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:20:57.799Z",
+  "reviewed_one_by_one": true
+ },
+ "002_mh3_442_ajani-nacatl-pariah": {
+  "status": "ok",
+  "accept_ids": [
+   "13qcWWTmF7N4LtL1RZLk4SU8litniIP2H"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:20:56.444Z",
+  "reviewed_one_by_one": true
+ },
+ "003_fdn_343_alesha-who-laughs-at-fate": {
+  "status": "ok",
+  "accept_ids": [
+   "1P2haCOWjL_cWmV2Sw6Ft1SqVpZ6u5lCT"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:20:59.526Z",
+  "reviewed_one_by_one": true
+ },
+ "004_plst_AKH-2_anointed-procession": {
+  "status": "ok",
+  "accept_ids": [
+   "1gch1980-AQz0-NN7We3XpkNkEGiLjl36"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:21:01.341Z",
+  "reviewed_one_by_one": true
+ },
+ "005_40k_227_arcane-signet": {
+  "status": "ok",
+  "accept_ids": [
+   "1I0kYyCUsFVrG4GrSxqlNDku--LyhNEbR"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:21:02.575Z",
+  "reviewed_one_by_one": true
+ },
+ "006_spg_109_arid-mesa": {
+  "status": "ok",
+  "accept_ids": [
+   "1nLgPTX8kfyudykuMPboUqh48w3J1MU3r"
+  ],
+  "note": "",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:21:03.967Z",
+  "reviewed_one_by_one": true
+ },
+ "007_cmm_368_ashnod-s-altar": {
+  "status": "ok",
+  "accept_ids": [
+   "1Rk-KWPQI43X01b_m1bxFuDZqbJpsLGdg"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:28:02.039Z",
+  "reviewed_one_by_one": true
+ },
+ "008_tdm_337_avenger-of-the-fallen": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:24:30.296Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "009_olgc_2016NA_badlands": {
+  "status": "ok",
+  "accept_ids": [
+   "10kCGDwEfy0Rp9BwahhyElUgyBLCxXNXN"
+  ],
+  "note": "",
+  "bot_conf": "media",
+  "confirmed_at": "2026-12-07T16:26:57.147Z",
+  "reviewed_one_by_one": true
+ },
+ "010_pip_182_bastion-of-remembrance": {
+  "status": "ok",
+  "accept_ids": [
+   "10Aof77Pca-Zrl0iI-HujLwjJBi5hx_bO"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:21:20.649Z",
+  "reviewed_one_by_one": true
+ },
+ "011_olgc_2019A_bayou": {
+  "status": "ok",
+  "accept_ids": [
+   "13ZgHd4pyVoVj1PN0A1sxwhzCxKBWCabG"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:04.884Z",
+  "reviewed_one_by_one": true
+ },
+ "012_sld_1609_beastmaster-ascension": {
+  "status": "ok",
+  "accept_ids": [
+   "1uyd-xMLQ9cE-9FBy2HU4pDOJ_IdxBNrA"
+  ],
+  "note": "",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:25:53.469Z",
+  "reviewed_one_by_one": true
+ },
+ "013_pip_465_blasphemous-act": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:26:48.437Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "014_trk_278_blood-crypt": {
+  "status": "ok",
+  "accept_ids": [
+   "1kmGcNfbNkJrfoHIeZhiWF5ez3hqeYk94"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:13.635Z",
+  "reviewed_one_by_one": true
+ },
+ "015_dtk_89_blood-chin-rager": {
+  "status": "ok",
+  "accept_ids": [
+   "16HW_IBNnMfFBNTjzc1QEnR4VHnoRIBmt"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:14.883Z",
+  "reviewed_one_by_one": true
+ },
+ "016_mh3_216_bloodstained-mire": {
+  "status": "ok",
+  "accept_ids": [
+   "1eY05-3-owi-DleJXEdn0lBWyLVfuyqpF"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:15.878Z",
+  "reviewed_one_by_one": true
+ },
+ "017_rav_255_boros-signet": {
+  "status": "ok",
+  "accept_ids": [
+   "1j4JOWOZYpKbjz7eng8fspvCfDddl9IYh"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:26:59.553Z",
+  "reviewed_one_by_one": true
+ },
+ "018_plst_MOR-115_bramblewood-paragon": {
+  "status": "ok",
+  "accept_ids": [
+   "103OsTmrkv1MUyiRToBku0L5K3Um98gze"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:29.101Z",
+  "reviewed_one_by_one": true
+ },
+ "019_ecl_285_brigid-clachan-s-heart": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:24:35.546Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "019_ecl_285_brigid-doun-s-mind": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:25:59.484Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "020_pblb_6p_caretaker-s-talent": {
+  "status": "ok",
+  "accept_ids": [
+   "1X6Ah6dM1njZ5dOm4heV16oBWE25Px3eB"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:30.369Z",
+  "reviewed_one_by_one": true
+ },
+ "021_jmp_95_cathars-crusade": {
+  "status": "ok",
+  "accept_ids": [
+   "1IAdd8PphFwOegNpKPphfBIHl10cxFA-p"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:06.786Z",
+  "reviewed_one_by_one": true
+ },
+ "022_blc_82_chatterfang-squirrel-general": {
+  "status": "ok",
+  "accept_ids": [
+   "1C9NQn7hlyuHjAVBsQMb3o-1kwbzGEiWX"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:27:04.400Z",
+  "reviewed_one_by_one": true
+ },
+ "023_ktk_169_chief-of-the-edge": {
+  "status": "ok",
+  "accept_ids": [
+   "1IJ8kUPyK015VCCDE7m0ADGMa5TmA4DMT"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:50.538Z",
+  "reviewed_one_by_one": true
+ },
+ "024_40k_232_chromatic-lantern": {
+  "status": "ok",
+  "accept_ids": [
+   "1htiWMRHdbEwC_wShxfTOkXiwyvwIxLi3"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:28:03.161Z",
+  "reviewed_one_by_one": true
+ },
+ "025_tmc_62_city-of-brass": {
+  "status": "ok",
+  "accept_ids": [
+   "1QQM9a6V5ZZxyZcAEnTqTuRUqmL4Z_12X"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:51.718Z",
+  "reviewed_one_by_one": true
+ },
+ "026_trc_281_combat-celebrant": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:26:53.865Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "027_40k_270_command-tower": {
+  "status": "ok",
+  "accept_ids": [
+   "1DTm03PpvITeVR_DNOZpb5P3DEP7AwIXE"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:28:04.505Z",
+  "reviewed_one_by_one": true
+ },
+ "028_inr_189_cryptolith-rite": {
+  "status": "ok",
+  "accept_ids": [
+   "1pM7GPuusRO2rcuJBVgzVut5hyTgqTgLF"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:27:06.462Z",
+  "reviewed_one_by_one": true
+ },
+ "029_sld_1980_deadly-dispute": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:24:44.884Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "030_psnc_105p_devilish-valet": {
+  "status": "ok",
+  "accept_ids": [
+   "10t4At7ZTrLW18ehnTKxqsFiutD6ZK_NR"
+  ],
+  "note": "",
+  "bot_conf": "media",
+  "confirmed_at": "2026-12-07T16:27:09.878Z",
+  "reviewed_one_by_one": true
+ },
+ "031_ktk_70_disowned-ancestor": {
+  "status": "ok",
+  "accept_ids": [
+   "1hwV3kHs2OqhK5aVD5yxoChkH9m1acoyy"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:53.045Z",
+  "reviewed_one_by_one": true
+ },
+ "032_sld_1806_dolmen-gate": {
+  "status": "ok",
+  "accept_ids": [
+   "1MdyDhsfzit_WfaYhKk8ITl6-3Unrt52F"
+  ],
+  "note": "",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:27:11.582Z",
+  "reviewed_one_by_one": true
+ },
+ "033_dsk_368_enduring-innocence": {
+  "status": "ok",
+  "accept_ids": [
+   "14b1PLTwEOL-xgt_zPcW2VwYKdi8a6FqH"
+  ],
+  "note": "",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:26:06.125Z",
+  "reviewed_one_by_one": true
+ },
+ "034_dsk_381_enduring-vitality": {
+  "status": "ok",
+  "accept_ids": [
+   "11bPQYUGWYem6uI6Hoy25lNgsoEScN4GN"
+  ],
+  "note": "",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:26:08.918Z",
+  "reviewed_one_by_one": true
+ },
+ "035_frc_70_exotic-orchard": {
+  "status": "ok",
+  "accept_ids": [
+   "1TNwXdbJCcMfpHrBMULfYdhWcST57IKmK"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:53.979Z",
+  "reviewed_one_by_one": true
+ },
+ "036_cmm_642_faithless-looting": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:26:42.777Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "037_cmm_694_fierce-guardianship": {
+  "status": "ok",
+  "accept_ids": [
+   "1hZTtMHITws5zUAbhTRLlVurmGjPc7Ul7"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:28:05.767Z",
+  "reviewed_one_by_one": true
+ },
+ "038_ktk_233_flooded-strand": {
+  "status": "ok",
+  "accept_ids": [
+   "1JkLhs_tk_zqTZZQeFNPcyp1joQQn4Fyw"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:54.974Z",
+  "reviewed_one_by_one": true
+ },
+ "039_sld_2215_freya-queen-of-the-valkyries": {
+  "status": "ok",
+  "accept_ids": [
+   "1ioSQsXAG1SD4y58nl153kJ2LbcEkLuhj"
+  ],
+  "note": "",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:27:13.257Z",
+  "reviewed_one_by_one": true
+ },
+ "040_trk_285_godless-shrine": {
+  "status": "ok",
+  "accept_ids": [
+   "1YGnBiDMhKWDfYXnA-jr_5BmIYttMsgj5"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:55.932Z",
+  "reviewed_one_by_one": true
+ },
+ "041_rav_262_golgari-signet": {
+  "status": "ok",
+  "accept_ids": [
+   "1PW7IFaS2AonZVhIU2KRtLzh0oHAy30v5"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:27:14.591Z",
+  "reviewed_one_by_one": true
+ },
+ "042_plst_J25-49_gornog-the-red-reaper": {
+  "status": "ok",
+  "accept_ids": [
+   "1DVTlmcZs6X6KDouzBB5Io_7choBJyc_n"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:57.083Z",
+  "reviewed_one_by_one": true
+ },
+ "043_trk_286_hallowed-fountain": {
+  "status": "ok",
+  "accept_ids": [
+   "1fMAK-Sx-UsRZI2HPGkGyrfutbOCvbNfC"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:57.990Z",
+  "reviewed_one_by_one": true
+ },
+ "044_tdm_191_hardened-tactician": {
+  "status": "ok",
+  "accept_ids": [
+   "1ep_K3lLvD4mEjwXxtlYxTc934vDjBU_o"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:59.076Z",
+  "reviewed_one_by_one": true
+ },
+ "045_dtk_22_herald-of-dromoka": {
+  "status": "ok",
+  "accept_ids": [
+   "1xI1aJePvUSxvblhmOxMXtRbENUYOn9jg"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:59.972Z",
+  "reviewed_one_by_one": true
+ },
+ "046_ecc_52_ignoble-hierarch": {
+  "status": "ok",
+  "accept_ids": [
+   "1dPS7uyOepy5QQyoXx_QdBA2pKmaTIf1i"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:24:00.997Z",
+  "reviewed_one_by_one": true
+ },
+ "047_iko_309_indatha-triome": {
+  "status": "ok",
+  "accept_ids": [
+   "1r4i5waqlh74_FVQDwLBXh4kipXZaRnXn"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:24:02.088Z",
+  "reviewed_one_by_one": true
+ },
+ "048_sld_2459_joshua-graham-burned-man": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:24:56.926Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "049_trc_496_lightning-greaves": {
+  "status": "ok",
+  "accept_ids": [
+   "1j62q5_JhAfkhFTacH2vg9dpHsRQIK_Uu"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:08.241Z",
+  "reviewed_one_by_one": true
+ },
+ "050_eos_25_mana-confluence": {
+  "status": "ok",
+  "accept_ids": [
+   "1eW0G9EeGheG3_UhbNhLEaFRAMizV6he_"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:27:16.009Z",
+  "reviewed_one_by_one": true
+ },
+ "051_spg_110_marsh-flats": {
+  "status": "ok",
+  "accept_ids": [
+   "1lM3Df4Ak9A0Ssc8kzaWMEezFXVlPGiU0"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:24:03.004Z",
+  "reviewed_one_by_one": true
+ },
+ "052_isd_21_mentor-of-the-meek": {
+  "status": "ok",
+  "accept_ids": [
+   "1pRV8UbKxNoD9DntqWeARn_dhZqHisw-i"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:27:17.411Z",
+  "reviewed_one_by_one": true
+ },
+ "053_tdc_187_mindblade-render": {
+  "status": "ok",
+  "accept_ids": [
+   "1OkPLTOIgrmB9iGEgS6JVgW5k2KyVV7Qi"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:24:03.930Z",
+  "reviewed_one_by_one": true
+ },
+ "054_spg_111_misty-rainforest": {
+  "status": "ok",
+  "accept_ids": [
+   "1RMesYgVQUldPYarXR310FZ4vwW_HiE_0"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:24:04.880Z",
+  "reviewed_one_by_one": true
+ },
+ "055_con_87_noble-hierarch": {
+  "status": "ok",
+  "accept_ids": [
+   "1xHdPuYKJoLmhmxRKh9HWzgaHUxAlz2vx"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:27:18.417Z",
+  "reviewed_one_by_one": true
+ },
+ "056_unf_284_overgrown-tomb": {
+  "status": "ok",
+  "accept_ids": [
+   "1GoOcOmo8wAa4SAio3f3f4Q7Le_Y1PZ8y"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:27:19.922Z",
+  "reviewed_one_by_one": true
+ },
+ "057_trc_545_path-of-ancestry": {
+  "status": "ok",
+  "accept_ids": [
+   "1g6grduc96fjcvF0yFBDpRW5wjASD50np"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:27:21.007Z",
+  "reviewed_one_by_one": true
+ },
+ "058_plst_UMA-232_phyrexian-altar": {
+  "status": "ok",
+  "accept_ids": [
+   "1mETXCyCvm-mHHhVHosubCC_1lHu8YALO"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:24:05.798Z",
+  "reviewed_one_by_one": true
+ },
+ "059_lea_279_plateau": {
+  "status": "ok",
+  "accept_ids": [
+   "1iZ7u7AyRUJrPbjGV4UVwEBiH44Ul5Vq7"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:27:25.121Z",
+  "reviewed_one_by_one": true
+ },
+ "060_dis_165_rakdos-signet": {
+  "status": "ok",
+  "accept_ids": [
+   "1WcyeI9VAenQI6TbTUv1p9PkT6moFRlLi"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:27:26.186Z",
+  "reviewed_one_by_one": true
+ },
+ "061_iko_251_raugrin-triome": {
+  "status": "ok",
+  "accept_ids": [
+   "1Cyy5y7kw5wPK38ZuDdGWzJOpTmt7QAtd"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:24:08.714Z",
+  "reviewed_one_by_one": true
+ },
+ "062_tdm_216_reigning-victor": {
+  "status": "ok",
+  "accept_ids": [
+   "1-R7G_JhbIV3yCPcKXBD661HIZglyDoJ2"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:24:10.216Z",
+  "reviewed_one_by_one": true
+ },
+ "063_bbd_77_rushblade-commander": {
+  "status": "ok",
+  "accept_ids": [
+   "19eyJ2nFSJXsk0k5wTMf0P-26IDaizVeF"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:24:14.140Z",
+  "reviewed_one_by_one": true
+ },
+ "064_eoe_282_sacred-foundry": {
+  "status": "ok",
+  "accept_ids": [
+   "1ANSOvKANGfWCY1b3Jgk7iiRiTu5srSYp"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:27:27.313Z",
+  "reviewed_one_by_one": true
+ },
+ "065_fra_311_samut-hazoret-s-champion": {
+  "status": "ok",
+  "accept_ids": [
+   "1jkQQI5FQSd5lm9pSB09qvBx81u2jGNj2"
+  ],
+  "note": "",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:25:01.490Z",
+  "reviewed_one_by_one": true
+ },
+ "066_iko_312_savai-triome": {
+  "status": "ok",
+  "accept_ids": [
+   "1Uj_g3fgXluuom9MlCQ32V9pYpOsTuH8m"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:24:15.212Z",
+  "reviewed_one_by_one": true
+ },
+ "067_olgc_2017NA_savannah": {
+  "status": "ok",
+  "accept_ids": [
+   "1NWFCQHOWHdRLLB4rJfL2yir_w9TU4Deh"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:09.674Z",
+  "reviewed_one_by_one": true
+ },
+ "068_olgc_2018_scrubland": {
+  "status": "ok",
+  "accept_ids": [
+   "192A1TmsbYHcocBn1NipBNQKFYA6jyijR"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:10.581Z",
+  "reviewed_one_by_one": true
+ },
+ "069_ltc_330_secluded-courtyard": {
+  "status": "ok",
+  "accept_ids": [
+   "1UwGrXDsfQXwqPpipHKkyequsTlUw1g9v"
+  ],
+  "note": "",
+  "bot_conf": "media",
+  "confirmed_at": "2026-12-07T16:27:28.807Z",
+  "reviewed_one_by_one": true
+ },
+ "070_trc_295_shared-animosity": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:26:18.894Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "071_trc_354_skullclamp": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:26:23.223Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "072_sld_1494_sol-ring": {
+  "status": "ok",
+  "accept_ids": [
+   "1h-rqvfhA7GGHjcEszSo9uyB7qEuY0zvn"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:28:06.897Z",
+  "reviewed_one_by_one": true
+ },
+ "073_sld_1708_soul-warden": {
+  "status": "ok",
+  "accept_ids": [
+   "1IVzKTGZgAn8Kj4fSZP2EX1sd-P9mSY_t"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:28:08.023Z",
+  "reviewed_one_by_one": true
+ },
+ "074_ltc_520_soul-s-attendant": {
+  "status": "ok",
+  "accept_ids": [
+   "1rjLH05s5QUAdwOdJTrmlye8-ELO-aRww"
+  ],
+  "note": "",
+  "bot_conf": "media",
+  "confirmed_at": "2026-12-07T16:27:30.401Z",
+  "reviewed_one_by_one": true
+ },
+ "075_tdm_344_stadium-headliner": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:25:05.534Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "076_ecl_348_steam-vents": {
+  "status": "ok",
+  "accept_ids": [
+   "1oKTBaCG9aGuyYpYiplwlG-0wKJMTn3ph"
+  ],
+  "note": "",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:27:31.779Z",
+  "reviewed_one_by_one": true
+ },
+ "077_eoe_283_stomping-ground": {
+  "status": "ok",
+  "accept_ids": [
+   "12YTV2zmT0Oj-_kD9s56rpiCjwQf8u45b"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:27:32.999Z",
+  "reviewed_one_by_one": true
+ },
+ "078_40k_190_swords-to-plowshares": {
+  "status": "ok",
+  "accept_ids": [
+   "16ufmiHwca6HOXRWkSdPxScBDHiRTbuLH"
+  ],
+  "note": "",
+  "bot_conf": "media",
+  "confirmed_at": "2026-12-07T16:27:34.671Z",
+  "reviewed_one_by_one": true
+ },
+ "079_olgc_2017EU_taiga": {
+  "status": "ok",
+  "accept_ids": [
+   "17nTl3ksn7NvaUR5LmL6SXAjXme4ukipa"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:28:09.659Z",
+  "reviewed_one_by_one": true
+ },
+ "080_pip_247_talisman-of-hierarchy": {
+  "status": "ok",
+  "accept_ids": [
+   "1OLoJD3YpUIX5XbHRDqvg20j6PCrOpgDo"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:11.628Z",
+  "reviewed_one_by_one": true
+ },
+ "081_trc_507_talisman-of-indulgence": {
+  "status": "ok",
+  "accept_ids": [
+   "1zGacgj4RpNxG2AKaVTjWYKKFI3A4CZeD"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:24:16.504Z",
+  "reviewed_one_by_one": true
+ },
+ "082_fic_367_talisman-of-progress": {
+  "status": "ok",
+  "accept_ids": [
+   "1RS8KjocF20p6QwGtz0vQOwpxKx3usnEI"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:27:36.215Z",
+  "reviewed_one_by_one": true
+ },
+ "083_rvr_300_temple-garden": {
+  "status": "ok",
+  "accept_ids": [
+   "1acMReFACeyrWhwFU8dLkI6OYEe3umOQm"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:27:43.782Z",
+  "reviewed_one_by_one": true
+ },
+ "084_mul_61_teysa-karlov": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:25:22.948Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "085_sld_1665_thought-vessel": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:25:27.738Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "086_olgc_2015_tundra": {
+  "status": "ok",
+  "accept_ids": [
+   "1eAIvdZwucLWveGMK8qKbY9krgma_5v9R"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:28:10.755Z",
+  "reviewed_one_by_one": true
+ },
+ "087_40k_18_ultramarines-honour-guard": {
+  "status": "ok",
+  "accept_ids": [
+   "1G4jpZxkubWS1TnyAdthpi1xYfWlPLS_i"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:24:18.310Z",
+  "reviewed_one_by_one": true
+ },
+ "088_lcc_366_unclaimed-territory": {
+  "status": "ok",
+  "accept_ids": [
+   "1scHwNEfi6rQIpECfvj5P2AzZk3nTAXle"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:24:19.275Z",
+  "reviewed_one_by_one": true
+ },
+ "089_slu_3_verdant-catacombs": {
+  "status": "ok",
+  "accept_ids": [
+   "11p3RDNbH6BnEhCqdQgEv3d5nBRrnONJ4"
+  ],
+  "note": "",
+  "bot_conf": "media",
+  "confirmed_at": "2026-12-07T16:27:45.533Z",
+  "reviewed_one_by_one": true
+ },
+ "090_olgc_2023A_volcanic-island": {
+  "status": "ok",
+  "accept_ids": [
+   "16NpYxE8u63x406tXF9mMWXEENHiyvzI7"
+  ],
+  "note": "",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:26:30.802Z",
+  "reviewed_one_by_one": true
+ },
+ "091_trc_335_warleader-s-call": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:26:35.362Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "092_pip_222_wear": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:25:40.530Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "093_vow_287_welcoming-vampire": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "media",
+  "confirmed_at": "2026-12-07T16:27:52.527Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ },
+ "094_tdc_57_will-of-the-mardu": {
+  "status": "ok",
+  "accept_ids": [
+   "1KC2FQfVEWzrjvkopU3cl-tqlpBhhWFVU"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:27:58.181Z",
+  "reviewed_one_by_one": true
+ },
+ "095_tdm_392_windcrag-siege": {
+  "status": "ok",
+  "accept_ids": [
+   "12IwjsyaZUXpFBx4YmijpWnQT8FADz8Ql"
+  ],
+  "note": "",
+  "bot_conf": "baixa",
+  "confirmed_at": "2026-12-07T16:28:00.425Z",
+  "reviewed_one_by_one": true
+ },
+ "096_mh3_360_windswept-heath": {
+  "status": "ok",
+  "accept_ids": [
+   "1B5qrf22LNRZWY-8kah1_B-XO-_ZjswHi"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:28:12.028Z",
+  "reviewed_one_by_one": true
+ },
+ "097_mh3_361_wooded-foothills": {
+  "status": "ok",
+  "accept_ids": [
+   "1Q923VAKeHugDkvTsfMiA-2XvXv9wPVu6"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:23:12.646Z",
+  "reviewed_one_by_one": true
+ },
+ "098_tdc_10_zurgo-stormrender": {
+  "status": "ok",
+  "accept_ids": [
+   "1I9YYsu2vgVl0Mr0LlK7MVwKzq7TYQy5O"
+  ],
+  "note": "",
+  "bot_conf": "alta",
+  "confirmed_at": "2026-12-07T16:24:22.576Z",
+  "reviewed_one_by_one": true
+ },
+ "099_tdm_376_zurgo-thunder-s-decree": {
+  "status": "nenhum",
+  "accept_ids": [],
+  "note": "Não tem essa arte no MPCFill, peguei do Scryfall",
+  "bot_conf": "nenhum",
+  "confirmed_at": "2026-12-07T16:25:46.257Z",
+  "reviewed_one_by_one": true,
+  "excluded": true
+ }
+}

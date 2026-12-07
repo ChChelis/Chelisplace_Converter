@@ -1,0 +1,100 @@
+1 Archaeon the Everchosen (SLD) 1032
+1 Ainok Strike Leader (TDC) 11
+1 Ajani, Nacatl Pariah // Ajani, Nacatl Avenger (MH3) 237
+1 Alesha, Who Laughs at Fate (PFDN) 115p
+1 Anointed Procession (AKH) 2
+1 Arcane Signet (FDC) 1
+1 Arid Mesa (MH2) 244
+1 Ashnod's Altar (CHR) 92
+1 Avenger of the Fallen (PTDM) 73p
+1 Badlands (3ED) 282
+1 Bastion of Remembrance (PLST) IKO-73
+1 Bayou (3ED) 283
+1 Beastmaster Ascension (PLST) ZEN-159
+1 Blasphemous Act (FDC) 140
+1 Blood Crypt (TRK) 278
+1 Blood-Chin Rager (DTK) 89
+1 Bloodstained Mire (MH3) 216
+1 Boros Signet (MM3) 217
+1 Bramblewood Paragon (PLST) MOR-115
+1 Brigid, Clachan's Heart // Brigid, Doun's Mind (ECL) 7
+1 Caretaker's Talent (PBLB) 6p
+1 Cathars' Crusade (MB2) 6
+1 Chatterfang, Squirrel General (MH2) 151
+1 Chief of the Edge (KTK) 169
+1 Chromatic Lantern (FRC) 54
+1 City of Brass (TMC) 62
+1 Combat Celebrant (TRC) 451
+1 Command Tower (BLC) 130
+1 Cryptolith Rite (SOI) 200
+1 Deadly Dispute (MSC) 794
+1 Devilish Valet (SNC) 105
+1 Disowned Ancestor (KTK) 70
+1 Dolmen Gate (PLST) LRW-256
+1 Elas il-Kor, Sadistic Pilgrim (DMU) 297
+1 Enduring Innocence (DSK) 6
+1 Enduring Vitality (DSK) 176
+1 Exotic Orchard (FRC) 70
+1 Faithless Looting (EMA) 128
+1 Fierce Guardianship (SLC) 55
+1 Flooded Strand (KTK) 233
+1 Godless Shrine (TRK) 285
+1 Golgari Signet (GK1) 73
+1 Gornog, the Red Reaper (PLST) J25-49
+1 Hallowed Fountain (TRK) 286
+1 Hardened Tactician (TDM) 191
+1 Herald of Dromoka (DTK) 22
+1 Ignoble Hierarch (ECC) 52
+1 Indatha Triome (IKO) 309
+1 Janeway, Cracked Mirror (SDS) 19
+1 Lightning Greaves (FIC) 349
+1 Mana Confluence (JOU) 163
+1 Marsh Flats (MH2) 248
+1 Mentor of the Meek (SCD) 28
+1 Mindblade Render (TDC) 187
+1 Misty Rainforest (MH2) 250
+1 Noble Hierarch (PLST) MM2-151
+1 Overgrown Tomb (TRK) 289
+1 Path of Ancestry (CMM) 423
+1 Path to Exile (TRC) 425
+1 Phyrexian Altar (PLST) UMA-232
+1 Plateau (3ED) 284
+1 Rakdos Signet (FRC) 60
+1 Raugrin Triome (IKO) 251
+1 Reigning Victor (TDM) 216
+1 Rushblade Commander (BBD) 77
+1 Sacred Foundry (TRK) 295
+1 Samut, Hazoret's Champion (FRA) 251
+1 Savai Triome (IKO) 312
+1 Savannah (3ED) 285
+1 Scrubland (3ED) 286
+1 Secluded Courtyard (NEO) 275
+1 Shared Animosity (TRC) 454
+1 Skullclamp (TRC) 498
+1 Sol Ring (FDC) 286
+1 Soul Warden (PLST) MM3-24
+1 Soul's Attendant (PLST) ROE-44
+1 Stadium Headliner (TDM) 122
+1 Steam Vents (TRK) 298
+1 Stomping Ground (TRK) 299
+1 Taiga (2ED) 283
+1 Talisman of Hierarchy (TRC) 506
+1 Talisman of Indulgence (TRC) 507
+1 Talisman of Progress (TRC) 508
+1 Temple Garden (TRK) 301
+1 Teysa Karlov (CMM) 688
+1 Thought Vessel (TRC) 509
+1 Tundra (3ED) 289
+1 Ultramarines Honour Guard (40K) 18
+1 Unclaimed Territory (LCC) 366
+1 Verdant Catacombs (MH2) 260
+1 Volcanic Island (3ED) 291
+1 Warleader's Call (TRC) 483
+1 Wear // Tear (DGM) 135
+1 Welcoming Vampire (PVOW) 46★
+1 Will of the Mardu (TDC) 17
+1 Windcrag Siege (FRC) 52
+1 Windswept Heath (KTK) 248
+1 Wooded Foothills (MH3) 236
+1 Zurgo Stormrender (TDC) 10
+1 Zurgo, Thunder's Decree (PTDM) 237p
