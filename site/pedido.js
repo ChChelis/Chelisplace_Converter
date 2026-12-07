@@ -880,6 +880,132 @@ function sincronizarVersosLigados(versos) {
   renderFontes();
 }
 window.sincronizarVersosLigados = sincronizarVersosLigados;
+// ---------- Imagens do Scryfall para as cartas pendentes (você vê as miniaturas, escolhe o modo de sangria e aprova antes de gravar) ----------
+// Busca set/número do XML (ou a primeira edição em papel, como o bot), mostra a imagem, e ao aprovar baixa o PNG, corrige a sangria no modo escolhido
+// e grava em completar/ (a original sem sangria vai para originais_sem_sangria/). Depois a atribuição à carta pendente já fica feita.
+const SC = { cliente: null, itens: [], buscando: false, gravando: false, aberto: false, grupos: [], aoMudar: null, modoGeral: "borda", msg: "" };
+const scAchar = (k) => SC.itens.find((i) => i.key === k);
+const scAbertas = () => SC.itens.filter((i) => { const g = SC.grupos.find((x) => x.key === i.key); return g && g.faltam > 0; });
+function scDesenhar() {
+  document.querySelectorAll(".scry-host").forEach((host) => {
+    if (!SC.aberto) { host.innerHTML = ""; return; }
+    const itens = scAbertas(), prontos = itens.filter((i) => i.card), marcados = prontos.filter((i) => i.incluir), pasta = sessao.pasta;
+    const podeGravar = !!(pasta && pasta.gravarEm), ocupado = SC.buscando || SC.gravando;
+    host.innerHTML = `<div class="conf"><b>Imagens do Scryfall</b>
+      <p class="suave">Impressão do XML do bot (ou a primeira edição em papel, como o bot faz). Confira as miniaturas, desmarque o que não quer e escolha o modo de sangria (sem prévia: decida pela miniatura; o modo <b>borda</b> serve à maioria, <b>branco</b>/<b>preto</b> para imagens com sujeira nos cantos). Só grava depois do seu OK.</p>
+      ${SC.msg ? `<p class="${/erro|não|falhou|expir/i.test(SC.msg) ? "alerta" : "ok"}">${esc(SC.msg)}</p>` : ""}
+      ${SC.buscando ? `<p class="suave">Buscando no Scryfall… ${itens.filter((i) => i.pronto).length}/${itens.length}</p>` : ""}
+      <div>Modo para todas: ${["borda", "branco", "preto"].map((m) => `<label style="display:inline-flex;width:auto;gap:4px;align-items:center;margin-right:14px"><input type="radio" name="sc-modo-geral" value="${m}" ${SC.modoGeral === m ? "checked" : ""} ${ocupado ? "disabled" : ""}> ${NOMES_MODO[m]}</label>`).join("")}</div>
+      ${itens.map((i) => { const g = SC.grupos.find((x) => x.key === i.key);
+        return `<div class="alt" data-sc="${esc(i.key)}"><label style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" data-sc-inc ${i.incluir && i.card ? "checked" : ""} ${!i.card || ocupado ? "disabled" : ""}> <b>${esc(i.nome)}</b> <span class="suave">×${g.qtd} (faltam ${g.faltam})${i.card ? ` · Scryfall ${esc(i.card.set.toUpperCase())} ${esc(i.card.collector_number)}` : ""}</span></label>
+          ${!i.pronto ? `<div class="suave">buscando…</div>` : !i.card ? `<div class="alerta">${esc(i.erro || "Não achei esta carta no Scryfall: use a imagem da pasta.")}</div>` : `
+          ${i.avisos.length ? `<div class="suave">${esc(i.avisos.join(" · "))}</div>` : ""}
+          <div class="item">${facesDe(i.card).map((f) => `<img src="${esc(f.mini)}" alt="${esc(i.nome)} (${f.rotulo})" title="${f.rotulo}" loading="lazy" referrerpolicy="no-referrer" style="height:150px">`).join("")}
+            <span>sangria: <select data-sc-modo ${ocupado ? "disabled" : ""}>${["borda", "branco", "preto"].map((m) => `<option value="${m}" ${i.modo === m ? "selected" : ""}>${NOMES_MODO[m]}</option>`).join("")}</select></span>
+            ${i.outras ? `<select data-sc-imp ${ocupado ? "disabled" : ""}>${i.outras.map((o, n) => `<option value="${n}" ${o.card.id === i.card.id ? "selected" : ""}>${esc(o.rotulo)}</option>`).join("")}</select>` : `<button class="peq" data-sc-outras ${ocupado ? "disabled" : ""}>Trocar a impressão…</button>`}</div>`}</div>`; }).join("")}
+      <div style="margin-top:8px">
+        <button class="acao" id="sc-buscar" ${ocupado ? "disabled" : ""}>Buscar de novo</button>
+        <button class="acao" id="sc-gravar" ${ocupado || !marcados.length || !podeGravar ? "disabled" : ""} title="${podeGravar ? "" : "Esta pasta não aceita gravação neste navegador: baixe o zip"}">Gravar ${marcados.length} em completar/</button>
+        <button class="acao sec" id="sc-zip" ${ocupado || !marcados.length ? "disabled" : ""}>Só baixar (zip)</button>
+        <button class="acao sec" id="sc-fechar" ${ocupado ? "disabled" : ""}>Fechar</button>
+        <span id="sc-status" class="suave">${SC.gravando ? esc(SC.progresso || "") : ""}</span></div></div>`;
+    const item = (el) => scAchar(el.closest("[data-sc]").dataset.sc);
+    host.querySelectorAll("[name=sc-modo-geral]").forEach((r) => (r.onchange = () => { SC.modoGeral = r.value; SC.itens.forEach((i) => (i.modo = r.value)); scDesenhar(); }));
+    host.querySelectorAll("[data-sc-inc]").forEach((c) => (c.onchange = () => { item(c).incluir = c.checked; scDesenhar(); }));
+    host.querySelectorAll("[data-sc-modo]").forEach((c) => (c.onchange = () => { item(c).modo = c.value; scDesenhar(); }));
+    host.querySelectorAll("[data-sc-outras]").forEach((b) => (b.onclick = async () => { const i = item(b); b.disabled = true; b.textContent = "Buscando impressões…"; try { i.outras = await scCliente().impressoes(i.card); } catch (e) { SC.msg = "Erro ao buscar as impressões: " + e.message; } scDesenhar(); }));
+    host.querySelectorAll("[data-sc-imp]").forEach((s) => (s.onchange = () => { const i = item(s); i.card = i.outras[+s.value].card; i.avisos = [`impressão trocada para ${i.card.set.toUpperCase()} ${i.card.collector_number}`]; scDesenhar(); }));
+    const b = (id, f) => { const el = host.querySelector(id); if (el) el.onclick = f; };
+    b("#sc-buscar", () => scBuscar(true)); b("#sc-gravar", scGravar); b("#sc-zip", scZip);
+    b("#sc-fechar", () => { SC.aberto = false; SC.msg = ""; scDesenhar(); });
+  });
+}
+const scCliente = () => SC.cliente || (SC.cliente = criarCliente());
+async function scBuscar(refazer = false) {
+  if (SC.buscando) return;
+  const alvo = SC.grupos.filter((g) => g.faltam > 0 && g.set !== "troca");
+  if (refazer) SC.itens = SC.itens.filter((i) => !alvo.some((g) => g.key === i.key));
+  for (const g of alvo) if (!scAchar(g.key)) SC.itens.push({ key: g.key, nome: g.nome, set: g.set, cn: g.cn, incluir: true, modo: SC.modoGeral, pronto: false, card: null, avisos: [] });
+  SC.buscando = true; SC.msg = ""; scDesenhar();
+  try {
+    for (const i of SC.itens.filter((x) => !x.pronto)) {
+      try { const r = await scCliente().resolver({ nome: i.nome, set: i.set, cn: i.cn }); i.card = r.card; i.avisos = r.avisos; if (!r.card) i.erro = "Não achei esta carta no Scryfall: use a imagem da pasta."; }
+      catch (e) { i.erro = "Erro ao consultar o Scryfall: " + e.message; }
+      i.pronto = true; scDesenhar();
+    }
+  } finally { SC.buscando = false; scDesenhar(); }
+}
+// Baixa a imagem (PNG do Scryfall) e aplica a sangria no modo escolhido. Devolve { nome, original, corrigida } por face.
+async function scPreparar(i, progresso) {
+  const saida = [];
+  for (const f of facesDe(i.card)) {
+    const nome = nomeArquivo(i.nome, i.card, f.rotulo === "verso");
+    progresso(`${nome}: baixando…`);
+    const r = await fetch(f.url);
+    if (!r.ok) throw new Error(`${nome}: o Scryfall respondeu ${r.status}`);
+    const original = new Uint8Array(await r.arrayBuffer());
+    progresso(`${nome}: corrigindo a sangria (${NOMES_MODO[i.modo]})… (a primeira vez baixa o módulo de imagens, uns 30 MB)`);
+    await pronto;
+    saida.push({ nome, original, corrigida: await chamar("sangria_modo", { bytes: original, modo: i.modo }) });
+  }
+  return saida;
+}
+async function scGravar() {
+  const fila = scAbertas().filter((i) => i.card && i.incluir);
+  if (!fila.length || SC.gravando) return;
+  SC.gravando = true; SC.msg = ""; SC.progresso = ""; scDesenhar();
+  const feitos = [];
+  try {
+    const tentar = async (fn) => { try { return await fn(); } catch (e) { if (!/401|Invalid Credentials|invalid/i.test(e.message) || typeof Drive === "undefined" || !Drive.conectado()) throw e; await Drive.entrar(guardado.ler("drive-client-id"), true); return fn(); } };  // sessão do Google expirada no meio: renova uma vez
+    let n = 0;
+    for (const i of fila) {
+      n++;
+      const faces = await scPreparar(i, (t) => { SC.progresso = `${n}/${fila.length} · ${t}`; const el = document.querySelector("#sc-status"); if (el) el.textContent = SC.progresso; });
+      for (const f of faces) {
+        if ((sessao.pasta.completar || []).some((x) => x.nome === f.nome)) continue;   // já está em completar/: não duplica
+        await tentar(() => sessao.pasta.gravarEm("originais_sem_sangria", f.nome, f.original));
+        await tentar(() => sessao.pasta.gravarEm("completar", f.nome, f.corrigida));
+      }
+      feitos.push({ i, frente: faces[0].nome });
+    }
+  } catch (e) {
+    SC.msg = /401|Invalid Credentials/i.test(e.message) ? "A sessão do Google expirou. Clique em Sair e Entrar de novo no quadro do Google Drive (sem recarregar a página) e grave de novo: o que já foi gravado não se repete." : "Erro ao gravar: " + e.message;
+  }
+  await scAtribuir(feitos);
+  SC.gravando = false;
+  if (feitos.length) { SC.msg = SC.msg || `${feitos.length} carta(s) gravada(s) em completar/ e atribuída(s) às pendentes (originais sem sangria em originais_sem_sangria/).`; }
+  scDesenhar();
+}
+// Depois de gravar: relê a pasta e já liga a imagem de frente à carta pendente (o verso _back a página liga sozinha pelo nome)
+async function scAtribuir(feitos) {
+  if (!feitos.length) return;
+  try { await relerPasta(); } catch (e) { SC.msg = "Gravei, mas não consegui reler a pasta: " + e.message + ". Clique em Reler a pasta."; return; }
+  const e = atribEstado();
+  for (const { i, frente } of feitos) {
+    const it = (sessao.pasta.completar || []).find((x) => x.nome === frente), g = SC.grupos.find((x) => x.key === i.key);
+    if (!it || !g) continue;
+    const arq = idItem(it);
+    e.atribManuais = e.atribManuais.filter((m) => !(m.grupo === g.key && m.arquivo === arq)); e.atribManuais.push({ grupo: g.key, arquivo: arq, copias: g.faltam });
+    e.atribBloqueios = e.atribBloqueios.filter((b) => b !== g.key + "|" + arq);
+  }
+  SC.itens = SC.itens.filter((i) => !feitos.some((f) => f.i === i));
+  if (SC.aoMudar) SC.aoMudar();
+}
+async function scZip() {
+  const fila = scAbertas().filter((i) => i.card && i.incluir);
+  if (!fila.length || SC.gravando) return;
+  SC.gravando = true; SC.msg = ""; scDesenhar();
+  try {
+    const arquivos = []; let n = 0;
+    for (const i of fila) { n++; for (const f of await scPreparar(i, (t) => { const el = document.querySelector("#sc-status"); if (el) el.textContent = `${n}/${fila.length} · ${t}`; })) arquivos.push([f.nome, f.corrigida]); }
+    const bytes = await chamar("zipar", { arquivos });
+    salvar(new Blob([bytes], { type: "application/zip" }), `${(sessao.pasta && sessao.pasta.nome) || "pedido"} - scryfall.zip`);
+    SC.msg = "Zip baixado. Coloque as imagens em completar/ na pasta do pedido e clique em Reler a pasta.";
+  } catch (e) { SC.msg = "Erro: " + e.message; }
+  SC.gravando = false; scDesenhar();
+}
+window.scryfallDesenhar = scDesenhar;
+
 // Painel: para cada carta pendente (grupo de iguais), qual imagem da pasta vale por ela e em quantos slots (multiplicar). Automático pelo nome; o resto é escolha sua.
 function desenharAtribuicao(el, itens, aoMudar, compacto = false) {
   if (!el) return;
@@ -897,12 +1023,16 @@ function desenharAtribuicao(el, itens, aoMudar, compacto = false) {
     : `<b class="ok">Os ${pend.length} slot(s) pendente(s) já têm imagem na pasta.</b>`);
   const nVersos = (r.versos || []).length;
   const cab2 = nVersos ? `<p class="ok">${nVersos} verso(s) <code>_back</code> reconhecido(s) pelo nome: fazem parte das cartas acima, saem logo depois da frente e contam +1 slot cada (dupla-face = 2; já somados no total e no orçamento).</p>` : "";
-  const acoes = `<div class="p-acoes">${nSug ? `<button class="acao" id="p-conf-todas">Confirmar as ${nSug} sugestões pelo nome</button>` : ""}${itens.length ? `<button class="acao sec" id="p-sg-pre">Corrigir sangria destas imagens…</button>` : ""}</div>`;
-  el.innerHTML = `<div class="conf">${cab}${cab2}${acoes}` + r.grupos.map((g, gi) => `<div class="grp" data-g="${gi}" style="margin:8px 0;padding:6px 0;border-top:1px solid #0003">
+  SC.grupos = r.grupos; SC.aoMudar = aoMudar;
+  const nScry = r.grupos.filter((g) => g.faltam > 0 && g.set !== "troca").length;
+  const acoes = `<div class="p-acoes">${nSug ? `<button class="acao" id="p-conf-todas">Confirmar as ${nSug} sugestões pelo nome</button>` : ""}${itens.length ? `<button class="acao sec" id="p-sg-pre">Corrigir sangria destas imagens…</button>` : ""}${nScry ? `<button class="acao" id="p-scry">Buscar as imagens no Scryfall (${nScry})</button>` : ""}</div>`;
+  el.innerHTML = `<div class="conf">${cab}${cab2}${acoes}<div class="scry-host"></div>` + r.grupos.map((g, gi) => `<div class="grp" data-g="${gi}" style="margin:8px 0;padding:6px 0;border-top:1px solid #0003">
       <b>${esc(g.nome)}</b>${g.set === "troca" ? ` <span class="suave">(troca de arte)</span>` : g.set ? ` <span class="suave">(${esc(g.set.toUpperCase())} ${esc(g.cn)})</span>` : ""} <span class="suave">×${g.qtd}</span> — <b class="${g.faltam ? "aviso" : "ok"}">${g.preenchidos}/${g.qtd}</b>
       ${g.atrib.map((a, ai) => `<span class="suave" style="margin-left:8px">${esc(rot(a.arquivo))} ×${a.copias}${a.auto ? " (pelo nome)" : ""} <button class="peq" data-rm="${gi}:${ai}" title="Tirar esta imagem desta carta">×</button></span>`).join("")}
       ${g.faltam && itens.length ? `<div style="margin-top:4px"><select data-sel="${gi}">${opc(g)}</select>${!g.atrib.length ? (sug.has(g.key) ? ` <span class="suave">(sugestão pelo nome)</span>` : ` <span class="aviso">nenhuma imagem com o nome desta carta: escolha</span>`) : ""} em <input type="number" min="1" max="${g.faltam}" value="${g.faltam}" size="3" style="width:4.5em" data-n="${gi}"> slot(s) <button class="peq" data-usar="${gi}">Usar esta imagem</button>${g.atrib.length ? ` <button class="peq" data-mult="${gi}">Completar os ${g.faltam} com a mesma imagem</button>` : ""}</div>` : ""}
     </div>`).join("") + `</div>`;
+  const bsc = el.querySelector("#p-scry"); if (bsc) bsc.onclick = () => { SC.aberto = true; scBuscar(); };
+  scDesenhar();
   const grupo = (b) => r.grupos[+b.dataset.g || +b.dataset.usar || +b.dataset.mult || 0];
   const definir = (g, arquivo, copias) => { e.atribManuais = e.atribManuais.filter((m) => !(m.grupo === g.key && m.arquivo === arquivo)); e.atribManuais.push({ grupo: g.key, arquivo, copias }); e.atribBloqueios = e.atribBloqueios.filter((b) => b !== g.key + "|" + arquivo); };
   el.querySelectorAll("[data-usar]").forEach((b) => (b.onclick = () => { const gi = +b.dataset.usar, g = r.grupos[gi], arq = el.querySelector(`[data-sel="${gi}"]`).value, n = Math.max(1, Math.min(g.faltam, +el.querySelector(`[data-n="${gi}"]`).value || 1)); const ja = g.atrib.find((a) => a.arquivo === arq); definir(g, arq, n + (ja ? ja.copias : 0)); aoMudar(); }));

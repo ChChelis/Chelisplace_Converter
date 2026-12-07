@@ -133,6 +133,11 @@ async function lerHandle(handle) {
         }
         const w = await (await dir.getFileHandle(nomeNovo, { create: true })).createWritable(); await w.write(bytes); await w.close();
       },
+      // grava um arquivo novo numa subpasta do pedido (completar/, originais_sem_sangria/); cria a subpasta se faltar
+      async gravarEm(sub, nome, bytes) {
+        const dir = await handle.getDirectoryHandle(sub, { create: true });
+        const w = await (await dir.getFileHandle(nome, { create: true })).createWritable(); await w.write(bytes); await w.close();
+      },
       async copiar(orig, dest) {
         const f = await (await handle.getFileHandle(orig)).getFile();
         const w = await (await handle.getFileHandle(dest, { create: true })).createWritable();
@@ -214,6 +219,10 @@ async function montarPastaDrive(ped) {
     async inserirCorrigida(it, nomeNovo, bytes) {
       if (it) { const backup = await Drive.criarPasta("originais_sem_sangria", ped.id); await Drive.mover(it.id, backup, it.parentId); }
       await Drive.enviar(nomeNovo, new Blob([bytes], { type: "image/png" }), it ? it.parentId : ped.id, "image/png");
+    },
+    async gravarEm(sub, nome, bytes) {
+      const dir = await Drive.criarPasta(sub, ped.id);
+      await Drive.enviar(nome, new Blob([bytes], { type: "image/png" }), dir, "image/png");
     },
     async copiar(orig, dest) { await Drive.copiar(raiz.find((x) => x.nome === orig).id, dest, ped.id); },
     async moverPares(nomes, prog, sub = "pares") {

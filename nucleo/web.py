@@ -128,3 +128,10 @@ def sangria_modos(entrada, pasta_saida):
     from . import sangria
     sangria.gerar_modos(entrada, pasta_saida)
     return pasta_saida
+
+
+def sangria_um_modo(entrada, saida, modo):
+    """Correção de sangria em um modo só (sem as miniaturas). Grava o PNG final em `saida`."""
+    from . import sangria
+    sangria.salvar(sangria.corrigir(entrada, modo), saida)
+    return saida
