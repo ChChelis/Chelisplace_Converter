@@ -112,6 +112,13 @@ def features(ref, rtok, cand, ctok):
 
 
 def pairs():
+    """Pares conferidos com a imagem de referência no cache; os sem referência (ex.: páginas da Liga que já não existem) ficam de fora."""
+    for k, g, cands, refp in _pairs():
+        if os.path.exists(refp):
+            yield k, g, cands, refp
+
+
+def _pairs():
     g = json.load(open(os.path.join(TS, "gabarito.json"), encoding="utf-8"))
     for k in sorted(g):
         meta = json.load(open(os.path.join(TS, k, "candidates.json"), encoding="utf-8"))
@@ -177,6 +184,8 @@ def cmd_ocr():
     for k, _, cands, refp in pairs():
         ocr_footer(refp, "ref_" + k)
         for c in cands:
+            if not os.path.exists(os.path.join(CACHE, f"mpc_{c['id']}.jpg")):
+                continue  # miniatura que o MPCFill já não tem: o treino também a ignora
             ocr_footer(os.path.join(CACHE, f"mpc_{c['id']}.jpg"), c["id"])
             n += 1
     print("ocr ok:", n, "candidatos")

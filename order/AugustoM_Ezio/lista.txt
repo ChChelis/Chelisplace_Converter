@@ -1,0 +1,100 @@
+1 Ezio Auditore da Firenze (ACR) 113
+1 Access Tunnel (LTC) 294
+1 Achilles Davenport (ACR) 294
+1 Altaïr Ibn-La'Ahad (ACR) 137
+1 Altaïr, Brotherhood Mentor (SLD) 1558
+1 Amunet, Tyrants' End (SLD) 1559
+1 Arcane Signet (TLE) 315
+1 Arno Dorian (ACR) 139
+1 Aya of Alexandria (ACR) 140
+1 Back in Town (OTC) 54
+1 Basim Ibn Ishaq (ACR) 141
+1 Basim, Master Assassin (SLD) 1560
+1 Bayek of Siwa (ACR) 142
+1 Blood Crypt (PRM) 72301
+1 Bloodstained Mire (MH3) 352
+1 Brotherhood Headquarters (ACR) 80
+1 Brotherhood Regalia (ACR) 71
+1 Brotherhood Spy (ACR) 282
+1 Bureau Headmaster (ACR) 296
+1 Captain America's Aid (SLD) 1727
+1 Cascading Cataracts (EOS) 5
+1 City of Brass (2X2) 403
+1 Command Tower (SLD) 1496
+1 Conqueror's Flail (SLD) 1571
+1 Cover of Darkness (ACR) 163
+1 Crystal Skull, Isu Spyglass (ACR) 158
+1 Cyclonic Rift (SOA) 14
+1 Darkness of Eternity (FCA) 8
+1 Deadly Rollick (TLE) 309
+1 Deathrender (SLD) 1573
+1 Deflecting Swat (TLE) 311
+1 Demonic Tutor (STA) 27
+1 Desmond Miles (ACR) 130
+1 Desynchronization (ACR) 159
+1 Edward Kenway (ACR) 143
+1 Eivor, Wolf-Kissed (ACR) 144
+1 Endwalker (FCA) 28
+1 Enlightened Tutor (TLE) 305
+1 Excalibur, Sword of Eden (ACR) 256
+1 Exotic Orchard (TRC) 378
+1 Ezio, Blade of Vengeance (ACR) 275
+1 Fellwar Stone (CMM) 657
+1 Fierce Guardianship (TLE) 307
+1 Fiery Islet (ACR) 112
+1 Flawless Maneuver (TLE) 306
+1 Flooded Strand (MH3) 353
+1 Genji Glove (FIN) 258
+1 Gleaming Splendor (HOB) 239
+1 Godless Shrine (EOE) 280
+1 Great Hall of the Citadel (LTR) 705
+1 Indatha Triome (PRM) 80945
+1 Kassandra, Eagle Bearer (ACR) 148
+1 Layla Hassan (ACR) 127
+1 Lightning Greaves (SLD) 2558
+1 Luxury Suite (ZNE) 18
+1 Lydia Frye (ACR) 149
+1 Mari, the Killing Quill (NCC) 97
+1 Marsh Flats (SPG) 110
+1 Minas Morgul, Dark Fortress (LTC) 514
+1 Misty Rainforest (SPG) 111
+1 Mithril Coat (HOC) 43
+1 Morphic Pool (ZNE) 17
+1 Nurturing Peatland (ACR) 114
+1 Olivia, Opulent Outlaw (OTC) 2
+1 Overgrown Tomb (TRK) 399
+1 Path of Ancestry (SLD) 2684
+1 Path to Exile (SLD) 2227
+1 Polluted Delta (MH3) 356
+1 Raffine's Tower (PRM) 99695
+1 Ratonhnhaké꞉ton (ACR) 150
+1 Reanimate (MAR) 20
+1 Rogue's Passage (SLD) 7112
+1 Rooftop Bypass (ACR) 298
+1 Royal Assassin (ACR) 164
+1 Savai Triome (PRM) 80949
+1 Shao Jun (ACR) 151
+1 Silent Clearing (ACR) 115
+1 Smoke Bomb (ACR) 75
+1 Sol Ring (SLD) 2807
+1 Stoneforge Mystic (PRM) 82814
+1 Sunbaked Canyon (ACR) 111
+1 Sword of Feast and Famine (2XM) 364
+1 Swords to Plowshares (STA) 10
+1 Terran Throne Room (SDS) 30
+1 The Black Gate (HOC) 47
+1 The Dead Marshes (LTC) 375
+1 The Spear of Leonidas (ACR) 165
+1 Three Tree City (BLB) 338
+1 Trailblazer's Boots (SLD) 2696
+1 Undergrowth Stadium (CMM) 666
+1 Unstoppable Slasher (SLD) 2589
+1 Vampiric Tutor (SOA) 35
+1 Vault of Champions (CMM) 667
+1 Verdant Catacombs (SPG) 113
+1 Vorpal Sword (PRM) 92710
+1 Waterlogged Grove (ACR) 116
+1 Watery Grave (EOE) 286
+1 Whispersilk Cloak (SLD) 1574
+1 Zagoth Triome (PRM) 80947
+1 Ziatora's Proving Ground (PRM) 99699

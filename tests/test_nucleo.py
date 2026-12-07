@@ -198,6 +198,16 @@ class TestSangria(Base):
         with Image.open(saida / "branco.png") as im:
             self.assertEqual(im.size, (816, 1110))
 
+    def test_um_modo_so_como_a_pagina_usa_nas_imagens_do_scryfall(self):
+        from nucleo import web
+        dados = self._carta("f.png").read_bytes() if hasattr(self._carta("f.png"), "read_bytes") else open(self._carta("f.png"), "rb").read()
+        for modo in ("borda", "branco", "preto"):
+            saida = web.sangria_um_modo(dados, str(self.d / f"um_{modo}.png"), modo)
+            with Image.open(saida) as im:
+                self.assertEqual((im.size, im.mode), ((816, 1110), "RGBA"), modo)
+        with self.assertRaises(ValueError):
+            web.sangria_um_modo(dados, str(self.d / "x.png"), "azul")
+
     def test_salvar_com_dpi_e_previa(self):
         img = sangria.corrigir(self._carta("d.png"))
         saida = sangria.salvar(img, self.d / "o" / "d.png")

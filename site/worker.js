@@ -70,6 +70,15 @@ const acoes = {
     for (const m of ["borda", "branco", "preto"]) r.modos[m] = { saida: ler(m + ".png"), previa: ler("prev_" + m + ".png") };
     return r;
   },
+  // Um modo só, sem prévias (imagens do Scryfall: o modo já foi escolhido olhando as miniaturas)
+  async sangria_modo({ bytes, modo }) {
+    if (!acoes._sg) { await py.loadPackage(["numpy", "scipy"]); acoes._sg = true; }
+    limpar("/w/sg_in"); py.FS.mkdirTree("/w/sg_in");
+    py.FS.writeFile("/w/sg_in/entrada", new Uint8Array(bytes));
+    py.globals.set("a", ["/w/sg_in/entrada", "/w/sg_in/saida.png", modo]);
+    py.runPython("web.sangria_um_modo(*a)");
+    return py.FS.readFile("/w/sg_in/saida.png");
+  },
   async zipar({ arquivos }) {
     gravar("/w/zip_in", arquivos);
     py.globals.set("a", ["/w/zip_in", "/w/zip.zip"]);
