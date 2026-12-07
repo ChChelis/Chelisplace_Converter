@@ -18,8 +18,8 @@ Precisa de numpy, Pillow, pypdf, pypdfium2 (prévia) e `pdfimages` (verificar). 
 - `candidatas.jpg`: as 3 artes candidatas. `recomendacoes_nucleo.md`: o que mudaria no `nucleo/` (não aplicado).
 
 ## Arte escolhida
-`testset/mrd_98_krark-clan-shaman` (Krark-Clan Shaman): borda preta e sombras com detalhe, grandes áreas de meio-tom (laranja/pele), caixa clara de pergaminho com texto pequeno, cores saturadas (laranja/vermelho). Mais completa que Nyxborn Hydra (verdes, sem caixa tão clara) e Avenging Hunter (escura demais, pouca cor). Rodada 2: escura = `cmr_689_arcane-signet` (ou `mb2_187_snuff-out`), clara = `4ed_52_swords-to-plowshares`.
-Limite: o `ref.jpg` tem 672×936, ampliado para 744×1040 (sangria de 36/35 px por repetição de borda). O texto pequeno já vem suave da origem; use uma imagem de maior resolução na rodada 2 se o texto importar.
+Pasta do Drive `FelipeDuca_Foil` (200+ arquivos, 3264×4440 = 4× o canvas 816×1110; o conector só baixa arquivos até 10 MB, então a maioria dos PNG ficou inacessível). **Só olhei uma amostra (5 cartas)**, não a pasta toda. Escolhida: `Shared Animosity (Normal) [LTC] (1FFHxHs_6X_WcagyJbRTqm7wKDIzwUJnM).jpg`: sombra com detalhe (cavalaria à esquerda), meios-tons grandes (céu de pôr do sol), caixa clara de pergaminho com texto, laranja/vermelho saturado, texto pequeno (créditos). Descartadas: Temur Sabertooth (sem caixa clara nem sombra profunda), Sylvan Library (verde, sem luzes claras). O gerador reduz 4× direto para 816×1110. A imagem não foi commitada (3 MB); baixe pelo Drive e passe `--arte caminho`.
+Rodada 2: falta escolher uma arte escura e uma clara (não vi o bastante da pasta para indicar).
 
 ## Fórmulas (no RGB, antes dos Níveis; ordem: saturação → curva → calor → Níveis 15–255 gama 1,03 → conversão)
 - **Saturação** (≈ Vibrance +25): `s' = s·(1+0,25·(1−s))` em HSV; matiz e valor (máximo dos canais) preservados.

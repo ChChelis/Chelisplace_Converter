@@ -13,4 +13,4 @@ Slots numerados 1–8 da esquerda para a direita, de cima para baixo, com a seta
 | 7 | linha 4, coluna 1 | não | não | sim |
 | 8 | linha 4, coluna 2 | sim | não | sim |
 
-Arte: `testset/mrd_98_krark-clan-shaman/ref.jpg`. Conversão CMYK: própria (GCR k=k0^1.6, TAC 260%), SEM perfil ICC.
+Arte: `shared_animosity.jpg`. Conversão CMYK: própria (GCR k=k0^1.6, TAC 260%), SEM perfil ICC.

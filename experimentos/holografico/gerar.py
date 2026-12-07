@@ -129,7 +129,10 @@ def tac_pct(cmyk):
 def carta_816x1110(origem):
     """Ref 672x936 -> carta 744x1040 centralizada em 816x1110, sangria por repetição da borda (como a carta pronta da produção)."""
     with Image.open(origem) as im:
-        im = im.convert("RGB").resize((744, 1040), Image.LANCZOS)
+        im = im.convert("RGB")
+        if abs(im.width / im.height - 816 / 1110) < 0.005 and im.width >= 816:
+            return im.resize((816, 1110), Image.LANCZOS)   # já é o canvas 816x1110 com sangria (em qualquer escala): só reduz
+        im = im.resize((744, 1040), Image.LANCZOS)
     a = np.pad(np.asarray(im), ((35, 35), (36, 36), (0, 0)), mode="edge")
     return Image.fromarray(a)
 
@@ -230,7 +233,9 @@ def desenhar(modo, destino, carta, perfil, avisos):
         slots_img[s] = im; imagens[f"S{s}"] = im
         x, y = pos_slot(s - 1)
         cont.img(f"S{s}", x, y, IMG_W, IMG_H)
-        if NUMERAR_SLOTS: cont.texto(str(s), x + 8, y + 30, 6)
+        if NUMERAR_SLOTS:
+            cont.rect(x + 4, y + 4, 26, 32, (0, 0, 0, 0) if modo == "cmyk" else (255, 255, 255))   # caixa branca (sem tinta): legível em sangria preta
+            cont.texto(str(s), x + 10, y + 30, 6)
 
     patches = []   # (código, descrição, valores do modo, região)
 
@@ -295,7 +300,7 @@ def main():
     pat_b, _, _ = desenhar("rgb", saida / "teste_A4_rgb.pdf", carta, perfil, avisos)
     # mapa
     sim = lambda v: "sim" if v else "não"
-    mapa = {"arte": str(Path(a.arte)), "conversao_cmyk": ("ICC " + perfil + " / " + INTENCAO) if perfil else f"própria (GCR k=k0^{GCR_EXP}, TAC {TAC}%), SEM perfil ICC",
+    mapa = {"arte": Path(a.arte).name, "conversao_cmyk": ("ICC " + perfil + " / " + INTENCAO) if perfil else f"própria (GCR k=k0^{GCR_EXP}, TAC {TAC}%), SEM perfil ICC",
             "parametros": {"expoente_curva": EXPOENTE_CURVA, "calor_M": CALOR_M, "calor_Y": CALOR_Y, "vibrance": VIBRANCE, "TAC": TAC},
             "slots": {str(s): dict(zip(FATORES, v)) | {"descricao": " + ".join(n for n, x in zip(FATORES, v) if x) or "referência (igual ao pipeline de hoje)"} for s, v in MAPA.items()}}
     (saida / "mapa_slots.json").write_text(json.dumps(mapa, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -303,7 +308,7 @@ def main():
           "| Slot | Posição | Curva | Calor | Saturação |", "|---|---|---|---|---|"]
     for s, v in MAPA.items():
         l, c = divmod(s - 1, COLS); md.append(f"| {s} | linha {l + 1}, coluna {c + 1} | {sim(v[0])} | {sim(v[1])} | {sim(v[2])} |")
-    md.append(f"\nArte: `{a.arte}`. Conversão CMYK: {mapa['conversao_cmyk']}.")
+    md.append(f"\nArte: `{Path(a.arte).name}`. Conversão CMYK: {mapa['conversao_cmyk']}.")
     (saida / "mapa_slots.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     # avaliacao.csv
     with open(saida / "avaliacao.csv", "w", newline="", encoding="utf-8-sig") as fh:
