@@ -22,9 +22,9 @@ Pasta do Drive `FelipeDuca_Foil` (200+ arquivos, 3264×4440 = 4× o canvas 816×
 Rodada 2: falta escolher uma arte escura e uma clara (não vi o bastante da pasta para indicar).
 
 ## Fórmulas (no RGB, antes dos Níveis; ordem: saturação → curva → calor → Níveis 15–255 gama 1,03 → conversão)
-- **Saturação** (≈ Vibrance +25): `s' = s·(1+0,25·(1−s))` em HSV; matiz e valor (máximo dos canais) preservados.
+- **Saturação** (≈ Vibrance +40, hipótese minha): `s' = s·(1+0,40·(1−s))` em HSV (handoff: 0,25; subi para ficar acima do limiar visível); matiz e valor (máximo dos canais) preservados.
 - **Curva**: `V' = V^0,7` sobre o brilho V = max(R,G,B), com matiz e saturação HSV mantidos (clareia meios-tons; 0 e 1 fixos). Parâmetro `EXPOENTE_CURVA`.
-- **Calor**: `w = 4·L·(1−L) · (1−s)` (L = luma Rec.709 do valor codificado, s = saturação HSV); `G *= 1−0,05·w`, `B *= 1−0,03·w` (equivale a M +5% e Y +3% no máximo, só em quase-neutros de meio-tom).
+- **Calor** (equivalente impresso do Multiply com camada rosa; redesenhado): `w = exp(−((L−0,30)/0,22)²) · (1−0,5·s)` (L = luma Rec.709 do valor codificado, s = saturação HSV); `G *= 1−0,20·w`, `B *= 1−0,12·w`. Pesa sombras e meios-tons escuros e deixa as luzes (prata nua); cores saturadas recebem metade. **Valores 4× os do handoff (0,05/0,03), escolha minha** para o efeito ser detectável (com 0,10/0,06 a diferença era ~2 níveis). Nenhum dos valores de calor, curva ou saturação tem validação em impressão; vieram de uma conversa de planejamento, como pontos de partida.
 - **Níveis**: `montagem.aplicar_niveis` (importado, não copiado), só nas cartas. O preto da arte vira RGB 15, como hoje.
 
 ## Conversão para CMYK (caminho A) — LIMITE IMPORTANTE

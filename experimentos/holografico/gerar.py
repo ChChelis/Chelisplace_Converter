@@ -18,9 +18,10 @@ from nucleo import montagem  # noqa: E402  (somente leitura: aplicar_niveis)
 # ----------------------------------------------------------------- PARÂMETROS (hipóteses; ajuste aqui)
 ARTE = "testset/mrd_98_krark-clan-shaman/ref.jpg"
 EXPOENTE_CURVA = 0.7        # saida = entrada**expoente sobre o brilho V (0,55 = versão forte, rodada 2)
-CALOR_M = 0.05              # tinta quente acrescentada nos neutros de meio-tom: M +5%
-CALOR_Y = 0.03              # Y +3%
-VIBRANCE = 0.25             # equivalente a Vibrance +25: s' = s*(1+0,25*(1-s))
+CALOR_M = 0.20              # calor: G *= 1-0,20*w (no pico). 4x o handoff (0,05): hipótese minha; com 0,10 a diferença era ~2 níveis (invisível)
+CALOR_Y = 0.12              # B *= 1-0,12*w (no pico; handoff 0,03)
+CALOR_L0, CALOR_LARG = 0.30, 0.22   # centro e largura (luma 0-1) do peso do calor: sombras e meios-tons escuros
+VIBRANCE = 0.40             # s' = s*(1+0,40*(1-s)) (era 0,25 = Vibrance +25 do handoff; hipótese minha)
 TAC = 260                   # limite de tinta total (%), até a gráfica informar outro
 MARGEM_JPEG = 3             # as cartas são convertidas com TAC-3 para o ruído do JPEG não passar de 260 depois de decodificado
 PERFIL_ICC = None           # caminho do .icc CMYK (ex.: CoatedFOGRA39.icc). None = procura nos lugares usuais; se não achar, usa conversão própria
@@ -68,10 +69,11 @@ def curva(a, exp=EXPOENTE_CURVA):
 
 
 def calor(a, m=CALOR_M, y=CALOR_Y):
-    """wt=4L(1-L) (meio-tom) * wn=1-s (só quase-neutros, s = saturação HSV). M+5% ~ G*(1-0,05w), Y+3% ~ B*(1-0,03w)."""
+    """Equivalente impresso do Multiply com camada rosa: esquenta sombras e meios-tons escuros, deixa as luzes (prata nua).
+    w = exp(-((L-L0)/larg)^2) (pico em L0=0,30) * (1 - 0,5*s) (cores já saturadas recebem metade). G *= 1-m*w ; B *= 1-y*w."""
     L = a @ np.array([0.2126, 0.7152, 0.0722], np.float32)
     v = a.max(2); s = np.where(v > 0, (v - a.min(2)) / np.maximum(v, 1e-6), 0)
-    w = (4 * L * (1 - L) * (1 - s))[..., None]
+    w = (np.exp(-(((L - CALOR_L0) / CALOR_LARG) ** 2)) * (1 - 0.5 * s))[..., None]
     out = a.copy(); out[..., 1:2] *= 1 - m * w; out[..., 2:3] *= 1 - y * w
     return out
 
