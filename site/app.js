@@ -6,24 +6,55 @@ const reais = (n) => "R$ " + fmt(n);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ---------- motor Python (worker) ----------
-const worker = new Worker("worker.js");
-let seq = 0;
+let worker, seq = 0, reiniciando = null;
 const pendentes = new Map();
-worker.onmessage = ({ data }) => {
-  const p = pendentes.get(data.id);
-  if (!p) return;
-  if (data.progresso) return p.prog && p.prog(data.progresso);
-  pendentes.delete(data.id);
-  data.erro ? p.rej(new Error(data.erro)) : p.res(data.ok);
-};
-function chamar(acao, args, prog, extra = {}) {
+const BASE_PYODIDE = new URLSearchParams(location.search).get("pyodide");
+function novoWorker() {
+  worker = new Worker("worker.js");
+  worker.onmessage = ({ data }) => {
+    const p = pendentes.get(data.id);
+    if (!p) return;
+    if (data.progresso) return p.prog && p.prog(data.progresso);
+    pendentes.delete(data.id);
+    data.erro ? p.rej(new Error(data.erro)) : p.res(data.ok);
+  };
+}
+novoWorker();
+function chamarBruto(acao, args, prog, extra = {}) {
   return new Promise((res, rej) => {
     const id = ++seq;
     pendentes.set(id, { res, rej, prog });
     worker.postMessage({ id, acao, args, ...extra });
   });
 }
-const pronto = chamar("iniciar", null, null, { base: new URLSearchParams(location.search).get("pyodide") })
+// O Pyodide pode morrer de vez ("memory access out of bounds", "fatally failed") quando falta memória: aí ele não responde mais a nada.
+// A página então reinicia o motor sozinha e repete a chamada, se ela não depende de arquivos já gravados nele (as da montagem pedem para refazer a etapa).
+const MOTOR_MORREU = /fatally failed|out of bounds|unreachable|out of memory|memory access|Aborted/i;
+const ACOES_COM_ARQUIVOS = new Set(["iniciar_montagem", "redim", "montar_pdfs"]);
+function reiniciarMotor() {
+  if (!reiniciando) reiniciando = (async () => {
+    $("#estado").textContent = "Reiniciando o motor…";
+    worker.terminate();
+    for (const [, p] of pendentes) p.rej(new Error("o motor foi reiniciado"));
+    pendentes.clear();
+    novoWorker();
+    await chamarBruto("iniciar", null, null, { base: BASE_PYODIDE });
+    $("#estado").textContent = "Pronto";
+  })().finally(() => { reiniciando = null; });
+  return reiniciando;
+}
+async function chamar(acao, args, prog, extra = {}) {
+  if (reiniciando && acao !== "iniciar") await reiniciando.catch(() => {});
+  try { return await chamarBruto(acao, args, prog, extra); }
+  catch (e) {
+    if (acao === "iniciar" || !MOTOR_MORREU.test(e.message)) throw e;
+    console.warn("Motor Python morreu:", e.message);
+    await reiniciarMotor();
+    if (ACOES_COM_ARQUIVOS.has(acao)) throw new Error("O motor Python ficou sem memória e foi reiniciado. Refaça esta etapa. (" + e.message + ")");
+    return chamarBruto(acao, args, prog, extra);
+  }
+}
+const pronto = chamarBruto("iniciar", null, null, { base: BASE_PYODIDE })
   .then(() => { $("#estado").textContent = "Pronto"; })
   .catch((e) => { $("#estado").textContent = "Erro ao carregar o motor: " + e.message; throw e; });
 

@@ -114,7 +114,9 @@ const acoes = {
     const fm = formato || "A3", mg = fm === "A4" && margens ? py.toPy(margens) : null;
     py.globals.set("a", foil ? ["/w/png_f", "/w/png_f_pares", "/w/pdf_f", cliente, caminhoXml, "/w/png_f_extras", fm, mg] : ["/w/png", "/w/png_pares", "/w/pdf", cliente, caminhoXml, "/w/png_extras", fm, mg]);
     const caminhos = JSON.parse(py.runPython("web.montar(*a)"));
-    return caminhos.map((c) => [c.split("/").pop(), py.FS.readFile(c)]);
+    const pdfs = caminhos.map((c) => [c.split("/").pop(), py.FS.readFile(c)]);
+    for (const d of foil ? ["/w/png_f", "/w/png_f_pares", "/w/png_f_extras", "/w/pdf_f"] : ["/w/png", "/w/png_pares", "/w/png_extras", "/w/pdf"]) limpar(d);   // libera a memória: PNGs e PDFs ficavam no motor até a próxima montagem
+    return pdfs;
   },
 };
 
