@@ -1,4 +1,4 @@
-"""Cor e PDF do foil (nucleo/foil_cor.py): receitas, conversão CMYK, PDF CMYK e a montagem A4 com dois PDFs."""
+"""Cor e PDF do foil (nucleo/foil_cor.py): receitas, conversão CMYK, PDF CMYK e a montagem A4 com um PDF CMYK."""
 import re
 import tempfile
 import unittest
@@ -121,11 +121,11 @@ class TestMontagemFoil(unittest.TestCase):
     def tearDown(self):
         self._d.cleanup()
 
-    def test_a4_com_receita_sai_em_dois_pdfs_e_sem_receita_como_antes(self):
+    def test_a4_com_receita_sai_so_em_cmyk_e_sem_receita_como_antes(self):
         antigo = montagem.montar_pedido(self.imgs, self.d / "a", "Cli", formato="A4")
         self.assertEqual([p.name for p in antigo], ["001_Cli.pdf"])
         novo = montagem.montar_pedido(self.imgs, self.d / "b", "Cli", formato="A4", receita_foil="misto")
-        self.assertEqual([p.name for p in novo], ["001_Cli_RGB.pdf", "001_Cli_CMYK.pdf"])
+        self.assertEqual([p.name for p in novo], ["001_Cli_CMYK.pdf"])
 
     def test_a4_com_receita_mate_gera_cmyk_com_mais_k_que_a_receita_2(self):
         ks = {}
@@ -133,8 +133,8 @@ class TestMontagemFoil(unittest.TestCase):
             for i in range(8):
                 Image.new("RGB", (816, 1110), (110, 200, 160)).save(self.d / f"{i:02d}.png")
             pdfs = montagem.montar_pedido(self.imgs, self.d / rec, "Cli", formato="A4", receita_foil=rec)
-            d = pdfs[1].read_bytes()
-            self.assertEqual(pdfs[1].name, "001_Cli_CMYK.pdf")
+            d = pdfs[0].read_bytes()
+            self.assertEqual(pdfs[0].name, "001_Cli_CMYK.pdf")
             ks[rec] = len(d)
         self.assertNotEqual(ks["misto_preto"], ks["misto_preto_mate"])
 

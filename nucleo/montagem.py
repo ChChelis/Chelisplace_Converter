@@ -149,7 +149,7 @@ def exportar_pdf(pagina, destino, qualidade=QUALIDADE_PDF):
 
 
 def montar_pedido(raiz, pasta_saida, cliente, pares=(), preenchimento=(), extras=(), formato="A3", margens_mm=None, receita_foil=None, **kw):
-    """receita_foil (só A4 = foil): nome de uma receita de nucleo/foil_cor.py. Com ela, cada folha sai em dois PDFs (_RGB e _CMYK).
+    """receita_foil (só A4 = foil): nome de uma receita de nucleo/foil_cor.py. Com ela, cada folha sai em UM PDF CMYK (_CMYK); o PDF RGB deixou de ser gerado.
     Sem ela (padrão), nada muda: um PDF RGB por página, como sempre. O A3 nunca usa receita."""
     por_pagina = formatos.FORMATOS[formato].por_pagina
     paginas = planejar(raiz, pares, preenchimento, extras, por_pagina=por_pagina)
@@ -159,7 +159,6 @@ def montar_pedido(raiz, pasta_saida, cliente, pares=(), preenchimento=(), extras
     for n, (slots, p) in enumerate(zip(paginas, prog), 1):
         img = renderizar(slots, cliente, p, formato=formato, margens_mm=margens_mm, receita=receita_foil if foil else None, **kw)
         if foil:
-            pdfs.append(exportar_pdf(img, Path(pasta_saida) / f"{n:03d}_{cliente}_RGB.pdf"))
             pdfs.append(foil_cor.exportar_pdf_cmyk(img, Path(pasta_saida) / f"{n:03d}_{cliente}_CMYK.pdf", receita_foil))
         else:
             pdfs.append(exportar_pdf(img, Path(pasta_saida) / f"{n:03d}_{cliente}.pdf"))

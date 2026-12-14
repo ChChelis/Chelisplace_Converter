@@ -201,7 +201,7 @@ Decisão do Chelis: as duas funções ficam **fora da pipeline de pedidos** (a p
 Só o **Vinil Adesivo Holográfico (foil, A4)**. O A3 leitoso não mudou (um PDF RGB por página, como sempre).
 - **Seletor "Cor do foil"** na Montagem (fica salvo no navegador). Receitas em `nucleo/foil_cor.py`:
   `referencia` (imagem como antes), `misto` (padrão: mistura por tom dos slots 6 e 8 do teste holográfico: saturação em tudo, calor nas sombras, curva nas luzes) e `misto_preto` (misto + mais preto nas cores frias escuras; **hipótese sem teste impresso**).
-- **Cada folha foil sai em dois PDFs:** `NNN_<cliente> foil A4_RGB.pdf` (JPEG RGB, como antes) e `NNN_<cliente> foil A4_CMYK.pdf` (uma imagem CMYK sem perda, Flate com predictor, DeviceCMYK sem perfil). A gráfica aceitou CMYK sem converter. Sem receita (chamadas antigas de `montagem.montar_pedido`), nada muda.
+- **Cada folha foil sai em um PDF CMYK (o RGB deixou de ser gerado, dez/2026):** `NNN_<cliente> foil A4_CMYK.pdf` (uma imagem CMYK sem perda, Flate com predictor, DeviceCMYK sem perfil). A gráfica aceitou CMYK sem converter. Sem receita (chamadas antigas de `montagem.montar_pedido`), nada muda.
 - **Conversão para CMYK própria** (GCR `K = k0^1,6`, limite de tinta total 260%): o Pillow do Pyodide não tem lcms, então não há conversão por perfil ICC no site.
 - **Tempo:** ≈15 s por folha A4 no Chromium de computador (Pyodide); no celular deve ser bem mais lento. O numpy é baixado sob demanda na primeira montagem foil.
 - Testes: `tests/test_foil_cor.py`. Contexto, medições e limites: `experimentos/holografico/` (README, `felipe_risco.csv`).
