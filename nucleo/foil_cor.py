@@ -5,6 +5,7 @@ Só vale para o foil (formato A4). O A3 em vinil leitoso não passa por aqui.
 Receitas (ver experimentos/holografico/README.md; valores são hipóteses de impressão, não verdades):
   referencia   : nada muda na imagem (como antes). O PDF CMYK ainda sai, convertido por GCR.
   misto        : mistura por tom dos slots 6 e 8 do teste holográfico: saturação em tudo, calor nas sombras, curva nas luzes.
+  misto_preto_mate   : misto_preto + K leve (~20-25%) nas cores frias claras (campo verde/azul claro), sem K nos brilhos mais claros. Teste.
   misto_preto_escuro : misto_preto + escurece as cores frias escuras (o Oculus impresso é mais claro que a carta original). Teste.
   misto_preto  : misto + mais preto nas cores frias escuras (azuis, verdes, ciano, roxo), onde a tinta translúcida sobre a
                  prata vira cor clara (caso Abhorrent Oculus). Hipótese ainda sem teste impresso.
@@ -21,10 +22,12 @@ RECEITAS = {
     "misto": dict(vibrance=0.40, curva=0.70, calor_m=0.20, calor_y=0.12, preto_frio=0.0),
     "misto_preto": dict(vibrance=0.40, curva=0.70, calor_m=0.20, calor_y=0.12, preto_frio=1.0),
     "misto_preto_escuro": dict(vibrance=0.40, curva=0.70, calor_m=0.20, calor_y=0.12, preto_frio=1.0, escuro_frio=0.25),
+    "misto_preto_mate": dict(vibrance=0.40, curva=0.70, calor_m=0.20, calor_y=0.12, preto_frio=1.0, preto_mate=1.0),
 }
 RECEITA_PADRAO = "misto"
 NOMES = {"referencia": "Referência (como antes)", "misto": "Misto por tom (slots 6 + 8)", "misto_preto": "Misto por tom + preto nas cores frias",
-         "misto_preto_escuro": "Misto + preto frio + escurecer cores frias (teste)"}
+         "misto_preto_escuro": "Misto + preto frio + escurecer cores frias (teste)",
+         "misto_preto_mate": "Misto + preto frio + preto leve nos verdes/azuis claros (mate, teste)"}
 TAC = 260                  # limite de tinta total (%)
 GCR_EXP = 1.6              # K = k0**GCR_EXP (k0 = 1 - max(R,G,B))
 LUZ_INI, LUZ_FIM = 0.55, 0.80          # curva só nas luzes: peso sobe de 0 a 1 entre esses lumas
@@ -140,6 +143,10 @@ def rgb_para_cmyk(rgb, preto_frio=0.0, tac=TAC, preto_mate=0.0):
     return np.clip(c, 0, 255).astype(np.uint8)
 
 
+def _fatia(v, y0, y1):
+    return v[y0:y1] if hasattr(v, "ndim") and v.ndim == 2 else v
+
+
 def _flate_cmyk_em_faixas(pagina, preto_frio, faixa=256, preto_mate=0.0):
     """Flate + predictor PNG 'Up' da página convertida, por faixas (memória limitada). Devolve bytes comprimidos."""
     import numpy as np
@@ -150,8 +157,7 @@ def _flate_cmyk_em_faixas(pagina, preto_frio, faixa=256, preto_mate=0.0):
     for y0 in range(0, h, faixa):
         y1 = min(y0 + faixa, h)
         rgb = np.asarray(pagina.crop((0, y0, w, y1)), np.uint8)
-        pf = preto_frio[y0:y1] if hasattr(preto_frio, "ndim") and preto_frio.ndim == 2 else preto_frio
-        c = rgb_para_cmyk(rgb, pf, preto_mate=preto_mate).reshape(y1 - y0, w * 4)
+        c = rgb_para_cmyk(rgb, _fatia(preto_frio, y0, y1), preto_mate=_fatia(preto_mate, y0, y1)).reshape(y1 - y0, w * 4)
         a = c.astype(np.int16)
         up = np.empty_like(a)
         up[0] = (a[0] - (anterior if anterior is not None else 0)) & 255
@@ -163,11 +169,13 @@ def _flate_cmyk_em_faixas(pagina, preto_frio, faixa=256, preto_mate=0.0):
     return saida.getvalue()
 
 
-def exportar_pdf_cmyk(pagina, destino, receita=None, dpi=300.0, mapa_preto=None, preto_mate=0.0):
+def exportar_pdf_cmyk(pagina, destino, receita=None, dpi=300.0, mapa_preto=None, preto_mate=None):
     """PDF de uma página inteira em CMYK (DeviceCMYK, sem perfil), imagem sem perda. `pagina` é a página RGB já pronta (com Níveis).
     mapa_preto: ndarray (h,w) com a força do preto frio em cada pixel (folhas com receitas misturadas, como a de validação)."""
     r = RECEITAS.get(receita) if receita else None
     preto_frio = mapa_preto if mapa_preto is not None else (r or {}).get("preto_frio", 0.0)
+    if preto_mate is None:
+        preto_mate = (r or {}).get("preto_mate", 0.0)
     w, h = pagina.size
     dados = _flate_cmyk_em_faixas(pagina, preto_frio, preto_mate=preto_mate)
     wpt, hpt = w * 72 / dpi, h * 72 / dpi

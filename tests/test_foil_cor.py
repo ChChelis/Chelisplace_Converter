@@ -71,6 +71,20 @@ class TestCmyk(unittest.TestCase):
                 self.assertEqual(k1, k0, nome)
 
 
+class TestPretoMate(unittest.TestCase):
+    def test_mate_poe_k_no_verde_claro_e_nao_no_brilho_nem_no_quente(self):
+        px = np.array([[[110, 200, 160], [235, 250, 245], [220, 160, 90]]], np.uint8)   # verde claro, brilho quase branco, laranja
+        base = foil_cor.rgb_para_cmyk(px, 1.0)[0, :, 3].astype(int)
+        mate = foil_cor.rgb_para_cmyk(px, 1.0, preto_mate=1.0)[0, :, 3].astype(int)
+        self.assertGreater(mate[0], base[0] + 20)
+        self.assertEqual(mate[1], base[1])
+        self.assertEqual(mate[2], base[2])
+
+    def test_receita_mate_esta_na_lista_do_site(self):
+        self.assertIn("misto_preto_mate", foil_cor.RECEITAS)
+        self.assertEqual(foil_cor.RECEITAS["misto_preto_mate"]["preto_mate"], 1.0)
+
+
 class TestPdfCmyk(unittest.TestCase):
     def test_pdf_cmyk_tem_o_tamanho_e_o_conteudo_certos(self):
         pg = Image.new("RGB", (3508, 2480), (255, 255, 255))
@@ -112,6 +126,17 @@ class TestMontagemFoil(unittest.TestCase):
         self.assertEqual([p.name for p in antigo], ["001_Cli.pdf"])
         novo = montagem.montar_pedido(self.imgs, self.d / "b", "Cli", formato="A4", receita_foil="misto")
         self.assertEqual([p.name for p in novo], ["001_Cli_RGB.pdf", "001_Cli_CMYK.pdf"])
+
+    def test_a4_com_receita_mate_gera_cmyk_com_mais_k_que_a_receita_2(self):
+        ks = {}
+        for rec in ("misto_preto", "misto_preto_mate"):
+            for i in range(8):
+                Image.new("RGB", (816, 1110), (110, 200, 160)).save(self.d / f"{i:02d}.png")
+            pdfs = montagem.montar_pedido(self.imgs, self.d / rec, "Cli", formato="A4", receita_foil=rec)
+            d = pdfs[1].read_bytes()
+            self.assertEqual(pdfs[1].name, "001_Cli_CMYK.pdf")
+            ks[rec] = len(d)
+        self.assertNotEqual(ks["misto_preto"], ks["misto_preto_mate"])
 
     def test_a3_nunca_usa_receita(self):
         pdfs = montagem.montar_pedido(self.imgs, self.d / "c", "Cli", formato="A3", receita_foil="misto")

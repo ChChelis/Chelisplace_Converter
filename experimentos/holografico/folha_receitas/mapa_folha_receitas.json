@@ -1,15 +1,15 @@
 {
   "receitas": {
-    "0": "referencia",
     "1": "misto",
     "2": "misto_preto",
-    "3": "misto_preto_escuro"
+    "3": "misto_preto_escuro",
+    "4": "misto_preto_mate"
   },
   "slots": {
     "1": {
       "carta": "carta 1 (Abhorrent Oculus)",
-      "receita": 0,
-      "nome_receita": "referencia",
+      "receita": 1,
+      "nome_receita": "misto",
       "pos": [
         118,
         130
@@ -17,8 +17,8 @@
     },
     "2": {
       "carta": "carta 1 (Abhorrent Oculus)",
-      "receita": 1,
-      "nome_receita": "misto",
+      "receita": 2,
+      "nome_receita": "misto_preto",
       "pos": [
         937,
         130
@@ -26,8 +26,8 @@
     },
     "3": {
       "carta": "carta 1 (Abhorrent Oculus)",
-      "receita": 2,
-      "nome_receita": "misto_preto",
+      "receita": 3,
+      "nome_receita": "misto_preto_escuro",
       "pos": [
         1755,
         130
@@ -35,8 +35,8 @@
     },
     "4": {
       "carta": "carta 1 (Abhorrent Oculus)",
-      "receita": 3,
-      "nome_receita": "misto_preto_escuro",
+      "receita": 4,
+      "nome_receita": "misto_preto_mate",
       "pos": [
         2574,
         130
@@ -44,8 +44,8 @@
     },
     "5": {
       "carta": "carta 2 (runas, HOC 0096)",
-      "receita": 3,
-      "nome_receita": "misto_preto_escuro",
+      "receita": 4,
+      "nome_receita": "misto_preto_mate",
       "pos": [
         118,
         1240
@@ -53,8 +53,8 @@
     },
     "6": {
       "carta": "carta 2 (runas, HOC 0096)",
-      "receita": 2,
-      "nome_receita": "misto_preto",
+      "receita": 3,
+      "nome_receita": "misto_preto_escuro",
       "pos": [
         937,
         1240
@@ -62,8 +62,8 @@
     },
     "7": {
       "carta": "carta 2 (runas, HOC 0096)",
-      "receita": 1,
-      "nome_receita": "misto",
+      "receita": 2,
+      "nome_receita": "misto_preto",
       "pos": [
         1755,
         1240
@@ -71,8 +71,8 @@
     },
     "8": {
       "carta": "carta 2 (runas, HOC 0096)",
-      "receita": 0,
-      "nome_receita": "referencia",
+      "receita": 1,
+      "nome_receita": "misto",
       "pos": [
         2574,
         1240
