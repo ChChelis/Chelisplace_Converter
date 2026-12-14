@@ -87,7 +87,7 @@ def gerar(cliente, telefone, fontes, alteracoes, conclusao, modo, precos, chave_
         return _fim_misto(L, r, pago, chave_pix), r
     pag = r["paginas"]
     col = float(p["colagem"])
-    if modo == "normal":
+    if modo in orcamento.MODOS_A3:
         imp = f"{pag}x{_n(p['impressao_pagina'])} = {_n(r['impressao'])}"
     else:
         imp = _n(r["impressao"])

@@ -97,8 +97,9 @@ def aplicar_niveis(im, niveis=NIVEIS):
     return im.point(lut * 3)
 
 
-def renderizar(slots, cliente="", progresso_txt="", girar=GIRAR, fonte=None, formato="A3", margens_mm=None, receita=None):
-    """slots: itens da página (caminho da imagem 816x1110 pronta, ou None). A3: 18 slots como sempre; A4: 8 slots (nucleo/formatos.py).
+def renderizar(slots, cliente="", progresso_txt="", girar=GIRAR, fonte=None, formato="A3", margens_mm=None, receita=None, niveis=NIVEIS):
+    """niveis: ajuste de Níveis do Magic (padrão); None = sem Níveis (Lorcana, decisão do Chelis). Vale só no A3.
+    slots: itens da página (caminho da imagem 816x1110 pronta, ou None). A3: 18 slots como sempre; A4: 8 slots (nucleo/formatos.py).
 
     Em qualquer formato a imagem do slot NÃO muda de tamanho: no A4 a margem só recorta (fica branco) o que não cabe.
     """
@@ -111,7 +112,8 @@ def renderizar(slots, cliente="", progresso_txt="", girar=GIRAR, fonte=None, for
         with Image.open(caminho) as im:
             im = im.convert("RGB").rotate(girar, expand=True)
             pagina.paste(im, posicao(i))
-    pagina = aplicar_niveis(pagina)
+    if niveis is not None:
+        pagina = aplicar_niveis(pagina, niveis)
     if cliente:
         _texto_vertical(pagina, cliente, TEXTO_X, NOME_BASE_Y, NOME_PT, "base", fonte)
     if progresso_txt:
