@@ -1,4 +1,4 @@
-# Relatório de coleção LigaMagic (`lgs/`, endereço `lgs.chelisplace.com`)
+# Relatório de coleção LigaMagic (`lgs/`, endereço `lgstools.chelisplace.com`)
 
 Portado do handoff `relatorio-liga` / `breakdown` (regras na seção 4 dele). Só para a equipe: o detalhado, o bulk e os descontos ficam visíveis. Sem histórico, sem servidor: tudo roda no navegador.
 
@@ -12,9 +12,8 @@ Plano B: colar o JSON ou enviar `liga-<id>.json`.
 
 ## Publicação (projeto separado do site de pedidos)
 Pasta `lgs/` própria; não depende de `site/` além do `style.css`, copiado por `lgs/build.sh`.
-Cloudflare (Workers com arquivos estáticos, projeto `chelisplace-lgstools`): repositório `ChChelis/Chelisplace_Converter`, branch de produção `claude/language-understanding-7egp47`. **Build command** `sh lgs/build.sh`; **Deploy command** `npx wrangler deploy --config lgs/wrangler.jsonc`; **Preview command** `npx wrangler versions upload --config lgs/wrangler.jsonc`. O build monta `lgs/public`.
-Endereço próprio (`lgs.chelisplace.com`): o DNS está no Squarespace Domains, e domínio personalizado em Worker exige o domínio na Cloudflare. Com DNS externo, o caminho é um projeto **Pages** (CNAME `lgs` para `<projeto>.pages.dev`, build `sh lgs/build.sh`, saída `lgs/public`), como o `pedidos`; ou mover o DNS para a Cloudflare.
-Enquanto o domínio novo não existir, `site/build.sh` ainda copia os arquivos para `pedidos.chelisplace.com/liga` (2 linhas marcadas com `shortcut:`; apague quando `lgs` estiver no ar).
+Cloudflare **Pages**, projeto `chelisplace-lgstools` (`chelisplace-lgstools.pages.dev`), repositório `ChChelis/Chelisplace_Converter`, branch de produção `claude/language-understanding-7egp47`. **Build command** `sh lgs/build.sh`; **output directory** `lgs/public`; root em branco. Domínio personalizado `lgstools.chelisplace.com`; no Squarespace Domains, CNAME `lgstools` para `chelisplace-lgstools.pages.dev`. Cada push na branch de produção publica em cerca de 1 min.
+`lgs/wrangler.jsonc` (deploy como Worker) é só plano B: Worker não aceita domínio próprio com o DNS fora da Cloudflare.
 
 ## Arquivos
 - `liga.js`: validação (entrada não confiável) e cálculo em centavos inteiros, meio para cima. Testes: `node --test lgs/test/liga.test.mjs` (inclui o caso real 651086 e o caso mínimo do handoff).

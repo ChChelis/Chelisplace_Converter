@@ -4,7 +4,4 @@ site/nucleo/
 __pycache__/
 *.pyc
 site/versao.json
-site/liga*.html
-site/liga*.js
-site/jspdf.umd.min.js
 lgs/public/
