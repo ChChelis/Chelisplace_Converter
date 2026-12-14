@@ -1,0 +1,6 @@
+{
+  // Publica lgs/public como site estático na Cloudflare (Workers com arquivos estáticos). Veja docs/liga.md.
+  "name": "chelisplace-lgstools",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public" }
+}
