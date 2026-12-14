@@ -12,7 +12,7 @@
 - Os links já enviados a clientes (`/conferencia/<código>`) e `/separar`, `/vitrine-cliente`, `/relatorioliga` **não mudaram**.
 
 ## O que o Chelis precisa fazer (uma vez)
-1. **Cloudflare:** criar o projeto `chelisplace-tools` do mesmo jeito que o `chelisplace-lgstools` (docs/liga.md): repositório `ChChelis/Chelisplace_Converter`, branch de produção `claude/language-understanding-7egp47`, **Build command** `sh tools/build.sh`, **Deploy command** `npx wrangler deploy --config tools/wrangler.jsonc`, root em branco. Depois, domínio personalizado `tools.chelisplace.com`.
+1. **Cloudflare (Pages, igual ao `chelisplace-lgstools`, ver docs/liga.md):** Workers e Pages › Criar › **Pages** › conectar ao Git › repositório `ChChelis/Chelisplace_Converter`, projeto `chelisplace-tools`, branch de produção `claude/language-understanding-7egp47`, **Build command** `sh tools/build.sh`, **Build output directory** `tools/public`, root em branco (sem deploy command). Depois, em *Custom domains*, `tools.chelisplace.com`.
 2. **Squarespace Domains:** CNAME `tools` apontando para o endereço que a Cloudflare mostrar (como o `lgstools`).
 3. **Squarespace (site da loja):** *URL Mapping* `/tools -> https://tools.chelisplace.com 301`.
 4. O `lgstools.chelisplace.com/` passa a mostrar o seletor das LGS Tools assim que a próxima publicação do `lgs/` sair (push na branch de produção).
