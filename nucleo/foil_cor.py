@@ -86,8 +86,8 @@ def tratar(im, receita):
     return Image.fromarray(np.clip(np.rint(a * 255), 0, 255).astype(np.uint8), "RGB")
 
 
-def _peso_frio(a, np):
-    """0 a 1: quanto o pixel é uma cor FRIA (matiz de ~75° a 300°), escura e com croma. Neutros e quentes dão 0."""
+def _cor_fria(a, np):
+    """0 a 1: quanto o pixel é de matiz FRIO (~75° a 300°) e tem croma. Neutros e quentes dão 0. Não depende do brilho."""
     mx = a.max(2)
     mn = a.min(2)
     c = mx - mn
@@ -97,14 +97,17 @@ def _peso_frio(a, np):
     # janela suave: sobe de 55° a 85° e desce de 285° a 315°
     sobe = np.clip((h - 55.0) / 30.0, 0, 1)
     desce = np.clip((315.0 - h) / 30.0, 0, 1)
-    wh = np.minimum(sobe, desce)
-    wc = np.clip(c / 0.15, 0, 1)
-    wl = np.clip((FRIO_L_MAX - _luma(a)) / 0.20, 0, 1)
-    return wh * wc * wl
+    return np.minimum(sobe, desce) * np.clip(c / 0.15, 0, 1)
 
 
-def rgb_para_cmyk(rgb, preto_frio=0.0, tac=TAC):
+def _peso_frio(a, np):
+    """0 a 1: cor fria, escura e com croma (peso 1 até luma 0,40, cai a 0 em 0,60)."""
+    return _cor_fria(a, np) * np.clip((FRIO_L_MAX - _luma(a)) / 0.20, 0, 1)
+
+
+def rgb_para_cmyk(rgb, preto_frio=0.0, tac=TAC, preto_mate=0.0):
     """ndarray uint8 (h,w,3) -> ndarray uint8 (h,w,4). GCR própria; limite de tinta total sem ruído de JPEG.
+    preto_mate > 0 (experimental): K leve (até ~30%) nas cores frias claras, mantendo os brilhos mais claros sem K.
     preto_frio > 0: nas cores frias escuras, K sobe a ((0,62 - luma)/0,62)^0,55 (luma 0,34 -> K~64; luma 0,21 -> K~80),
     para o preto cobrir a prata em vez de só ciano/magenta translúcidos."""
     import numpy as np
@@ -118,6 +121,13 @@ def rgb_para_cmyk(rgb, preto_frio=0.0, tac=TAC):
     if np.any(pf):
         kl = (np.clip((0.62 - _luma(a)) / 0.62, 0, 1) ** 0.55)[..., None] * 0.95
         k = np.maximum(k, pf * _peso_frio(a, np)[..., None] * kl)
+    pm = np.asarray(preto_mate, np.float32)           # EXPERIMENTAL: K leve nas cores frias CLARAS (campo verde/azul claro), para o metal brilhar menos ali
+    if pm.ndim == 2:
+        pm = pm[..., None]
+    if np.any(pm):
+        L = _luma(a)
+        km = np.clip((0.92 - L) / 0.30, 0, 1) * np.clip((L - 0.38) / 0.10, 0, 1) * 0.30      # ~K 21% em luma 0,71; 0 acima de 0,92
+        k = np.maximum(k, pm * (_cor_fria(a, np) * km)[..., None])
     cmy = np.where(k < 0.9999, (c0 - k) / np.maximum(1 - k, 1e-6), 0)
     c = np.concatenate([np.clip(cmy, 0, 1), k], 2)
     soma = c[..., :3].sum(-1)
@@ -130,7 +140,7 @@ def rgb_para_cmyk(rgb, preto_frio=0.0, tac=TAC):
     return np.clip(c, 0, 255).astype(np.uint8)
 
 
-def _flate_cmyk_em_faixas(pagina, preto_frio, faixa=256):
+def _flate_cmyk_em_faixas(pagina, preto_frio, faixa=256, preto_mate=0.0):
     """Flate + predictor PNG 'Up' da página convertida, por faixas (memória limitada). Devolve bytes comprimidos."""
     import numpy as np
     w, h = pagina.size
@@ -141,7 +151,7 @@ def _flate_cmyk_em_faixas(pagina, preto_frio, faixa=256):
         y1 = min(y0 + faixa, h)
         rgb = np.asarray(pagina.crop((0, y0, w, y1)), np.uint8)
         pf = preto_frio[y0:y1] if hasattr(preto_frio, "ndim") and preto_frio.ndim == 2 else preto_frio
-        c = rgb_para_cmyk(rgb, pf).reshape(y1 - y0, w * 4)
+        c = rgb_para_cmyk(rgb, pf, preto_mate=preto_mate).reshape(y1 - y0, w * 4)
         a = c.astype(np.int16)
         up = np.empty_like(a)
         up[0] = (a[0] - (anterior if anterior is not None else 0)) & 255
@@ -153,13 +163,13 @@ def _flate_cmyk_em_faixas(pagina, preto_frio, faixa=256):
     return saida.getvalue()
 
 
-def exportar_pdf_cmyk(pagina, destino, receita=None, dpi=300.0, mapa_preto=None):
+def exportar_pdf_cmyk(pagina, destino, receita=None, dpi=300.0, mapa_preto=None, preto_mate=0.0):
     """PDF de uma página inteira em CMYK (DeviceCMYK, sem perfil), imagem sem perda. `pagina` é a página RGB já pronta (com Níveis).
     mapa_preto: ndarray (h,w) com a força do preto frio em cada pixel (folhas com receitas misturadas, como a de validação)."""
     r = RECEITAS.get(receita) if receita else None
     preto_frio = mapa_preto if mapa_preto is not None else (r or {}).get("preto_frio", 0.0)
     w, h = pagina.size
-    dados = _flate_cmyk_em_faixas(pagina, preto_frio)
+    dados = _flate_cmyk_em_faixas(pagina, preto_frio, preto_mate=preto_mate)
     wpt, hpt = w * 72 / dpi, h * 72 / dpi
     objs = []
     objs.append(b"<</Type/Catalog/Pages 2 0 R>>")
