@@ -1,0 +1,82 @@
+{
+  "variantes": {
+    "A": "referencia",
+    "B": "misto",
+    "C": "misto_preto",
+    "D": "misto_preto_escuro"
+  },
+  "slots": {
+    "1": {
+      "arte": "Abhorrent Oculus",
+      "variante": "C",
+      "receita": "misto_preto",
+      "pos": [
+        118,
+        130
+      ]
+    },
+    "2": {
+      "arte": "Abhorrent Oculus",
+      "variante": "A",
+      "receita": "referencia",
+      "pos": [
+        937,
+        130
+      ]
+    },
+    "3": {
+      "arte": "Abhorrent Oculus",
+      "variante": "D",
+      "receita": "misto_preto_escuro",
+      "pos": [
+        1755,
+        130
+      ]
+    },
+    "4": {
+      "arte": "Abhorrent Oculus",
+      "variante": "B",
+      "receita": "misto",
+      "pos": [
+        2574,
+        130
+      ]
+    },
+    "5": {
+      "arte": "Salt Vampire",
+      "variante": "B",
+      "receita": "misto",
+      "pos": [
+        118,
+        1240
+      ]
+    },
+    "6": {
+      "arte": "Salt Vampire",
+      "variante": "D",
+      "receita": "misto_preto_escuro",
+      "pos": [
+        937,
+        1240
+      ]
+    },
+    "7": {
+      "arte": "Salt Vampire",
+      "variante": "A",
+      "receita": "referencia",
+      "pos": [
+        1755,
+        1240
+      ]
+    },
+    "8": {
+      "arte": "Salt Vampire",
+      "variante": "C",
+      "receita": "misto_preto",
+      "pos": [
+        2574,
+        1240
+      ]
+    }
+  }
+}

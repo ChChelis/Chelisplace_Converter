@@ -5,6 +5,7 @@ Só vale para o foil (formato A4). O A3 em vinil leitoso não passa por aqui.
 Receitas (ver experimentos/holografico/README.md; valores são hipóteses de impressão, não verdades):
   referencia   : nada muda na imagem (como antes). O PDF CMYK ainda sai, convertido por GCR.
   misto        : mistura por tom dos slots 6 e 8 do teste holográfico: saturação em tudo, calor nas sombras, curva nas luzes.
+  misto_preto_escuro : misto_preto + escurece as cores frias escuras (o Oculus impresso é mais claro que a carta original). Teste.
   misto_preto  : misto + mais preto nas cores frias escuras (azuis, verdes, ciano, roxo), onde a tinta translúcida sobre a
                  prata vira cor clara (caso Abhorrent Oculus). Hipótese ainda sem teste impresso.
 
@@ -19,9 +20,11 @@ RECEITAS = {
     "referencia": None,
     "misto": dict(vibrance=0.40, curva=0.70, calor_m=0.20, calor_y=0.12, preto_frio=0.0),
     "misto_preto": dict(vibrance=0.40, curva=0.70, calor_m=0.20, calor_y=0.12, preto_frio=1.0),
+    "misto_preto_escuro": dict(vibrance=0.40, curva=0.70, calor_m=0.20, calor_y=0.12, preto_frio=1.0, escuro_frio=0.25),
 }
 RECEITA_PADRAO = "misto"
-NOMES = {"referencia": "Referência (como antes)", "misto": "Misto por tom (slots 6 + 8)", "misto_preto": "Misto por tom + preto nas cores frias"}
+NOMES = {"referencia": "Referência (como antes)", "misto": "Misto por tom (slots 6 + 8)", "misto_preto": "Misto por tom + preto nas cores frias",
+         "misto_preto_escuro": "Misto + preto frio + escurecer cores frias (teste)"}
 TAC = 260                  # limite de tinta total (%)
 GCR_EXP = 1.6              # K = k0**GCR_EXP (k0 = 1 - max(R,G,B))
 LUZ_INI, LUZ_FIM = 0.55, 0.80          # curva só nas luzes: peso sobe de 0 a 1 entre esses lumas
@@ -78,6 +81,8 @@ def tratar(im, receita):
     a = _saturar(a, r["vibrance"], np)
     a = _curva_nas_luzes(a, r["curva"], np)
     a = _calor(a, r["calor_m"], r["calor_y"], np)
+    if r.get("escuro_frio"):
+        a = np.clip(a * (1 - r["escuro_frio"] * _peso_frio(a, np))[..., None], 0, 1)
     return Image.fromarray(np.clip(np.rint(a * 255), 0, 255).astype(np.uint8), "RGB")
 
 
@@ -107,9 +112,12 @@ def rgb_para_cmyk(rgb, preto_frio=0.0, tac=TAC):
     c0 = 1 - a
     k0 = c0.min(2, keepdims=True)
     k = k0 ** GCR_EXP
-    if preto_frio:
+    pf = np.asarray(preto_frio, np.float32)            # número, ou mapa (h,w) com a força em cada pixel
+    if pf.ndim == 2:
+        pf = pf[..., None]
+    if np.any(pf):
         kl = (np.clip((0.62 - _luma(a)) / 0.62, 0, 1) ** 0.55)[..., None] * 0.95
-        k = np.maximum(k, preto_frio * _peso_frio(a, np)[..., None] * kl)
+        k = np.maximum(k, pf * _peso_frio(a, np)[..., None] * kl)
     cmy = np.where(k < 0.9999, (c0 - k) / np.maximum(1 - k, 1e-6), 0)
     c = np.concatenate([np.clip(cmy, 0, 1), k], 2)
     soma = c[..., :3].sum(-1)
@@ -132,7 +140,8 @@ def _flate_cmyk_em_faixas(pagina, preto_frio, faixa=256):
     for y0 in range(0, h, faixa):
         y1 = min(y0 + faixa, h)
         rgb = np.asarray(pagina.crop((0, y0, w, y1)), np.uint8)
-        c = rgb_para_cmyk(rgb, preto_frio).reshape(y1 - y0, w * 4)
+        pf = preto_frio[y0:y1] if hasattr(preto_frio, "ndim") and preto_frio.ndim == 2 else preto_frio
+        c = rgb_para_cmyk(rgb, pf).reshape(y1 - y0, w * 4)
         a = c.astype(np.int16)
         up = np.empty_like(a)
         up[0] = (a[0] - (anterior if anterior is not None else 0)) & 255
@@ -144,10 +153,11 @@ def _flate_cmyk_em_faixas(pagina, preto_frio, faixa=256):
     return saida.getvalue()
 
 
-def exportar_pdf_cmyk(pagina, destino, receita=None, dpi=300.0):
-    """PDF de uma página inteira em CMYK (DeviceCMYK, sem perfil), imagem sem perda. `pagina` é a página RGB já pronta (com Níveis)."""
+def exportar_pdf_cmyk(pagina, destino, receita=None, dpi=300.0, mapa_preto=None):
+    """PDF de uma página inteira em CMYK (DeviceCMYK, sem perfil), imagem sem perda. `pagina` é a página RGB já pronta (com Níveis).
+    mapa_preto: ndarray (h,w) com a força do preto frio em cada pixel (folhas com receitas misturadas, como a de validação)."""
     r = RECEITAS.get(receita) if receita else None
-    preto_frio = (r or {}).get("preto_frio", 0.0)
+    preto_frio = mapa_preto if mapa_preto is not None else (r or {}).get("preto_frio", 0.0)
     w, h = pagina.size
     dados = _flate_cmyk_em_faixas(pagina, preto_frio)
     wpt, hpt = w * 72 / dpi, h * 72 / dpi
