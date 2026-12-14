@@ -42,7 +42,8 @@ São 18 linhas e 60 cartas. Resolvi todas no Lorcast (Akood et Emuti 11-29, Alad
 - o Chelis salva o HTML da página do deck e a página lê o arquivo, como a LigaMagic no bot;
 - um favorito no navegador do Chelis, como o "Coletar coleção Liga" do `lgstools`.
 
-**Preciso de um exemplo real** (texto copiado ou HTML salvo de um deck da LigaLorcana) para saber se ela traz set e número ou só o nome.
+**HTML salvo da LigaLorcana (testado com o deck 12900, "teste circle"):** cada linha traz quantidade, nome e o link da carta com **edição e número**: `<div class="deck-qty">4</div> … data-lc-name="Tod - Clever Fox" … href="…&ed=LOR13&num=81"`. A edição `LORnn` é o set `nn` do Lorcast. As **18 linhas (60 cartas) resolveram todas**, inclusive Enchanted (`(Enchanted)` no nome, número 2xx) e Iconic (Ariel 10-241, raridade "Iconic", que a doc do Lorcast ainda não lista). Leitura proposta: o Chelis salva a página do deck (Ctrl+S) e solta o `.html` no passo 1. Só o primeiro bloco da página (`dk-val-1-…`) conta, porque as outras abas repetem as linhas. Promos (edição fora do padrão `LORnn`) **ainda não vistas**.
+- As imagens que a Liga mostra têm **350x489 (~140 dpi)**. A página "imprimir proxies" da Liga não abriu aqui (desafio da Cloudflare); se usar as mesmas imagens, fica com metade da resolução necessária e **não vale a pena**. Para ter certeza: salvar essa página e ver o tamanho das imagens.
 
 ## 4. Imagens: qualidade, 300 dpi, upscaling e pretos
 
@@ -105,6 +106,8 @@ Fatos: `chelisplace.com` é servido pelo **Squarespace** (o cabeçalho diz `Serv
 
 **Seletor geral: `tools.chelisplace.com` (recomendado) × `chelisplace.com/tools`**
 - `chelisplace.com/tools` exigiria ou uma página feita no Squarespace (só links, outro editor, outro visual) ou tirar o domínio inteiro do Squarespace para a Cloudflare (mexe na loja e no e-mail). Não vale.
+- **Melhor dos dois:** `tools.chelisplace.com` na Cloudflare e, no Squarespace, um *URL Mapping* `/tools -> https://tools.chelisplace.com 301`. Quem digitar `chelisplace.com/tools` cai no seletor, e a loja não muda.
+- Diferença prática: subdomínio = CNAME em 5 min, código versionado e testado aqui, publica no push, isolado da loja. Caminho (`/tools`) = página no editor do Squarespace (só links, mantida à mão, fora do repositório) ou passar o domínio inteiro pela Cloudflare (risco para a loja e o e-mail). Perde-se pouco com o subdomínio: cada subdomínio guarda o próprio `localStorage` e a própria origem no login Google, o que já é assim hoje entre `pedidos.` e `lgstools.` (o seletor só tem links e não guarda nada).
 - `tools.chelisplace.com` é um CNAME a mais, como os outros dois, com uma página estática do mesmo visual: **Proxy** (→ `pedidos.`) e **LGS Tools** (→ `lgstools.`). Se quiser, a loja no Squarespace ganha um link "Ferramentas" para ele.
 
 **Proxy: tarefa primeiro, jogo depois (recomendado)**
@@ -126,10 +129,13 @@ Fatos: `chelisplace.com` é servido pelo **Squarespace** (o cabeçalho diz `Serv
 4. `/separar` por tinta.
 5. `tools.chelisplace.com`, a barra Pedido | Vitrine | Separar e o seletor em `lgstools`.
 
-## 10. Precisa do Chelis
+## 10. Decidido pelo Chelis (14/12/2026)
+- **Faca:** a carta é do mesmo tamanho; usar **as mesmas facas** (A3 e A4) do Magic.
+- **Kit:** opção A, **72 slots (4 folhas) a R$ 90**; **avulso R$ 2,00**, com a mesma lógica do Magic (o avulso nunca passa do preço do kit).
+- **Plano B das imagens:** sem `full`, usar o `large` ampliado com Lanczos.
 
-1. Kit: **A (R$ 90 / 72 slots)** ou B (R$ 100)?
-2. Medir a quina de uma carta real de Lorcana contra uma de Magic, ou aprovar a folha de teste para descobrir na impressão.
-3. Um exemplo de lista da **LigaLorcana** (texto copiado ou HTML salvo) e um link do duels.ink com **promo/Enchanted**.
-4. Aprovar a estrutura de URLs: `tools.` + barra no `pedidos.` + seletor no `lgstools.`.
-5. Criar o CNAME `tools` no Squarespace Domains quando chegar a etapa 5 (eu passo o valor).
+## 11. Ainda em aberto
+
+1. Um deck com **promo** (duels.ink e Liga), para ver como cada um escreve a edição.
+2. Aprovar a estrutura de URLs: `tools.` + barra no `pedidos.` + seletor no `lgstools.`.
+3. Criar o CNAME `tools` no Squarespace Domains quando chegar a etapa 5 (eu passo o valor).
