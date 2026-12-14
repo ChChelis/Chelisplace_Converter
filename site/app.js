@@ -54,6 +54,8 @@ async function chamar(acao, args, prog, extra = {}) {
     return chamarBruto(acao, args, prog, extra);
   }
 }
+// Lorcana: a página sai sem o ajuste de Níveis do Magic (definido em pedido.js; sem pedido carregado, vale o padrão do Magic)
+const semNiveis = () => typeof jogoDoPedido === "function" && jogoDoPedido() === "lorcana";
 const pronto = chamarBruto("iniciar", null, null, { base: BASE_PYODIDE })
   .then(() => { $("#estado").textContent = "Pronto"; })
   .catch((e) => { $("#estado").textContent = "Erro ao carregar o motor: " + e.message; throw e; });
@@ -564,9 +566,9 @@ $("#m-rodar").addEventListener("click", async () => {
     let pdfs;
     if (div) {   // misto: PDFs A3 do que é normal e PDFs A4 do foil (nome com " foil A4", sem margem de texto)
       pdfs = [];
-      if (raizXml.length + div.normal.pares.length + todosExtras.length) pdfs.push(...await chamar("montar_pdfs", { cliente, xml: xmlBuf(), formato: "A3", margens: null, foil: false, receita: null }));
+      if (raizXml.length + div.normal.pares.length + todosExtras.length) pdfs.push(...await chamar("montar_pdfs", { cliente, xml: xmlBuf(), formato: "A3", margens: null, foil: false, receita: null, semNiveis: semNiveis() }));
       if (div.foil.raiz.length + div.foil.pares.length + extrasFoil.length) pdfs.push(...await chamar("montar_pdfs", { cliente: cliente + " foil A4", xml: xmlBuf(), formato: "A4", margens: fmtMont.margens, foil: true, receita: $("#m-receita").value || null }));
-    } else pdfs = await chamar("montar_pdfs", { cliente, xml: xmlBuf(), formato: fmtMont.formato, margens: fmtMont.margens, receita: fmtMont.formato === "A4" ? $("#m-receita").value || null : null });
+    } else pdfs = await chamar("montar_pdfs", { cliente, xml: xmlBuf(), formato: fmtMont.formato, margens: fmtMont.margens, receita: fmtMont.formato === "A4" ? $("#m-receita").value || null : null, semNiveis: semNiveis() });
     prog.style.width = "100%";
     status.textContent = `${pdfs.length} PDF(s) prontos.`;
     $("#m-fim").hidden = false;

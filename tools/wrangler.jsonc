@@ -1,0 +1,6 @@
+{
+  // Publica tools/public como site estático na Cloudflare (Workers com arquivos estáticos): seletor em tools.chelisplace.com. Veja docs/urls_tools.md.
+  "name": "chelisplace-tools",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public" }
+}

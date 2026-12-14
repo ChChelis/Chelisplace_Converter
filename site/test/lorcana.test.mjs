@@ -87,3 +87,23 @@ test("imagem: endereços pelo Worker (full primeiro, large de reserva) e nome do
   assert.equal(L.nomeArquivo({ nome: "Don Karnage - Khan's Courier", set: "14", numero: "70" }), "Don Karnage - Khan's Courier (14-70).png");
   assert.equal(L.nomeArquivo({ nome: 'A/B: "C"', set: "1", numero: "2" }, "jpg"), "AB C (1-2).jpg");
 });
+
+test("carregado na página junto com lista.js (mesmo escopo global) não dá conflito de nomes e expõe só window.Lorcana", async () => {
+  const vm = await import("node:vm");
+  const fs = await import("node:fs");
+  const ctx = vm.createContext({ window: {}, TextDecoder, atob, decodeURIComponent });
+  for (const f of ["lista.js", "lorcana.js"]) vm.runInContext(fs.readFileSync(new URL("../" + f, import.meta.url), "utf8"), ctx, { filename: f });   // lança se redeclarar (ex.: semAcento)
+  assert.equal(typeof ctx.window.Lorcana.detectar, "function");
+  assert.equal(vm.runInContext('typeof Lorcana', ctx), "undefined");   // nenhuma global solta além do window.Lorcana
+});
+
+test("fonteDe: cópias na ordem, cartas repetidas somam, pendentes no fim, grupos na mesma ordem dos slots", () => {
+  const a = L.resumo(carta("1", "Elsa", "Spirit of Winter", "1", "42", "Legendary")), b = L.resumo(carta("2", "Tod", "Clever Fox", "13", "81", "Uncommon", { ink: "Emerald", inks: ["Emerald"] }));
+  const f = L.fonteDe([{ qtd: 2, carta: a }, { qtd: 1, carta: b, adivinhada: true }, { qtd: 1, carta: a }, { qtd: 2, carta: null, erro: "x", nome: "Fantasma - X" }, { qtd: 1, carta: b, edicao: "P1" }]);
+  assert.deepEqual(f.grupos, [{ id: a.id, nome: "Elsa - Spirit of Winter", qtd: 3 }, { id: b.id, nome: "Tod - Clever Fox", qtd: 2 }]);
+  assert.deepEqual(f.frentes.map((c) => [c.nome, c.slot, !!c.pendente]), [["Elsa - Spirit of Winter", 0, false], ["Elsa - Spirit of Winter", 1, false], ["Elsa - Spirit of Winter", 2, false], ["Tod - Clever Fox", 3, false], ["Tod - Clever Fox", 4, false], ["Fantasma - X", 5, true], ["Fantasma - X", 6, true]]);
+  assert.equal(f.frentes[0].ext, ".png"); assert.equal(f.frentes[0].raridade, "Legendary"); assert.equal(f.frentes[3].tinta, "Emerald"); assert.equal(f.frentes[3].jogo, "lorcana");
+  assert.deepEqual(f.adivinhadas, ["Tod - Clever Fox"]);
+  assert.deepEqual(f.foraDoPadrao, ["Tod - Clever Fox [P1]"]);
+  assert.equal(f.ruins.length, 1);
+});

@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 site/versao.json
 lgs/public/
+tools/public/

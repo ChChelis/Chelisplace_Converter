@@ -1,4 +1,5 @@
 "use strict";
+(function () {   // fechado numa função: nada do arquivo vira global (lista.js já declara semAcento; só window.Lorcana fica exposto)
 // Lorcana: lê a lista do cliente (link do duels.ink, texto ou HTML salvo da LigaLorcana) e resolve cada carta no Lorcast
 // (https://api.lorcast.com/v0: aberto, com CORS, pede ~100 ms entre chamadas). Funciona no navegador e no Node (testes).
 // duels.ink: o link traz a lista em base64 ("4 (11-29)" = quantidade (set-número)), a versão exata.
@@ -113,6 +114,22 @@ async function resolver(linhas, buscar, { espera = 100, aoProgredir = null } = {
   return saida;
 }
 
+// Resolvidas -> o "pedido" no formato que a página usa (o mesmo do XML do MPC): cada carta distinta vira {id, nome, ext, slot, ...} repetida pelas cópias,
+// na ordem do pedido; o que o Lorcast não achou vira pendente (conta como slot, sem imagem). `grupos` é o que o núcleo transforma em XML (mesma ordem dos slots).
+function fonteDe(resolvidas) {
+  const porId = new Map();
+  for (const x of resolvidas) if (x.carta) { const e = porId.get(x.carta.id) || { carta: x.carta, qtd: 0, adivinhada: !!x.adivinhada, edicao: x.edicao || "" }; e.qtd += x.qtd; e.adivinhada = e.adivinhada || !!x.adivinhada; e.edicao = e.edicao || x.edicao || ""; porId.set(x.carta.id, e); }
+  const grupos = [...porId.values()], frentes = [];
+  let slot = 0;
+  for (const g of grupos) for (let i = 0; i < g.qtd; i++) {
+    const m = g.carta;
+    frentes.push({ nome: m.nome, id: m.id, ext: ".png", slot: slot++, set: m.set, cn: m.numero, raridade: m.raridade, tinta: m.tinta, tintas: m.tintas, imagem: m.id_imagem, miniatura: (m.imagens || {}).small || "", layout: m.layout, adivinhada: g.adivinhada, jogo: "lorcana" });
+  }
+  const ruins = resolvidas.filter((x) => !x.carta);
+  for (const x of ruins) for (let i = 0; i < x.qtd; i++) frentes.push({ nome: x.nome || (x.set ? `${x.set}-${x.numero}` : "?"), id: "", pendente: true, set: x.set || x.edicao || "", cn: x.numero || "", slot: slot++, jogo: "lorcana" });
+  return { frentes, grupos: grupos.map((g) => ({ id: g.carta.id, nome: g.carta.nome, qtd: g.qtd })), ruins, adivinhadas: grupos.filter((g) => g.adivinhada).map((g) => g.carta.nome), foraDoPadrao: grupos.filter((g) => g.edicao).map((g) => `${g.carta.nome} [${g.edicao}]`) };
+}
+
 // Endereços da imagem pelo Worker (com CORS): primeiro a "full" (1468x2048, ~590 dpi), depois a "large" (674x940) como reserva.
 function urlsImagem(carta, worker) {
   if (!carta || !carta.id_imagem) return [];
@@ -126,5 +143,6 @@ function nomeArquivo(carta, ext = "png") {
   return `${limpo} (${carta.set}-${carta.numero}).${ext}`;
 }
 
-if (typeof module !== "undefined") module.exports = { textoDoLinkDuels, lerTexto, lerLiga, detectar, resolver, urlsImagem, nomeArquivo, resumo, API };
-if (typeof window !== "undefined") window.Lorcana = { textoDoLinkDuels, lerTexto, lerLiga, detectar, resolver, urlsImagem, nomeArquivo, resumo, API };
+if (typeof module !== "undefined") module.exports = { fonteDe, textoDoLinkDuels, lerTexto, lerLiga, detectar, resolver, urlsImagem, nomeArquivo, resumo, API };
+if (typeof window !== "undefined") window.Lorcana = { fonteDe, textoDoLinkDuels, lerTexto, lerLiga, detectar, resolver, urlsImagem, nomeArquivo, resumo, API };
+})();

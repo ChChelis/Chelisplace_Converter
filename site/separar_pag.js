@@ -33,6 +33,28 @@
     if (fontes.length && fontes[fontes.length - 1].titulo === nome) { $("#s-lista").value = ""; $("#s-lista-nome").value = ""; }
   };
 
+  // Lorcana: as cartas e a tinta vêm do Lorcast; a tinta já entra no cache (nenhuma consulta ao Scryfall)
+  async function addLorcana(entrada, titulo) {
+    const est = $("#s-lorcana-estado"); est.textContent = ""; erro("");
+    const det = Lorcana.detectar(entrada);
+    if (!det.linhas.length) { erro("Não achei cartas: cole o link do duels.ink, uma lista (“4 Elsa - Spirit of Winter”) ou escolha a página da LigaLorcana salva."); return false; }
+    const buscar = async (u) => { const x = await fetch(u); if (!x.ok) { const e = new Error("Lorcast " + x.status); e.status = x.status; throw e; } return x.json(); };
+    let res;
+    try { res = await Lorcana.resolver(det.linhas, buscar, { aoProgredir: (a, b) => { est.textContent = `Consultando o Lorcast: ${a} de ${b}…`; } }); }
+    catch (e) { est.textContent = ""; erro("Não consegui consultar o Lorcast: " + e.message); return false; }
+    const f = Lorcana.fonteDe(res);
+    for (const c of f.frentes) if (!c.pendente) cache.set(Separar.chaveCarta(c), Separar.infoLorcana(c));
+    addFonte({ titulo, origem: "lorcana", jogo: "lorcana", frentes: f.frentes, versos: [] });
+    est.innerHTML = f.ruins.length ? `<span class="aviso">${f.ruins.length} linha(s) o Lorcast não achou: ficam em “Cor não encontrada”.</span>` : `<span class="ok">${f.frentes.length} carta(s).</span>`;
+    return true;
+  }
+  const nomeLorcana = () => $("#s-lorcana-nome").value.trim() || "Lorcana " + (fontes.filter((f) => f.origem === "lorcana").length + 1);
+  $("#s-lorcana-add").onclick = async () => { if (await addLorcana($("#s-lorcana").value, nomeLorcana())) { $("#s-lorcana").value = ""; $("#s-lorcana-nome").value = ""; } };
+  $("#s-lorcana-arq").onchange = async (e) => {
+    const arqs = Array.from(e.target.files); e.target.value = "";
+    for (const arq of arqs) await addLorcana(await arq.text(), arq.name.replace(/\.html?$/i, ""));
+  };
+
   // ---------- pasta do pedido (Drive ou computador), só leitura ----------
   const trocarOrigem = () => { const pc = document.querySelector("input[name=s-origem]:checked").value === "pc"; $("#s-drive").hidden = pc; $("#s-pc").hidden = !pc; pronta(); };
   document.querySelectorAll("input[name=s-origem]").forEach((r) => (r.onchange = trocarOrigem));
@@ -116,7 +138,7 @@
       }
       montes = Separar.montar(fontes, cache, undefined, arquivosPasta);
       const sem = Separar.pedidos(fontes).filter((p) => !cache.get(p.chave) || cache.get(p.chave).cor === "?").length;
-      $("#sep-estado").innerHTML = aviso ? `<span class="alerta">${esc(aviso)}</span>` : sem ? `<span class="aviso">${sem} carta(s) não achadas no Scryfall: ficam em “Cor não encontrada”.</span>` : `<span class="ok">Cores conferidas no Scryfall.</span>`;
+      $("#sep-estado").innerHTML = aviso ? `<span class="alerta">${esc(aviso)}</span>` : sem ? `<span class="aviso">${sem} carta(s) sem cor: ficam em “Cor não encontrada”.</span>` : `<span class="ok">${fontes.every((f) => f.jogo === "lorcana") ? "Tintas conferidas no Lorcast." : "Cores conferidas no Scryfall."}</span>`;
       $("#sep-abrir").hidden = false;
       await abrirVisor();
     } catch (e) { $("#sep-estado").innerHTML = `<span class="alerta">${esc(e.message || e)}</span>`; }
