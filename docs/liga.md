@@ -12,7 +12,8 @@ Plano B: colar o JSON ou enviar `liga-<id>.json`.
 
 ## Publicação (projeto separado do site de pedidos)
 Pasta `lgs/` própria; não depende de `site/` além do `style.css`, copiado por `lgs/build.sh`.
-Cloudflare Pages: novo projeto no mesmo repositório, branch `claude/language-understanding-7egp47`, **build command** `sh lgs/build.sh`, **output directory** `lgs`. Em Custom domains, `lgs.chelisplace.com`; no Squarespace Domains, um CNAME `lgs` apontando para `<projeto>.pages.dev` (como em `docs/site.md`).
+Cloudflare (Workers com arquivos estáticos, projeto `chelisplace-lgstools`): repositório `ChChelis/Chelisplace_Converter`, branch de produção `claude/language-understanding-7egp47`. **Build command** `sh lgs/build.sh`; **Deploy command** `npx wrangler deploy --config lgs/wrangler.jsonc`; **Preview command** `npx wrangler versions upload --config lgs/wrangler.jsonc`. O build monta `lgs/public`.
+Endereço próprio (`lgs.chelisplace.com`): o DNS está no Squarespace Domains, e domínio personalizado em Worker exige o domínio na Cloudflare. Com DNS externo, o caminho é um projeto **Pages** (CNAME `lgs` para `<projeto>.pages.dev`, build `sh lgs/build.sh`, saída `lgs/public`), como o `pedidos`; ou mover o DNS para a Cloudflare.
 Enquanto o domínio novo não existir, `site/build.sh` ainda copia os arquivos para `pedidos.chelisplace.com/liga` (2 linhas marcadas com `shortcut:`; apague quando `lgs` estiver no ar).
 
 ## Arquivos
