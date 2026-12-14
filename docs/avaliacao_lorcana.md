@@ -139,3 +139,9 @@ Fatos: `chelisplace.com` é servido pelo **Squarespace** (o cabeçalho diz `Serv
 1. Um deck com **promo** (duels.ink e Liga), para ver como cada um escreve a edição.
 2. Aprovar a estrutura de URLs: `tools.` + barra no `pedidos.` + seletor no `lgstools.`.
 3. Criar o CNAME `tools` no Squarespace Domains quando chegar a etapa 5 (eu passo o valor).
+
+## 12. Construção: andamento (14/12/2026)
+- **Feito e testado:** `worker/src/lorcana.js` (rota `GET /lorcana/img/<full|large|normal|small>/<crd_id>`: só o CDN do Lorcast, só das origens da página, com CORS e cache de 24 h; `worker/test/lorcana.test.mjs`) e `site/lorcana.js` (lê link do duels.ink, texto e HTML da LigaLorcana; resolve no Lorcast; endereços de imagem e nome de arquivo com set-número; `site/test/lorcana.test.mjs`). Conferido ao vivo com o deck do Chelis (duels.ink e Liga: 18 linhas, 60 cartas, 0 erros).
+- **Achado:** o Lorcast não acha o nome completo entre aspas (`"Elsa - Spirit of Winter"` = 0 resultados); a busca por nome usa as palavras soltas e confere o nome exato. Algumas imagens `full` vêm em 734x1024 (ex.: Ariel Iconic 10-241, ~295 dpi), o que ainda atende os 300 dpi.
+- **Ainda não feito:** seletor de jogo e tela de entrada no passo 1, "Baixar imagens do Lorcast para o Drive", checagem por set-número, tabela de preço (72 slots / R$ 90 / avulso R$ 2,00), `/separar` por tinta, URLs. A rota do Worker só funciona em produção depois do deploy (não testada contra o Cloudflare real, só com `fetch` simulado).
+- **Folha de teste A3** (`folha_lorcana_com_niveis.pdf` e `_sem_niveis.pdf`, 6 cartas x 3 tratamentos: A Lanczos, B nitidez leve, C nitidez forte): entregue ao Chelis, aguardando a impressão. O gerador é um script solto (não está no repositório).
