@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>Chelisplace · separar pedido de grupo</h1><span class="atalhos"><a href="/">Pedidos</a> · <a href="/separar">Separar pedido de grupo</a> · <a href="/vitrine-cliente">Vitrine do cliente</a></span></header>
+<header><h1>Chelisplace · separar pedido de grupo</h1><nav class="atalhos" aria-label="Ferramentas de proxy"><a href="/">Pedido</a> · <a href="/vitrine-cliente">Vitrine</a> · <a href="/separar" aria-current="page"><b>Separar</b></a> · <a href="https://tools.chelisplace.com">Todas as ferramentas</a></nav></header>
 <main>
 <details id="drive" class="conf">
   <summary>Google Drive: <span id="drive-estado">desconectado</span></summary>
@@ -26,6 +26,7 @@
   <div class="linha">
     <div class="cartao"><h3>XML do MPCFill</h3><p class="suave">Um ou vários de uma vez (Ctrl ou Shift).</p><input id="s-xml" type="file" accept=".xml" multiple></div>
     <div class="cartao"><h3>Lista colada</h3><input id="s-lista-nome" type="text" placeholder="Nome do monte (ex.: Rodrigo, deck 3)" size="28"><textarea id="s-lista" rows="5" placeholder="1 Sol Ring (C21) 263&#10;4 Island"></textarea><button class="acao" id="s-lista-add">Adicionar esta lista</button></div>
+    <div class="cartao"><h3>Lorcana</h3><p class="suave">Link do deck do duels.ink, lista em texto ou a página do deck da LigaLorcana salva (.html). Separa por tinta.</p><input id="s-lorcana-nome" type="text" placeholder="Nome do monte (ex.: Rodrigo, deck 3)" size="28"><textarea id="s-lorcana" rows="3" placeholder="https://duels.ink/decks/new?import=…"></textarea><button class="acao" id="s-lorcana-add">Adicionar este deck</button><br><input id="s-lorcana-arq" type="file" accept=".html,.htm" multiple><div id="s-lorcana-estado" class="suave"></div></div>
     <div class="cartao"><h3>Lista em arquivo</h3><p class="suave">decklist.txt (<code>2x Nome</code>).</p><input id="s-txt" type="file" accept=".txt" multiple></div>
   </div>
   <div id="s-fontes"></div>
@@ -46,6 +47,7 @@
 <script src="comum.js"></script>
 <script src="xml_mpc.js"></script>
 <script src="lista.js"></script>
+<script src="lorcana.js"></script>
 <script src="separar.js"></script>
 <script src="separar_pag.js"></script>
 </body>

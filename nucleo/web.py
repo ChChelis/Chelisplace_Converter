@@ -65,6 +65,12 @@ def plano(n_raiz, n_pares, formato="A3"):
     return json.dumps(dict(paginas=len(pag), progresso=montagem.progresso(pag)))
 
 
+def receitas_foil():
+    """Receitas de cor do foil (nome, rótulo) e a padrão, para a página montar o seletor."""
+    from . import foil_cor
+    return json.dumps(dict(padrao=foil_cor.RECEITA_PADRAO, receitas=[[k, foil_cor.NOMES[k]] for k in foil_cor.RECEITAS]))
+
+
 def info_formato(formato, margens_mm=None):
     """Slots por página, margem usada e avisos de sangria (para a página mostrar antes de montar)."""
     f = formatos.FORMATOS[formato]
@@ -73,7 +79,7 @@ def info_formato(formato, margens_mm=None):
                            retida_mm=list(g["retida_mm"]), natural_mm=list(g["natural_mm"])))
 
 
-def montar(pasta_raiz, pasta_pares, pasta_saida, cliente, xml_path=None, pasta_extras=None, formato="A3", margens_mm=None):
+def montar(pasta_raiz, pasta_pares, pasta_saida, cliente, xml_path=None, pasta_extras=None, formato="A3", margens_mm=None, receita_foil=None, sem_niveis=False):
     """Monta os PDFs; devolve os caminhos. Pares vão para os últimos slots, na ordem do XML se ele vier."""
     lista = lambda p: sorted(x for x in Path(p).iterdir() if x.suffix.lower() == ".png") if Path(p).exists() else []
     pares = lista(pasta_pares)
@@ -82,7 +88,7 @@ def montar(pasta_raiz, pasta_pares, pasta_saida, cliente, xml_path=None, pasta_e
         ordem = checagem.ordem_pares(xml_mpc.ler(xml_path), list(por_nome))
         pares = [por_nome[n] for n in ordem] + [p for p in pares if p.name not in ordem]
     extras = lista(pasta_extras) if pasta_extras else []  # a página numera os nomes para fixar a ordem
-    pdfs = montagem.montar_pedido(lista(pasta_raiz), pasta_saida, cliente, pares=pares, extras=extras, formato=formato, margens_mm=margens_mm)
+    pdfs = montagem.montar_pedido(lista(pasta_raiz), pasta_saida, cliente, pares=pares, extras=extras, formato=formato, margens_mm=margens_mm, receita_foil=receita_foil, **({"niveis": None} if sem_niveis else {}))
     return json.dumps([str(p) for p in pdfs])
 
 
@@ -135,3 +141,15 @@ def sangria_um_modo(entrada, saida, modo):
     from . import sangria
     sangria.salvar(sangria.corrigir(entrada, modo), saida)
     return saida
+
+
+def lorcana_preparar(entrada, saida, raridade="", nivel="media"):
+    """Imagem do Lorcast (arquivo) -> PNG 816x1110 com sangria e nitidez (precisa de numpy/scipy). Grava em `saida`."""
+    from . import lorcana
+    Path(saida).write_bytes(lorcana.preparar_carta(entrada, raridade, nivel))
+    return saida
+
+
+def lorcana_xml(cartas, titulo="Lorcana"):
+    from . import lorcana
+    return lorcana.xml_da_lista(cartas, titulo)

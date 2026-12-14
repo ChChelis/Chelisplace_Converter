@@ -1,0 +1,6 @@
+{
+  // Só para quem preferir publicar como Workers com arquivos estáticos; o jeito combinado é Cloudflare Pages (build "sh tools/build.sh", saída tools/public). Veja docs/urls_tools.md.
+  "name": "chelisplace-tools",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public" }
+}

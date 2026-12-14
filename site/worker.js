@@ -79,6 +79,21 @@ const acoes = {
     py.runPython("web.sangria_um_modo(*a)");
     return py.FS.readFile("/w/sg_in/saida.png");
   },
+  // Lorcana: imagem do Lorcast -> PNG 816x1110 com sangria e nitidez média (numpy/scipy como na correção de sangria)
+  async lorcana_preparar({ bytes, raridade, nitidez }) {
+    if (!acoes._sg) { await py.loadPackage(["numpy", "scipy"]); acoes._sg = true; }
+    limpar("/w/lc"); py.FS.mkdirTree("/w/lc");
+    py.FS.writeFile("/w/lc/entrada", new Uint8Array(bytes));
+    py.globals.set("a", ["/w/lc/entrada", "/w/lc/saida.png", raridade || "", nitidez || "media"]);
+    py.runPython("web.lorcana_preparar(*a)");
+    const r = py.FS.readFile("/w/lc/saida.png");
+    limpar("/w/lc");
+    return r;
+  },
+  async lorcana_xml({ cartas, titulo }) {
+    py.globals.set("a", py.toPy({ cartas, titulo: titulo || "Lorcana" }));
+    return py.runPython("web.lorcana_xml(a['cartas'], a['titulo'])");
+  },
   async zipar({ arquivos }) {
     gravar("/w/zip_in", arquivos);
     py.globals.set("a", ["/w/zip_in", "/w/zip.zip"]);
@@ -117,11 +132,17 @@ const acoes = {
     py.globals.set("a", [formato, margens ? py.toPy(margens) : null]);
     return JSON.parse(py.runPython("web.info_formato(*a)"));
   },
-  async montar_pdfs({ cliente, xml, formato, margens, foil }) {
+  async receitas_foil() {
+    return JSON.parse(py.runPython("web.receitas_foil()"));
+  },
+  async montar_pdfs({ cliente, xml, formato, margens, foil, receita, semNiveis }) {
+    if (receita && !acoes._np) { await py.loadPackage("numpy"); acoes._np = true; }   // o tratamento de cor e o PDF CMYK do foil usam numpy
     let caminhoXml = null;
     if (xml) { gravar("/w/xml", [["pedido.xml", new Uint8Array(xml)]]); caminhoXml = "/w/xml/pedido.xml"; }
     const fm = formato || "A3", mg = fm === "A4" && margens ? py.toPy(margens) : null;
-    py.globals.set("a", foil ? ["/w/png_f", "/w/png_f_pares", "/w/pdf_f", cliente, caminhoXml, "/w/png_f_extras", fm, mg] : ["/w/png", "/w/png_pares", "/w/pdf", cliente, caminhoXml, "/w/png_extras", fm, mg]);
+    const rc = fm === "A4" && receita ? receita : null;   // receita só vale para o foil (A4)
+    const sn = !!semNiveis;   // Lorcana: página sem o ajuste de Níveis do Magic
+    py.globals.set("a", foil ? ["/w/png_f", "/w/png_f_pares", "/w/pdf_f", cliente, caminhoXml, "/w/png_f_extras", fm, mg, rc, sn] : ["/w/png", "/w/png_pares", "/w/pdf", cliente, caminhoXml, "/w/png_extras", fm, mg, rc, sn]);
     const caminhos = JSON.parse(py.runPython("web.montar(*a)"));
     const pdfs = caminhos.map((c) => [c.split("/").pop(), py.FS.readFile(c)]);
     for (const d of foil ? ["/w/png_f", "/w/png_f_pares", "/w/png_f_extras", "/w/pdf_f"] : ["/w/png", "/w/png_pares", "/w/png_extras", "/w/pdf"]) limpar(d);   // libera a memória: PNGs e PDFs ficavam no motor até a próxima montagem

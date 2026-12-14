@@ -41,3 +41,7 @@ Direita (259 px): seta TOPO/UP, pretos B1–B8, recorte X1 da carta de referênc
 - A folha A4 ocupa a página inteira: impressoras de toner costumam ter margem não imprimível de ~4 mm. Pergunte à gráfica se ela imprime em folha maior e apara.
 - Mesmo passo e rotação da produção (cartas coladas, 12 px de vão vertical).
 - Hipóteses de calor, curva e conversão são pontos de partida; o teste impresso decide.
+
+## Dezembro/2026: do teste para o site
+- Receita `misto` (mistura por tom, slots 6 + 8) e `misto_preto` (hipótese) passaram para `nucleo/foil_cor.py`; ver `docs/site.md`.
+- **Exposição ao "problema do Oculus"** (cor fria, escura e saturada, onde a tinta translúcida sobre a prata vira cor clara): métrica calibrada com as 8 cartas da página impressa (Oculus 0,42; as outras 7 entre 0,06 e 0,19). Aplicada a 196 das imagens do pedido do Felipe (primeira página da pasta do Drive, 80%): `felipe_risco.csv` e `felipe_exposicao_alta.jpg`. Calibração com **um único caso ruim**: indica exposição, não prevê falha.
