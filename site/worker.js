@@ -108,11 +108,16 @@ const acoes = {
     py.globals.set("a", [formato, margens ? py.toPy(margens) : null]);
     return JSON.parse(py.runPython("web.info_formato(*a)"));
   },
-  async montar_pdfs({ cliente, xml, formato, margens, foil }) {
+  async receitas_foil() {
+    return JSON.parse(py.runPython("web.receitas_foil()"));
+  },
+  async montar_pdfs({ cliente, xml, formato, margens, foil, receita }) {
+    if (receita && !acoes._np) { await py.loadPackage("numpy"); acoes._np = true; }   // o tratamento de cor e o PDF CMYK do foil usam numpy
     let caminhoXml = null;
     if (xml) { gravar("/w/xml", [["pedido.xml", new Uint8Array(xml)]]); caminhoXml = "/w/xml/pedido.xml"; }
     const fm = formato || "A3", mg = fm === "A4" && margens ? py.toPy(margens) : null;
-    py.globals.set("a", foil ? ["/w/png_f", "/w/png_f_pares", "/w/pdf_f", cliente, caminhoXml, "/w/png_f_extras", fm, mg] : ["/w/png", "/w/png_pares", "/w/pdf", cliente, caminhoXml, "/w/png_extras", fm, mg]);
+    const rc = fm === "A4" && receita ? receita : null;   // receita só vale para o foil (A4)
+    py.globals.set("a", foil ? ["/w/png_f", "/w/png_f_pares", "/w/pdf_f", cliente, caminhoXml, "/w/png_f_extras", fm, mg, rc] : ["/w/png", "/w/png_pares", "/w/pdf", cliente, caminhoXml, "/w/png_extras", fm, mg, rc]);
     const caminhos = JSON.parse(py.runPython("web.montar(*a)"));
     const pdfs = caminhos.map((c) => [c.split("/").pop(), py.FS.readFile(c)]);
     for (const d of foil ? ["/w/png_f", "/w/png_f_pares", "/w/png_f_extras", "/w/pdf_f"] : ["/w/png", "/w/png_pares", "/w/png_extras", "/w/pdf"]) limpar(d);   // libera a memória: PNGs e PDFs ficavam no motor até a próxima montagem

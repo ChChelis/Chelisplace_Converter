@@ -541,9 +541,9 @@ $("#m-rodar").addEventListener("click", async () => {
     let pdfs;
     if (div) {   // misto: PDFs A3 do que é normal e PDFs A4 do foil (nome com " foil A4", sem margem de texto)
       pdfs = [];
-      if (raizXml.length + div.normal.pares.length + todosExtras.length) pdfs.push(...await chamar("montar_pdfs", { cliente, xml: xmlBuf(), formato: "A3", margens: null, foil: false }));
-      if (div.foil.raiz.length + div.foil.pares.length + extrasFoil.length) pdfs.push(...await chamar("montar_pdfs", { cliente: cliente + " foil A4", xml: xmlBuf(), formato: "A4", margens: fmtMont.margens, foil: true }));
-    } else pdfs = await chamar("montar_pdfs", { cliente, xml: xmlBuf(), formato: fmtMont.formato, margens: fmtMont.margens });
+      if (raizXml.length + div.normal.pares.length + todosExtras.length) pdfs.push(...await chamar("montar_pdfs", { cliente, xml: xmlBuf(), formato: "A3", margens: null, foil: false, receita: null }));
+      if (div.foil.raiz.length + div.foil.pares.length + extrasFoil.length) pdfs.push(...await chamar("montar_pdfs", { cliente: cliente + " foil A4", xml: xmlBuf(), formato: "A4", margens: fmtMont.margens, foil: true, receita: $("#m-receita").value || null }));
+    } else pdfs = await chamar("montar_pdfs", { cliente, xml: xmlBuf(), formato: fmtMont.formato, margens: fmtMont.margens, receita: fmtMont.formato === "A4" ? $("#m-receita").value || null : null });
     prog.style.width = "100%";
     status.textContent = `${pdfs.length} PDF(s) prontos.`;
     $("#m-fim").hidden = false;
@@ -591,6 +591,16 @@ function desenharFormato() {
   document.querySelectorAll(".m-marg").forEach((inp) => { inp.value = String(fmtMont.margens[+inp.dataset.i]).replace(".", ","); });
   avisoFormato();
 }
+// Cor do foil: opções vêm do Python (nucleo/foil_cor.py); a escolha fica salva neste navegador
+(async () => {
+  try {
+    const r = await chamar("receitas_foil", {});
+    const sel = $("#m-receita"), salva = guardado.ler("montagem-receita-foil");
+    sel.innerHTML = r.receitas.map(([k, nome]) => `<option value="${k}">${nome}${k === r.padrao ? " (padrão)" : ""}</option>`).join("");
+    sel.value = r.receitas.some(([k]) => k === salva) ? salva : r.padrao;
+    sel.addEventListener("change", () => guardado.gravar("montagem-receita-foil", sel.value));
+  } catch (e) { $("#m-receita-caixa").hidden = true; }
+})();
 $("#m-fmt").addEventListener("change", async () => {
   fmtMont.formato = $("#m-fmt").value; guardado.gravar("montagem-formato", fmtMont.formato);
   desenharFormato(); await prepararMontagem();
