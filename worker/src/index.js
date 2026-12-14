@@ -6,6 +6,7 @@ import { entradasPorCard, montarResumo, recemAtrasados, avisoMovimento, tipoMsgC
 
 import { autorizado } from "./auth.js";
 import { rotaVitrine } from "./vitrine.js";
+import { rotaLorcana } from "./lorcana.js";
 import { agendaConfigurada, criarOuAtualizarEventos, removerEvento, montarEventos, estadoOAuth, urlAutorizacao, trocarCodigo } from "./agenda.js";
 
 const T = "https://api.trello.com/1";
@@ -234,6 +235,9 @@ export default {
 
     // Vitrine do cliente: POST /vitrine, GET|DELETE /vitrine/<código> (lista de imagens com prazo, em KV)
     if (partes[0] === "vitrine" && partes.length <= 2) return rotaVitrine(req, env, partes, { origens: ORIGENS, cors }).catch((e) => new Response(JSON.stringify({ erro: String(e.message || e).slice(0, 120) }), { status: 500, headers: { "content-type": "application/json" } }));
+
+    // Imagens do Lorcana (CDN do Lorcast com CORS): GET /lorcana/img/<tamanho>/<id>
+    if (partes[0] === "lorcana") return rotaLorcana(req, partes, { origens: ORIGENS, cors }).catch((e) => new Response("falha: " + String(e.message || e).slice(0, 120), { status: 502 }));
 
     if (partes[0] === "card" && partes.length === 1) return rotaCard(req, env).catch((e) => new Response(JSON.stringify({ erro: e.message }), { status: 500, headers: { ...cors(req.headers.get("origin") || ""), "content-type": "application/json" } }));
 

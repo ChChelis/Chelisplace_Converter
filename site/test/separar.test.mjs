@@ -92,3 +92,16 @@ test("pasta do pedido: liga o ID ao arquivo e conta o que está sem arquivo", ()
   assert.equal(m[0].semArquivo, 1);
   assert.equal(S.montar(fontes, infos)[0].semArquivo, 0);  // sem pasta escolhida: não acusa falta
 });
+
+test("Lorcana: tinta por carta (uma, duas, nenhuma), grupos na ordem das tintas e sem consulta ao Scryfall", () => {
+  assert.equal(S.tintaDe(["Amber"]), "AMB"); assert.equal(S.tintaDe(["Ruby", "Steel"]), "L2"); assert.equal(S.tintaDe([]), "LN"); assert.equal(S.tintaDe(["Xyz"]), "?");
+  const f = (nome, set, cn, tintas, slot) => ({ nome, id: "crd_" + nome, set, cn, tintas, tinta: tintas[0] || null, miniatura: "http://img/" + nome, slot, jogo: "lorcana" });
+  const frentes = [f("Tod", "13", "81", ["Emerald"], 0), f("Tod", "13", "81", ["Emerald"], 1), f("Ariel", "10", "17", ["Amber"], 2), f("Dual", "5", "9", ["Ruby", "Steel"], 3), f("Item", "4", "1", [], 4), { nome: "Fantasma", pendente: true, slot: 5, set: "x", cn: "1" }];
+  const infos = new Map(frentes.filter((c) => !c.pendente).map((c) => [S.chaveCarta(c), S.infoLorcana(c)]));
+  assert.deepEqual(S.pedidos([{ frentes }]).filter((p) => !infos.has(p.chave)).map((p) => p.nome), ["Fantasma"]);   // só o que o Lorcast não achou ainda precisaria de busca
+  const m = S.montar([{ titulo: "deck", origem: "lorcana", frentes, versos: [] }], infos);
+  assert.deepEqual(m[0].grupos.map((g) => [g.cor, g.total]), [["AMB", 1], ["EME", 2], ["L2", 1], ["LN", 1], ["?", 1]]);
+  assert.equal(m[0].grupos[0].rotulo, "Âmbar (Amber)");
+  assert.equal(m[0].grupos[1].itens[0].qtd, 2);
+  assert.equal(m[0].grupos[1].itens[0].img, "http://img/Tod");
+});

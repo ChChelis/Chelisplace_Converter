@@ -1,4 +1,6 @@
-# Relatório de coleção LigaMagic (`lgs/`, endereço `lgstools.chelisplace.com`)
+# Relatório de coleção LigaMagic (`lgs/`, endereço `lgstools.chelisplace.com/relatorioliga`)
+
+> Desde 14/12/2026 `lgstools.chelisplace.com/` é o **seletor das LGS Tools** (`lgs/index.html`); o relatório continua em `/relatorioliga`. Ver `docs/urls_tools.md`.
 
 Portado do handoff `relatorio-liga` / `breakdown` (regras na seção 4 dele). Só para a equipe: o detalhado, o bulk e os descontos ficam visíveis. Sem histórico, sem servidor: tudo roda no navegador.
 

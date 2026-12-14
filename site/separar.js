@@ -3,8 +3,12 @@
 // incolor, terreno) e em ordem alfabética. A cor vem do Scryfall (chamado pelo navegador), por nome ou set/número.
 // Só mostra na tela: não gera arquivo, não mexe no Drive nem na montagem. Funciona no navegador e no Node (testes).
 const Separar = (() => {
-  const COR_ORDEM = ["W", "U", "B", "R", "G", "M", "I", "T", "?"];
-  const COR_ROTULO = { W: "Branco", U: "Azul", B: "Preto", R: "Vermelho", G: "Verde", M: "Multicolor", I: "Incolor (artefatos etc.)", T: "Terrenos", "?": "Cor não encontrada" };
+  // Lorcana: uma tinta por carta (Amber, Amethyst, Emerald, Ruby, Sapphire, Steel), duas tintas juntas, ou sem tinta. A tinta vem do Lorcast (sem consulta extra).
+  const TINTAS = { Amber: "AMB", Amethyst: "AMT", Emerald: "EME", Ruby: "RUB", Sapphire: "SAP", Steel: "STL" };
+  const COR_ORDEM = ["W", "U", "B", "R", "G", "M", "I", "T", "AMB", "AMT", "EME", "RUB", "SAP", "STL", "L2", "LN", "?"];
+  const COR_ROTULO = { W: "Branco", U: "Azul", B: "Preto", R: "Vermelho", G: "Verde", M: "Multicolor", I: "Incolor (artefatos etc.)", T: "Terrenos", AMB: "Âmbar (Amber)", AMT: "Ametista (Amethyst)", EME: "Esmeralda (Emerald)", RUB: "Rubi (Ruby)", SAP: "Safira (Sapphire)", STL: "Aço (Steel)", L2: "Duas tintas", LN: "Sem tinta", "?": "Cor não encontrada" };
+  const tintaDe = (tintas) => { const l = (tintas || []).filter(Boolean); return !l.length ? "LN" : l.length > 1 ? "L2" : TINTAS[l[0]] || "?"; };
+  const infoLorcana = (frente) => ({ cor: tintaDe(frente.tintas && frente.tintas.length ? frente.tintas : frente.tinta ? [frente.tinta] : []), img: frente.miniatura || "", nome: frente.nome });
   const sa = (t) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’`´]/g, "'").replace(/\s+/g, " ").trim();
   const limparNome = (n) => String(n || "").replace(/\s*[(\[][^)\]]*[)\]]\s*$/, "").replace(/\s*\*$/, "").trim();
   const chaveCarta = (c) => (c.set && (c.numero || c.cn) ? `${String(c.set).toLowerCase()}/${c.numero || c.cn}` : "n:" + sa(limparNome(c.nome)));
@@ -106,6 +110,6 @@ const Separar = (() => {
     }
     return cache;
   }
-  return { montar, pedidos, buscar, corDe, limparNome, chaveCarta, sa, COR_ORDEM, COR_ROTULO };
+  return { montar, pedidos, buscar, tintaDe, infoLorcana, corDe, limparNome, chaveCarta, sa, COR_ORDEM, COR_ROTULO };
 })();
 if (typeof module !== "undefined") module.exports = Separar;

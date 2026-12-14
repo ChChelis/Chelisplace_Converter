@@ -5,8 +5,11 @@ from decimal import ROUND_HALF_UP, Decimal
 TABELAS = {
     # Vinil Adesivo Leitoso (não foil, A3): lote de 100 a R$ 1,50 (150), mas o kit conta 108 slots (o preço já cobre o pedido ir "mal" até 108); unidade 2,00 (folha de 18 = 36)
     "normal": dict(kit_slots=108, kit_preco=150.0, avulso=2.0, kit_pag=6),
+    # Lorcana (A3, mesma faca e custos do normal): o deck tem 60 cartas, então o kit é de 4 folhas (72 slots) a R$ 90 = R$ 1,50 por carta de 60; avulso 2,00 (decisão do Chelis, 14/12/2026)
+    "lorcana": dict(kit_slots=72, kit_preco=90.0, avulso=2.0, kit_pag=4),
     "foil": dict(kit_slots=180, kit_preco=330.0, avulso=2.44441, kit_pag=10),
 }
+MODOS_A3 = ("normal", "lorcana")  # página A3 de 18, impressão por página (o foil A3 antigo é outra conta)
 IMPRESSAO_PAGINA = 14.0      # normal: R$ por página
 FOIL_KIT_IMPRESSAO = 121.99  # foil: por kit de 10 páginas
 FOIL_PAGINA_EXTRA = 24.99
@@ -40,7 +43,7 @@ def padrao(modo="normal"):
                     papel=PAPEL_SLOT_A4, caixa=CAIXA_SLOT_A4, bulk=BULK_SLOT, faixas_a4=[list(f) for f in FAIXAS_A4])
     t = TABELAS[modo]
     d = dict(kits=[dict(slots=t["kit_slots"], preco=t["kit_preco"])], avulso=t["avulso"], colagem=COLAGEM_SLOT)
-    if modo == "normal":
+    if modo in MODOS_A3:
         d.update(impressao_pagina=IMPRESSAO_PAGINA, papel=0.0, caixa=CAIXA_SLOT, bulk=BULK_SLOT)
     else:
         d.update(impressao_kit=FOIL_KIT_IMPRESSAO, impressao_pagina_extra=FOIL_PAGINA_EXTRA)
@@ -81,7 +84,7 @@ def calcular(frentes, versos=0, modo="normal", precos=None):
     pago = inteiro(pago) + (kit_final["preco"] if kit_final else 0)
     if a4:  # o preço é por adesivo (kit/avulso), como no Leitoso; as folhas incompletas ficam por conta do Chelis (completar, oferecer mais, esperar outros pedidos)
         return _fechar_a4(slots, paginas, p, dict(kits=kits, usados=usados, kit_final=kit_final, resto=resto, pago=pago))
-    if modo == "normal":
+    if modo in MODOS_A3:
         impressao = paginas * float(p["impressao_pagina"])
     else:
         pag_kits = sum(u["qtd"] * u["slots"] for u in usados) // SLOTS_POR_PAGINA

@@ -1,6 +1,9 @@
 "use strict";
 // Fluxo do pedido: entrada → orçamento → conferência (bot local) → ficha e Pix. Usa as peças de app.js (sessao, chamar, pronto…).
 const pedido = { fontes: [], alteracoes: [], modo: "normal", precos: {}, padrao: null, cardId: null, foil: {} };   // foil: { [id da arte]: cópias em foil } (pedido misto)
+// Jogo do pedido: Magic (padrão) ou Lorcana. Os dois não se misturam (material, kit e fonte das imagens são outros).
+const jogoDe = (f) => f.jogo || "magic";
+const jogoDoPedido = () => (pedido.fontes.some((f) => jogoDe(f) === "lorcana") ? "lorcana" : "magic");
 const lerJson = (k, pad) => { try { return JSON.parse(guardado.ler(k)) || pad; } catch { return pad; } };
 
 // ---------- entrada ----------
@@ -59,10 +62,15 @@ const pendentesBot = () => [...pedido.fontes.flatMap((f) => f.frentes.filter((c)
 window.pendentesBot = pendentesBot;
 const assinatura = (f) => [...f.frentes, ...f.versos].map((c) => c.id || c.nome).join("|") + "#" + f.frentes.length;
 function addFonte(f) {
+  if (pedido.fontes.length && jogoDe(f) !== jogoDe(pedido.fontes[0])) {
+    $("#e-erro").textContent = `Este pedido já é de ${jogoDe(pedido.fontes[0]) === "lorcana" ? "Lorcana" : "Magic"}: Magic e Lorcana não se misturam no mesmo pedido (outro material e outro kit). Remova o que já está aí ou comece um pedido novo.`;
+    return false;
+  }
   const i = pedido.fontes.findIndex((x) => assinatura(x) === assinatura(f));
   if (i >= 0) { pedido.fontes[i] = f; $("#e-erro").textContent = "Esse pedido já estava na lista: mantive uma cópia só."; }  // mesmo conteúdo (ex.: XML do arquivo e do bot)
   else pedido.fontes.push(f);
   renderFontes();
+  return true;
 }
 function renderFontes() {
   sincronizarXml();
@@ -100,9 +108,43 @@ function atualizarResumo() {
     : `<span>Nenhum pedido carregado ainda.</span>`;
 }
 $("#e-lista-add").onclick = () => {
+  const bruto = $("#e-lista").value, det = Lorcana.detectar(bruto);
+  if (det.tipo === "duels" || det.tipo === "liga") { $("#e-lista").value = ""; addLorcana(bruto); return; }   // link do duels.ink ou página da LigaLorcana colada aqui: é Lorcana
   const n = lerLista($("#e-lista").value);
   $("#e-erro").textContent = n.length ? "" : "Não achei nenhuma linha no formato “1 Nome” ou “2x Nome”.";
   if (n.length) { addFonte({ titulo: "Lista colada", origem: "lista", frentes: n, versos: [] }); $("#e-lista").value = ""; }
+};
+// Lorcana: link do duels.ink, texto ou HTML da LigaLorcana -> cartas resolvidas no Lorcast -> um "pedido" no mesmo formato do XML do MPC
+// (o ID do arquivo no Drive é o ID da carta no Lorcast, "crd_…"), então a Checagem, a Montagem e o resto seguem como no Magic.
+async function addLorcana(entrada, nomeArq) {
+  const est = $("#e-lorcana-estado"), erro = $("#e-erro");
+  erro.textContent = ""; est.textContent = "";
+  const det = Lorcana.detectar(entrada);
+  if (!det.linhas.length) { erro.textContent = "Não achei cartas: cole o link do deck do duels.ink, uma lista (“4 Elsa - Spirit of Winter”) ou escolha a página do deck da LigaLorcana salva (.html)."; return false; }
+  const origem = { duels: "duels.ink", liga: "LigaLorcana", texto: "lista" }[det.tipo];
+  const buscar = async (u) => { const x = await fetch(u); if (!x.ok) { const e = new Error("Lorcast " + x.status); e.status = x.status; throw e; } return x.json(); };
+  est.textContent = `Consultando o Lorcast: 0 de ${det.linhas.length}…`;
+  let res;
+  try { res = await Lorcana.resolver(det.linhas, buscar, { aoProgredir: (a, b) => { est.textContent = `Consultando o Lorcast: ${a} de ${b}…`; } }); }
+  catch (e) { est.textContent = ""; erro.textContent = "Não consegui consultar o Lorcast: " + e.message; return false; }
+  const f = Lorcana.fonteDe(res);
+  await pronto;
+  const xml = await chamar("lorcana_xml", { cartas: f.grupos, titulo: `Lorcana (${origem})` });
+  const lido = lerXmlMpc(new TextEncoder().encode(xml).buffer);
+  const titulo = `Lorcana (${origem})${nomeArq ? ": " + nomeArq : ""}`;
+  const ok = addFonte({ titulo, origem: "lorcana", jogo: "lorcana", ...lido, frentes: f.frentes, versos: [], padraoIds: [], versoPadrao: [] });
+  const avisos = [];
+  if (f.ruins.length) avisos.push(`<span class="alerta">${f.ruins.length} linha(s) o Lorcast não achou (viram pendentes: ${esc(f.ruins.map((x) => (x.nome || `${x.set}-${x.numero}`) + (x.edicao ? ` [${x.edicao}]` : "")).join("; "))}).</span>`);
+  if (f.adivinhadas.length) avisos.push(`Sem set e número: escolhi a impressão mais antiga que não é encantada para ${esc(f.adivinhadas.join("; "))}. Confira.`);
+  if (f.foraDoPadrao.length) avisos.push(`Edição fora do padrão (promo?) resolvida só pelo nome: ${esc(f.foraDoPadrao.join("; "))}. Confira.`);
+  est.innerHTML = ok ? `<span class="ok">${f.frentes.length} carta(s) de ${det.linhas.length} linha(s) (${origem}).</span> ${avisos.join(" ")}` : "";
+  return ok;
+}
+$("#e-lorcana-add").onclick = async () => { const v = $("#e-lorcana").value; if (await addLorcana(v)) $("#e-lorcana").value = ""; };
+$("#e-lorcana-arq").onchange = async (e) => {
+  const arqs = Array.from(e.target.files); if (!arqs.length) return;
+  e.target.value = "";
+  for (const arq of arqs) await addLorcana(await arq.text(), arq.name.replace(/\.html?$/i, ""));
 };
 // As duas entradas aceitam vários arquivos de uma vez (cada um vira um pedido dentro do mesmo pedido)
 $("#e-xml").onchange = async (e) => {
@@ -137,7 +179,7 @@ async function carregarPrecos() {
   await pronto;
   pedido.padrao = await chamar("orcamento_padrao");
   const salvo = lerJson("precos", {});
-  pedido.precos = { normal: { ...pedido.padrao.normal, ...(salvo.normal || {}) }, foil: { ...pedido.padrao.foil, ...(salvo.foil || {}) }, foil_a4: { ...pedido.padrao.foil_a4, ...(salvo.foil_a4 || {}) } };
+  pedido.precos = { normal: { ...pedido.padrao.normal, ...(salvo.normal || {}) }, foil: { ...pedido.padrao.foil, ...(salvo.foil || {}) }, foil_a4: { ...pedido.padrao.foil_a4, ...(salvo.foil_a4 || {}) }, lorcana: { ...pedido.padrao.lorcana, ...(salvo.lorcana || {}) } };
   // Atualização de preços (dez/2026): o que você salvou antes vale mais que o padrão, então a tabela nova é aplicada UMA vez (guarda a versão)
   const vSalva = +guardado.ler("precos_v") || 1;
   if (vSalva < VERSAO_PRECOS) {
@@ -154,11 +196,22 @@ async function carregarPrecos() {
     const q = pedido.precos[m];
     if (q.resto_em_kit === undefined) q.resto_em_kit = !!menorKit(q) && menorKit(q).slots <= 18;
   }
+  aplicarJogo();
   desenharPrecos();
   orcar();
 }
 const salvarPrecos = () => guardado.gravar("precos", JSON.stringify(pedido.precos));
+// Lorcana: o modo do orçamento é o do Lorcana (kit de 72 slots) e não há foil; Magic não oferece o modo do Lorcana.
+function aplicarJogo() {
+  if (!pedido.padrao) return;
+  const l = jogoDoPedido() === "lorcana", sel = $("#o-modo");
+  for (const o of sel.options) o.disabled = l ? o.value !== "lorcana" : o.value === "lorcana";
+  const alvo = l ? "lorcana" : sel.value === "lorcana" ? "normal" : sel.value;
+  if (sel.value !== alvo) { sel.value = alvo; sel.dispatchEvent(new Event("change")); }
+  $("#o-foil-det").hidden = l;
+}
 function preencherOrcamento() {
+  aplicarJogo();
   foilDesenhar();
   const t = totais();
   $("#o-frentes").value = t.frentes; $("#o-versos").value = t.versos;
@@ -205,10 +258,10 @@ const MATERIAL_LEITOSO = "Vinil Adesivo Leitoso (não foil, A3)", MATERIAL_HOLO 
 function materiaisDoPedido(r) {
   const partes = r.formato === "misto" ? r.grupos.map((g) => ({ nome: g.formato === "A4" ? MATERIAL_HOLO : MATERIAL_LEITOSO, folhas: g.paginas, unidade: g.formato === "A4" ? "folha" : "página" }))
     : r.formato === "A4" ? [{ nome: MATERIAL_HOLO, folhas: r.paginas, unidade: "folha" }]
-    : [{ nome: pedido.modo === "foil" ? "Foil A3 (antigo)" : MATERIAL_LEITOSO, folhas: r.paginas, unidade: "página" }];
+    : [{ nome: pedido.modo === "foil" ? "Foil A3 (antigo)" : pedido.modo === "lorcana" ? "Lorcana · " + MATERIAL_LEITOSO : MATERIAL_LEITOSO, folhas: r.paginas, unidade: "página" }];
   return partes.filter((m) => m.folhas > 0);
 }
-const foilAtivo = () => Object.keys(foilValido(pedido.fontes, pedido.foil)).length > 0;
+const foilAtivo = () => jogoDoPedido() !== "lorcana" && Object.keys(foilValido(pedido.fontes, pedido.foil)).length > 0;
 function foilDesenhar() {
   const cartas = cartasParaFoil(pedido.fontes), busca = semAcento($("#o-foil-busca").value.trim()), marc = foilValido(pedido.fontes, pedido.foil);
   const n = Object.values(marc).reduce((t, v) => t + v, 0);
@@ -607,8 +660,32 @@ $("#f-copiar").textContent = "Copiar texto da ficha (Obsidian)";
 // ---------- imagens do XML direto para o Drive (cópia feita pelo próprio Drive, sem baixar nada) ----------
 function nomeNoDrive(c) { return `${c.nome.replace(/[\\/:*?"<>|]/g, "_")} (${c.id})${c.ext || ".jpg"}`; }
 let copiando = false;
+// Lorcana: a imagem vem do Lorcast (pelo Worker, que põe o CORS), ganha sangria e nitidez no motor Python e é gravada no Drive como PNG 816x1110
+async function avifParaPng(bytes) {
+  const bmp = await createImageBitmap(new Blob([bytes], { type: "image/avif" }));
+  const cv = Object.assign(document.createElement("canvas"), { width: bmp.width, height: bmp.height });
+  cv.getContext("2d").drawImage(bmp, 0, 0);
+  const png = await new Promise((res, rej) => cv.toBlob((b) => (b ? res(b) : rej(new Error("não consegui converter a imagem AVIF"))), "image/png"));
+  return new Uint8Array(await png.arrayBuffer());
+}
+async function imagemLorcast(c) {
+  const base = ($("#t-url").value.trim() || WORKER_PADRAO).replace(/\/+$/, "");
+  let ultimo = "";
+  for (const u of Lorcana.urlsImagem({ id_imagem: c.imagem }, base)) {   // a "full" (1468x2048) primeiro; a "large" (674x940) de reserva
+    const r = await fetch(u).catch(() => null);
+    if (!r || !r.ok) { ultimo = r ? `o Lorcast respondeu ${r.status}` : "sem conexão com o Worker"; continue; }
+    const bytes = new Uint8Array(await r.arrayBuffer());
+    return /jpe?g|png/i.test(r.headers.get("content-type") || "") ? bytes : await avifParaPng(bytes);
+  }
+  throw new Error(ultimo || "imagem não encontrada");
+}
+async function enviarLorcana(c, pastaId) {
+  await pronto;
+  const png = await chamar("lorcana_preparar", { bytes: await imagemLorcast(c), raridade: c.raridade });
+  await Drive.enviar(nomeNoDrive(c), png, pastaId, "image/png");
+}
 function desenharEnvio() {
-  const alvo = $("#c-enviar");
+  const alvo = $("#c-enviar"), lorc = jogoDoPedido() === "lorcana";
   const cartas = new Map();
   for (const f of pedido.fontes) for (const c0 of [...f.frentes, ...f.versos]) {
     const c = sessao.trocas[c0.id] ? { ...c0, id: sessao.trocas[c0.id] } : c0;  // imagem trocada à mão: usa o ID dela
@@ -616,9 +693,9 @@ function desenharEnvio() {
   }
   if (!cartas.size) { alvo.innerHTML = ""; return; }
   const nomePedido = (sessao.pasta && sessao.pasta.nome) || ($("#f-cliente").value.trim()) || (pedido.fontes[0].titulo.replace(/\.xml$/i, "").replace(/ \(bot\)$/, ""));
-  alvo.innerHTML = `<div class="conf"><b>Imagens do XML (${cartas.size} arquivos distintos)</b><p class="suave">Se a pasta do pedido ainda não tem as imagens, a página pode copiá-las para o seu Drive, pelo próprio Drive (nada é baixado no seu computador). Requer o login do Google.</p>
+  alvo.innerHTML = `<div class="conf"><b>${lorc ? `Imagens do Lorcast (${cartas.size} cartas distintas)` : `Imagens do XML (${cartas.size} arquivos distintos)`}</b><p class="suave">${lorc ? "Se a pasta do pedido ainda não tem as imagens, a página baixa cada carta do Lorcast (a de maior resolução), gera a sangria, aplica nitidez média e grava no seu Drive (816x1110, 300 dpi). Requer o login do Google." : "Se a pasta do pedido ainda não tem as imagens, a página pode copiá-las para o seu Drive, pelo próprio Drive (nada é baixado no seu computador). Requer o login do Google."}</p>
     <label for="c-env-nome">Pasta do pedido em “${esc(Drive.NOME_RAIZ)}”</label><input id="c-env-nome" type="text" size="36" value="${esc(nomePedido)}">
-    <br><button class="acao" id="c-env-ir">Enviar as imagens para o Drive</button><div id="c-env-saida"></div></div>`;
+    <br><button class="acao" id="c-env-ir">${lorc ? "Baixar as imagens do Lorcast para o Drive" : "Enviar as imagens para o Drive"}</button><div id="c-env-saida"></div></div>`;
   // se a pasta escolhida já tem todas as imagens do XML, o botão não tem mais o que fazer
   const p0 = sessao.pasta;
   if (p0 && p0.drive) {
@@ -629,7 +706,7 @@ function desenharEnvio() {
     const nome = $("#c-env-nome").value.trim(), saida = $("#c-env-saida");
     if (!nome) { saida.innerHTML = `<span class="alerta">Dê um nome à pasta do pedido.</span>`; return; }
     if (!Drive.conectado()) { saida.innerHTML = `<span class="alerta">Entre com o Google no quadro “Google Drive” (no alto da página) primeiro.</span>`; return; }
-    confirmar(saida, `Criar (ou reaproveitar) a pasta “${nome}” dentro de “${Drive.NOME_RAIZ}” e copiar para ela ${cartas.size} imagem(ns)? Arquivos que já estiverem lá são pulados; nada é apagado.`, async (atualizar) => {
+    confirmar(saida, `Criar (ou reaproveitar) a pasta “${nome}” dentro de “${Drive.NOME_RAIZ}” e ${lorc ? "gravar nela" : "copiar para ela"} ${cartas.size} imagem(ns)? Arquivos que já estiverem lá são pulados; nada é apagado.`, async (atualizar) => {
       copiando = true;
       try {
       const raizId = await Drive.raiz();
@@ -640,21 +717,21 @@ function desenharEnvio() {
       const fila = [...cartas.values()];
       const totalCopias = fila.length;
       atualizar("Preparando a pasta no Drive…", 0.02);
-      const progresso = () => { const k = feitas + puladas + falhas.length; atualizar(`Copiando imagens: ${k} de ${totalCopias}… (${feitas} copiadas, ${puladas} já estavam lá${falhas.length ? `, ${falhas.length} com erro` : ""})`, k / totalCopias); };
+      const progresso = () => { const k = feitas + puladas + falhas.length; atualizar(`${lorc ? "Baixando e preparando" : "Copiando"} imagens: ${k} de ${totalCopias}… (${feitas} ${lorc ? "prontas" : "copiadas"}, ${puladas} já estavam lá${falhas.length ? `, ${falhas.length} com erro` : ""})`, k / totalCopias); };
       await Promise.all(Array.from({ length: 4 }, async () => {
         while (fila.length) {
           const c = fila.shift();
           if (ja.has(c.id)) { puladas++; progresso(); continue; }
-          try { await Drive.copiar(c.id, nomeNoDrive(c), pastaId); feitas++; } catch (e) { falhas.push({ nome: c.nome, motivo: motivoCurto(e.message) }); }
+          try { await (lorc ? enviarLorcana(c, pastaId) : Drive.copiar(c.id, nomeNoDrive(c), pastaId)); feitas++; } catch (e) { falhas.push({ nome: c.nome, motivo: motivoCurto(e.message) }); }
           progresso();
         }
       }));
       sessao.pasta = await montarPastaDrive({ id: pastaId, name: nome });  // a etapa 4 já abre nesta pasta
       carregarIgnorados(); atualizarRotulos();
       $("#c-env-ir").disabled = true; $("#c-env-ir").textContent = "Imagens já estão no Drive ✓"; sessao.conferencia = null;
-      if (!falhas.length) return `${feitas} copiada(s), ${puladas} já estava(m) lá. Pasta pronta: clique em Conferir.`;
+      if (!falhas.length) return `${feitas} ${lorc ? "preparada(s) e gravada(s)" : "copiada(s)"}, ${puladas} já estava(m) lá. Pasta pronta: clique em Conferir.`;
       const naoExistem = falhas.filter((f) => f.motivo.startsWith("não existe")).length;
-      return { html: `${feitas} copiada(s), ${puladas} já estava(m) lá, <span class="alerta">${falhas.length} falharam</span>:<ul>${falhas.map((f) => `<li>${esc(f.nome)}: ${esc(f.motivo)}</li>`).join("")}</ul>` +
+      return { html: `${feitas} ${lorc ? "preparada(s) e gravada(s)" : "copiada(s)"}, ${puladas} já estava(m) lá, <span class="alerta">${falhas.length} falharam</span>:<ul>${falhas.map((f) => `<li>${esc(f.nome)}: ${esc(f.motivo)}</li>`).join("")}</ul>` +
         (naoExistem ? `<p class="suave"><b>${naoExistem}</b> dessas imagens não existem mais no Drive do MPCFill (apagadas ou privadas): o bot também não consegue baixá-las. Suba outra versão da carta (ou baixe à mão) para a pasta do pedido, clique em <b>Conferir</b> e use <b>Usar no lugar</b> para trocar uma pela outra.</p>` : "") +
         (falhas.length > naoExistem ? `<p class="suave">As demais podem ter sido limite temporário do Drive: clique em <b>Enviar as imagens para o Drive</b> de novo (ele pula as que já estão lá).</p>` : "") };
       } finally { copiando = false; }
