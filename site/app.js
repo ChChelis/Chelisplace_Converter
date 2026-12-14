@@ -614,16 +614,12 @@ function desenharFormato() {
   document.querySelectorAll(".m-marg").forEach((inp) => { inp.value = String(fmtMont.margens[+inp.dataset.i]).replace(".", ","); });
   avisoFormato();
 }
-// Cor do foil: opções vêm do Python (nucleo/foil_cor.py); a escolha fica salva neste navegador
-(async () => {
-  try {
-    const r = await chamar("receitas_foil", {});
-    const sel = $("#m-receita"), salva = guardado.ler("montagem-receita-foil");
-    sel.innerHTML = r.receitas.map(([k, nome]) => `<option value="${k}">${nome}${k === r.padrao ? " (padrão)" : ""}</option>`).join("");
-    sel.value = r.receitas.some(([k]) => k === salva) ? salva : r.padrao;
-    sel.addEventListener("change", () => guardado.gravar("montagem-receita-foil", sel.value));
-  } catch (e) { $("#m-receita-caixa").hidden = true; }
-})();
+// Cor do foil: opções fixas no HTML (iguais às de nucleo/foil_cor.py; tests/test_foil_cor.py confere). A escolha fica salva neste navegador.
+{
+  const sel = $("#m-receita"), salva = guardado.ler("montagem-receita-foil");
+  if ([...sel.options].some((o) => o.value === salva)) sel.value = salva;
+  sel.addEventListener("change", () => guardado.gravar("montagem-receita-foil", sel.value));
+}
 $("#m-fmt").addEventListener("change", async () => {
   fmtMont.formato = $("#m-fmt").value; guardado.gravar("montagem-formato", fmtMont.formato);
   desenharFormato(); await prepararMontagem();

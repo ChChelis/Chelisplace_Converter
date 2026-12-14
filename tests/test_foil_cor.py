@@ -34,6 +34,12 @@ class TestReceitas(unittest.TestCase):
         self.assertLess(sombra[1], 60)                                    # calor: tira verde nas sombras
         self.assertLess(sombra[2], 60)
 
+    def test_seletor_do_site_tem_as_mesmas_receitas_do_python(self):
+        html = (Path(__file__).resolve().parent.parent / "site" / "index.html").read_text(encoding="utf-8")
+        bloco = re.search(r'<select id="m-receita">(.*?)</select>', html, re.S).group(1)
+        self.assertEqual(re.findall(r'<option value="(\w+)"', bloco), list(foil_cor.RECEITAS))
+        self.assertEqual(re.search(r'<option value="(\w+)" selected', bloco).group(1), foil_cor.RECEITA_PADRAO)
+
     def test_receitas_do_site(self):
         import json
         r = json.loads(web.receitas_foil())
