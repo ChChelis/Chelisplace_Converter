@@ -13,7 +13,12 @@
       "pos": [
         118,
         130
-      ]
+      ],
+      "numero": {
+        "lado": "topo",
+        "dx": 5,
+        "luma_fundo": 0.059
+      }
     },
     "2": {
       "carta": "carta 1 (Abhorrent Oculus)",
@@ -22,7 +27,12 @@
       "pos": [
         937,
         130
-      ]
+      ],
+      "numero": {
+        "lado": "topo",
+        "dx": 5,
+        "luma_fundo": 0.059
+      }
     },
     "3": {
       "carta": "carta 1 (Abhorrent Oculus)",
@@ -31,7 +41,12 @@
       "pos": [
         1755,
         130
-      ]
+      ],
+      "numero": {
+        "lado": "topo",
+        "dx": 5,
+        "luma_fundo": 0.059
+      }
     },
     "4": {
       "carta": "carta 1 (Abhorrent Oculus)",
@@ -40,7 +55,12 @@
       "pos": [
         2574,
         130
-      ]
+      ],
+      "numero": {
+        "lado": "topo",
+        "dx": 5,
+        "luma_fundo": 0.059
+      }
     },
     "5": {
       "carta": "carta 2 (runas, HOC 0096)",
@@ -49,7 +69,12 @@
       "pos": [
         118,
         1240
-      ]
+      ],
+      "numero": {
+        "lado": "base",
+        "dx": 5,
+        "luma_fundo": 0.059
+      }
     },
     "6": {
       "carta": "carta 2 (runas, HOC 0096)",
@@ -58,7 +83,12 @@
       "pos": [
         937,
         1240
-      ]
+      ],
+      "numero": {
+        "lado": "base",
+        "dx": 5,
+        "luma_fundo": 0.059
+      }
     },
     "7": {
       "carta": "carta 2 (runas, HOC 0096)",
@@ -67,7 +97,12 @@
       "pos": [
         1755,
         1240
-      ]
+      ],
+      "numero": {
+        "lado": "base",
+        "dx": 5,
+        "luma_fundo": 0.059
+      }
     },
     "8": {
       "carta": "carta 2 (runas, HOC 0096)",
@@ -76,7 +111,12 @@
       "pos": [
         2574,
         1240
-      ]
+      ],
+      "numero": {
+        "lado": "base",
+        "dx": 5,
+        "luma_fundo": 0.059
+      }
     }
   }
 }

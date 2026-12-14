@@ -1,4 +1,4 @@
-"""Folha de teste das 4 receitas (1 a 4) do foil (A4 foil, layout real de produção: paisagem, 4x2, cartas em pé, margens uniformes de 10 mm, sem marcas na arte; o número da receita fica na margem branca, fora da faca).
+"""Folha de teste das 4 receitas (1 a 4) do foil (A4 foil, layout real de produção: paisagem, 4x2, cartas em pé, margens uniformes de 10 mm, sem marcas, salvo um número branco pequeno na sangria preta, fora da faca).
 
     python experimentos/holografico/gerar_folha_receitas.py --oculus a.png --carta2 b.png
 
@@ -6,7 +6,7 @@ Linha de cima: carta 1 (Oculus) nas receitas 1, 2, 3, 4 (esquerda para a direita
 Linha de baixo: carta 2 nas receitas 4, 3, 2, 1 (ordem invertida: cada receita aparece em duas colunas diferentes, para o efeito da
 posição na folha e das listras do holo não se confundir com o da receita).
 O número impresso em cada carta é o NÚMERO DA RECEITA (1 padrão; 2 = 2 em 1; 3 = teste escuro; 4 = mate: preto leve nos verdes/azuis claros).
-Saída em experimentos/holografico/folha_receitas/: folha_receitas_A4_cmyk.pdf (só CMYK), previa_mapa.png (conferência), mapa_folha_receitas.md/json.
+Saída em experimentos/holografico/folha_receitas/: folha_receitas_A4_cmyk.pdf (só CMYK), previa.png, mapa_folha_receitas.md/json.
 Mesmo caminho do site (nucleo/foil_cor.py + Níveis).
 """
 import argparse, json, sys
@@ -59,24 +59,33 @@ def montar(cartas, saida):
             mapa[str(slot + 1)] = dict(carta=nome, receita=r, nome_receita=rec, pos=(ix, iy))
             slot += 1
     pagina = montagem.aplicar_niveis(pagina)
-    # Números da receita FORA da faca e fora da arte: na margem branca de cima (linha 1) e de baixo (linha 2), centrados em cada carta.
-    # A faca (faca_a4.pdf) fica dentro do recorte da carta, então a margem está a >= 30 pt do corte.
+    # Número da receita em BRANCO (sem tinta = prata nua) sobre a arte, na sobra de sangria FORA da faca: a faca fica 32 px (laterais) e 34 px
+    # (topo e base) para dentro da borda de cada carta (medido na faca_a4.pdf do Chelis). O número vai nessa faixa, no ponto mais ESCURO
+    # (preto), para o branco ler bem; o resto da arte não leva nenhuma marca.
     d = ImageDraw.Draw(pagina)
-    ft = fonte(90)
-    H = f.pagina[1]
+    ft = fonte(28)
+    ARTE_W, ARTE_H = 816, 1110
+    gray = np.asarray(pagina.convert("L"), np.float32) / 255
     for n, m in mapa.items():
         ix, iy = m["pos"]
-        cx = ix + 828.6 / 2
-        cy = (g["slots"][0]["recorte"][1] / 2) if int(n) <= 4 else (H + g["slots"][4]["recorte"][3]) / 2
-        d.text((cx, cy), str(m["receita"]), fill=(0, 0, 0), font=ft, anchor="mm")
-    mark = pagina.copy()      # só para conferência: faca em rosa por cima
-    dm = ImageDraw.Draw(mark)
-    for s_ in g["slots"]:
-        x0, y0, x1, y1 = s_["recorte"]
-        dm.rectangle((x0, y0, x1, y1), outline=(0, 160, 255), width=3)
+        tw = d.textbbox((0, 0), str(m["receita"]), font=ft)           # (x0, y0, x1, y1) do dígito
+        w_, h_ = tw[2] - tw[0], tw[3] - tw[1]
+        melhor = None
+        # quinas da carta: ali a faca arredonda e a folga até ela é a maior (~2 mm), contra ~0,6 mm no meio da faixa
+        for lado_y in ("topo", "base"):
+            for dx in (5, ARTE_W - 5 - w_):
+                x0 = ix + dx
+                y0 = iy + 5 if lado_y == "topo" else iy + ARTE_H - 5 - h_
+                lum = float(gray[y0 - 3:y0 + h_ + 3, x0 - 3:x0 + w_ + 3].mean())
+                if melhor is None or lum < melhor[0]:
+                    melhor = (lum, x0, y0, lado_y, dx)
+        lum, x0, y0, lado_y, dx = melhor
+        d.text((x0 - tw[0], y0 - tw[1]), str(m["receita"]), fill=(255, 255, 255), font=ft)
+        m["numero"] = dict(lado=lado_y, dx=dx, luma_fundo=round(lum, 3))
+    mark = pagina       # a prévia é a própria página, sem nenhuma sobreposição
     saida.mkdir(parents=True, exist_ok=True)
     foil_cor.exportar_pdf_cmyk(pagina, saida / "folha_receitas_A4_cmyk.pdf", mapa_preto=mapa_preto, preto_mate=mapa_mate)
-    mark.resize((1754, 1240)).save(saida / "previa_mapa.png")
+    mark.resize((1754, 1240)).save(saida / "previa.png")
     return mapa
 
 
