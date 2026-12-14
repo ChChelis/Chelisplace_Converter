@@ -1,5 +1,5 @@
 "use strict";
-// Página /liga: recebe o JSON da coleta (fragmento #d=…, arquivo ou texto colado), mostra o relatório e baixa os PDFs.
+// Página /relatorioliga: recebe o JSON da coleta (fragmento #d=…, arquivo ou texto colado), mostra o relatório e baixa os PDFs.
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const lerConfig = () => { try { return L_.configurar(JSON.parse(localStorage.getItem("liga_config"))); } catch { return L_.configurar(null); } };
@@ -62,7 +62,7 @@ async function descomprimir(b64) {
 }
 
 function iniciar() {
-  const site = location.origin + "/liga", marca = $("#marcador");
+  const site = location.origin + "/relatorioliga", marca = $("#marcador");
   marca.href = "javascript:" + encodeURIComponent(`(${coletaLiga.toString()})(${JSON.stringify(site)})`);
   marca.addEventListener("click", (e) => { e.preventDefault(); $("#erro").textContent = "Arraste o botão para a barra de favoritos; clicar aqui não coleta nada."; });
   $("#baixar-relatorio").addEventListener("click", () => baixar("relatorio"));

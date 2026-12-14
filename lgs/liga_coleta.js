@@ -1,6 +1,6 @@
 "use strict";
 // Coleta da LigaMagic (bookmarklet). Roda DENTRO da página da Liga, no navegador do usuário (fora dele a Liga responde 403).
-// Lê todas as páginas da coleção (menor preço, modo imagens), comprime o JSON e o entrega à página /liga pelo fragmento da URL (#d=...),
+// Lê todas as páginas da coleção (menor preço, modo imagens), comprime o JSON e o entrega à página /relatorioliga pelo fragmento da URL (#d=...),
 // que nunca vai ao servidor. `coletaLiga` é serializada com toString(): não pode usar nada de fora dela.
 async function coletaLiga(SITE) {
   const id = new URL(location.href).searchParams.get("id");
