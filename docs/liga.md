@@ -3,9 +3,9 @@
 Portado do handoff `relatorio-liga` / `breakdown` (regras na seção 4 dele). Só para a equipe: o detalhado, o bulk e os descontos ficam visíveis. Sem histórico, sem servidor: tudo roda no navegador.
 
 ## Fluxo
-1. Usuário arrasta o favorito **Coletar coleção Liga** (gerado em `/liga` a partir de `coletaLiga`, em `lgs/liga_coleta.js`).
+1. Usuário arrasta o favorito **Coletar coleção Liga** (gerado em `/relatorioliga` a partir de `coletaLiga`, em `lgs/liga_coleta.js`).
 2. Na LigaMagic, clica no favorito. Ele lê todas as páginas (menor preço, modo imagens), comprime o JSON (gzip + base64url) e mostra **Abrir relatório**.
-3. `/liga#d=…` abre, valida, mostra o relatório e baixa o PDF (Relatório ou Breakdown). O fragmento nunca vai ao servidor e é apagado da barra de endereço.
+3. `/relatorioliga#d=…` abre, valida, mostra o relatório e baixa o PDF (Relatório ou Breakdown). O fragmento nunca vai ao servidor e é apagado da barra de endereço.
 Plano B: colar o JSON ou enviar `liga-<id>.json`.
 
 **Por que não colar só o link:** a LigaMagic responde 403 com desafio da Cloudflare a qualquer acesso fora do navegador e traz `Cross-Origin-Resource-Policy: same-origin`, então nem o servidor nem outra página conseguem ler. Não contornar. Os termos de uso da Liga sobre coleta automatizada não foram verificados.

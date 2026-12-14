@@ -1,5 +1,5 @@
 "use strict";
-// Página /liga-config: edita a configuração do relatório (localStorage "liga_config"); valida com Liga.configurar.
+// Página /relatorioliga-config: edita a configuração do relatório (localStorage "liga_config"); valida com Liga.configurar.
 const $ = (s) => document.querySelector(s);
 const lista = (t) => String(t).split(/[,\s;]+/).filter(Boolean).map(Number);
 let logo = "";
