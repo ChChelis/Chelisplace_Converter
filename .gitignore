@@ -4,3 +4,4 @@ site/nucleo/
 __pycache__/
 *.pyc
 site/versao.json
+lgs/public/

@@ -1,0 +1,29 @@
+# Relatório de coleção LigaMagic (`lgs/`, endereço `lgstools.chelisplace.com`)
+
+Portado do handoff `relatorio-liga` / `breakdown` (regras na seção 4 dele). Só para a equipe: o detalhado, o bulk e os descontos ficam visíveis. Sem histórico, sem servidor: tudo roda no navegador.
+
+## Fluxo
+1. Usuário arrasta o favorito **Coletar coleção Liga** (gerado em `/relatorioliga` a partir de `coletaLiga`, em `lgs/liga_coleta.js`).
+2. Na LigaMagic, clica no favorito. Ele lê todas as páginas (menor preço, modo imagens), comprime o JSON (gzip + base64url) e mostra **Abrir relatório**.
+3. `/relatorioliga#d=…` abre, valida, mostra o relatório e baixa o PDF (Relatório ou Breakdown). O fragmento nunca vai ao servidor e é apagado da barra de endereço.
+Plano B: colar o JSON ou enviar `liga-<id>.json`.
+
+**Por que não colar só o link:** a LigaMagic responde 403 com desafio da Cloudflare a qualquer acesso fora do navegador e traz `Cross-Origin-Resource-Policy: same-origin`, então nem o servidor nem outra página conseguem ler. Não contornar. Os termos de uso da Liga sobre coleta automatizada não foram verificados.
+
+## Publicação (projeto separado do site de pedidos)
+Pasta `lgs/` própria; não depende de `site/` além do `style.css`, copiado por `lgs/build.sh`.
+Cloudflare **Pages**, projeto `chelisplace-lgstools` (`chelisplace-lgstools.pages.dev`), repositório `ChChelis/Chelisplace_Converter`, branch de produção `claude/language-understanding-7egp47`. **Build command** `sh lgs/build.sh`; **output directory** `lgs/public`; root em branco. Domínio personalizado `lgstools.chelisplace.com`; no Squarespace Domains, CNAME `lgstools` para `chelisplace-lgstools.pages.dev`. Cada push na branch de produção publica em cerca de 1 min.
+`lgs/wrangler.jsonc` (deploy como Worker) é só plano B: Worker não aceita domínio próprio com o DNS fora da Cloudflare.
+
+## Arquivos
+- `liga.js`: validação (entrada não confiável) e cálculo em centavos inteiros, meio para cima. Testes: `node --test lgs/test/liga.test.mjs` (inclui o caso real 651086 e o caso mínimo do handoff).
+- `liga_pdf.js`: PDF com jsPDF (`jspdf.umd.min.js` 4.2.1, MIT, copiado de `npm pack jspdf@4.2.1`). Helvetica padrão: caracteres fora do Latin-1 perdem o acento.
+- `liga_pag.js`, `liga.html`: página. `liga_config.js`, `liga-config.html`: configuração.
+- Configuração (`localStorage` `liga_config`): limite (R$ 5), limite do bulk menor (R$ 2), descontos, 45/70%, descontos do bulk (95/90), cor do cabeçalho, logo. Valores de fábrica = handoff.
+
+## Pontos de atenção
+- Miniaturas: o PDF só embute a imagem se `repositorio.sbrauble.com` permitir CORS; senão sai "sem imagem" (a tela mostra a imagem normalmente). Não foi testado com o host real.
+- Coleta com zero cartas ou com soma divergente é rejeitada (não mostra números).
+- Coleção de uma página: a soma não é conferida; a tela avisa.
+- O bookmarklet depende dos seletores da Liga (modo imagens). Se a Liga mudar o HTML, ele acusa erro ou zero cartas.
+- Não foi testado contra a LigaMagic de verdade (só contra uma página simulada), porque daqui ela dá 403.

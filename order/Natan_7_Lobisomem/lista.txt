@@ -1,0 +1,77 @@
+1 Tovolar, Dire Overlord // Tovolar, the Midnight Scourge (MID) 246
+1 Mayor of Avabruck // Howlpack Alpha (INR) 207
+1 Kessig Naturalist // Lord of the Ulvenwald (MID) 231
+1 Duskwatch Recruiter // Krallenhorde Howler (INR) 193
+1 Geier Reach Bandit // Vildin-Pack Alpha (INR) 156
+1 Hermit of the Natterknolls // Lone Wolf of the Natterknolls (SOI) 209
+1 Howlpack Piper // Wildsong Howler (PVOW) 205s
+1 Outland Liberator // Frenzied Trapbreaker (MID) 303
+1 Daybreak Ranger // Nightfall Predator (ISD) 176
+1 Kruin Outlaw // Terror of Kruin Pass (ISD) 152
+1 Breakneck Rider // Neck Breaker (SOI) 147
+1 Instigator Gang // Wildblood Pack (ISD) 149
+1 Village Watch // Village Reavers (MID) 297
+1 Weaver of Blossoms // Blossom-Clad Werewolf (VOW) 226
+1 Huntmaster of the Fells // Ravager of the Fells (INR) 325
+1 Sage of Ancient Lore // Werewolf of Ancient Hunger (SOI) 225
+1 Scorned Villager // Moonscarred Werewolf (INR) 212
+1 Bird Admirer // Wing Shredder (MID) 169
+1 Wolfkin Outcast // Wedding Crasher (VOW) 229
+1 Afflicted Deserter // Werewolf Ransacker (DKA) 81
+1 Lambholt Elder // Silverpelt Werewolf (DKA) 122
+1 Mondronen Shaman // Tovolar's Magehunter (DKA) 98
+1 Runebound Wolf (INR) 168
+1 Immerwolf (SLD) 809
+1 Nightpack Ambusher (J22) 696
+1 Silverfur Partisan (SOI) 228
+1 Wolfir Silverheart (PLST) AVR-206
+1 Wolfir Avenger (AVR) 205
+1 Tovolar's Huntmaster // Tovolar's Packleader (MID) 306
+1 Flourishing Hunter (J22) 662
+1 Mossfire Valley (FIC) 407
+1 Ash Barrens (J25) 154
+1 Rugged Highlands (TDM) 265
+1 Temple of Abandon (PIP) 302
+1 Highland Forest (CLB) 896
+1 Rockfall Vale (TDC) 387
+1 Rootbound Crag (FIC) 416
+1 Cinder Glade (TMC) 61
+1 Game Trail (WHO) 875
+1 Kessig Wolf Run (TDC) 375
+1 Gruul Turf (2X2) 407
+1 Command Tower (SLD) 7063
+1 Wolfwillow Haven (THB) 357
+1 Howlpack Resurgence (INR) 204
+1 Full Moon's Rise (ISD) 180
+1 Howling Moon (VOW) 204
+1 Rhythm of the Wild (RVR) 217
+1 Elemental Bond (FDC) 201
+1 Wolfcaller's Howl (PLST) C14-52
+1 Moonmist (PLST) ISD-195
+1 Unnatural Moonrise (MID) 247
+1 Moonlight Hunt (INR) 209
+1 Beast Within (FDC) 190
+1 Shrill Howler // Howling Chorus (INR) 214
+1 Sol Ring (TRC) 499
+1 Gruul Signet (BLC) 273
+1 Rampant Growth (TDC) 265
+1 Wrap in Vigor (PLST) FUT-141
+1 Pack's Betrayal (MID) 153
+1 Raised by Wolves (BNG) 135
+1 Arlinn, the Pack's Hope // Arlinn, the Moon's Fury (MID) 307
+1 The Celestus (DBL) 252
+1 Hunter's Insight (JMP) 402
+1 Cultivate (LTC) 236
+1 Ill-Tempered Loner // Howlpack Avenger (VOW) 162
+1 Garruk's Uprising (FDC) 206
+1 Arcane Signet (SLD) 1641
+1 Dire-Strain Rampage (DBL) 219
+1 Asceticism (LTC) 233
+1 Reckless Stormseeker // Storm-Charged Slasher (MID) 294
+1 Eldrazi Monument (M3C) 290
+1 Return of the Wildspeaker (SLD) 921
+1 Assault Suit (CMM) 369
+1 Herald's Horn (PL22) 5
+1 Curse of Shaken Faith (DBL) 134
+1 Avabruck Caretaker // Hollowhenge Huntmaster (SLD) 1608
+1 Hollowhenge Overlord
