@@ -1,4 +1,4 @@
-"""Folha de teste das 4 receitas (1 a 4) do foil (A4 foil, layout real de produção: paisagem, 4x2, cartas em pé, margens uniformes de 10 mm, sem marcas).
+"""Folha de teste das 4 receitas (1 a 4) do foil (A4 foil, layout real de produção: paisagem, 4x2, cartas em pé, margens uniformes de 10 mm, sem marcas na arte; o número da receita fica na margem branca, fora da faca).
 
     python experimentos/holografico/gerar_folha_receitas.py --oculus a.png --carta2 b.png
 
@@ -6,7 +6,7 @@ Linha de cima: carta 1 (Oculus) nas receitas 1, 2, 3, 4 (esquerda para a direita
 Linha de baixo: carta 2 nas receitas 4, 3, 2, 1 (ordem invertida: cada receita aparece em duas colunas diferentes, para o efeito da
 posição na folha e das listras do holo não se confundir com o da receita).
 O número impresso em cada carta é o NÚMERO DA RECEITA (1 padrão; 2 = 2 em 1; 3 = teste escuro; 4 = mate: preto leve nos verdes/azuis claros).
-Saída em experimentos/holografico/folha_receitas/: folha_receitas_A4_cmyk.pdf (só CMYK), previa_mapa.png (com os números, só para conferência), mapa_folha_receitas.md/json.
+Saída em experimentos/holografico/folha_receitas/: folha_receitas_A4_cmyk.pdf (só CMYK), previa_mapa.png (conferência), mapa_folha_receitas.md/json.
 Mesmo caminho do site (nucleo/foil_cor.py + Níveis).
 """
 import argparse, json, sys
@@ -59,14 +59,21 @@ def montar(cartas, saida):
             mapa[str(slot + 1)] = dict(carta=nome, receita=r, nome_receita=rec, pos=(ix, iy))
             slot += 1
     pagina = montagem.aplicar_niveis(pagina)
-    # PDF idêntico ao do site: sem seta, sem números, margens do formato (10 mm uniformes). A identificação é pelo mapa (posição).
-    mark = pagina.copy()
-    d = ImageDraw.Draw(mark)
-    ft = fonte(60)
+    # Números da receita FORA da faca e fora da arte: na margem branca de cima (linha 1) e de baixo (linha 2), centrados em cada carta.
+    # A faca (faca_a4.pdf) fica dentro do recorte da carta, então a margem está a >= 30 pt do corte.
+    d = ImageDraw.Draw(pagina)
+    ft = fonte(90)
+    H = f.pagina[1]
     for n, m in mapa.items():
         ix, iy = m["pos"]
-        d.rectangle((ix + 30, iy + 30, ix + 100, iy + 100), fill=(255, 255, 255))
-        d.text((ix + 65, iy + 67), str(m["receita"]), fill=(0, 0, 0), font=ft, anchor="mm")
+        cx = ix + 828.6 / 2
+        cy = (g["slots"][0]["recorte"][1] / 2) if int(n) <= 4 else (H + g["slots"][4]["recorte"][3]) / 2
+        d.text((cx, cy), str(m["receita"]), fill=(0, 0, 0), font=ft, anchor="mm")
+    mark = pagina.copy()      # só para conferência: faca em rosa por cima
+    dm = ImageDraw.Draw(mark)
+    for s_ in g["slots"]:
+        x0, y0, x1, y1 = s_["recorte"]
+        dm.rectangle((x0, y0, x1, y1), outline=(0, 160, 255), width=3)
     saida.mkdir(parents=True, exist_ok=True)
     foil_cor.exportar_pdf_cmyk(pagina, saida / "folha_receitas_A4_cmyk.pdf", mapa_preto=mapa_preto, preto_mate=mapa_mate)
     mark.resize((1754, 1240)).save(saida / "previa_mapa.png")
