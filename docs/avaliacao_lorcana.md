@@ -148,3 +148,5 @@ Fatos: `chelisplace.com` é servido pelo **Squarespace** (o cabeçalho diz `Serv
 - **Achados corrigidos no caminho:** `lorcana.js` redeclarava `semAcento` de `lista.js` e derrubava a página (agora fechado numa função, com teste); o Lorcast não acha nomes entre aspas; `fonteDe` perdia o aviso de promo ao somar linhas repetidas.
 
 **Não testado:** Drive real, Trello/Telegram com um pedido Lorcana, impressão (faca, quina, nitidez no papel), promos do duels.ink e da Liga, imagens `full` que o Lorcast não tenha, páginas `tools.` e `lgstools.` publicadas (criar o projeto/CNAME, ver `docs/urls_tools.md`), cartas Location (deitadas) na montagem.
+
+> **Correção (14/12/2026):** `chelisplace.com` não tem loja nem site no Squarespace (só o domínio, com a página "Em breve"); o `Server: Squarespace` era dessa página padrão. Por isso não existe `chelisplace.com/tools` nem o redirecionamento sugerido na seção 8: o seletor ficou só em `tools.chelisplace.com` (no ar).
