@@ -24,7 +24,7 @@ Cloudflare **Pages**, projeto `chelisplace-lgstools` (`chelisplace-lgstools.page
 - Configuração (`localStorage` `liga_config`): limite (R$ 5), limite do bulk menor (R$ 2), descontos, 45/70%, descontos do bulk (95/90), cor do cabeçalho, logo. Valores de fábrica = handoff.
 
 ## Pontos de atenção
-- Miniaturas: o PDF só embute a imagem se `repositorio.sbrauble.com` permitir CORS; senão sai "sem imagem" (a tela mostra a imagem normalmente). Não foi testado com o host real.
+- Miniaturas: `repositorio.sbrauble.com` não manda CORS, então o PDF busca as imagens pela ponte `/imagem?u=<url>` (`lgs/_worker.js`, Pages modo avançado; só aceita esse host, sem redirecionar, até 3 MB). Sem a ponte (ex.: `http.server` local) o PDF sai com "sem imagem"; a tela mostra as imagens direto. Testado local com `npx wrangler pages dev lgs/public`.
 - Coleta com zero cartas ou com soma divergente é rejeitada (não mostra números).
 - Coleção de uma página: a soma não é conferida; a tela avisa.
 - O bookmarklet depende dos seletores da Liga (modo imagens). Se a Liga mudar o HTML, ele acusa erro ou zero cartas.

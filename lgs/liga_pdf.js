@@ -127,7 +127,7 @@
     return doc;
   }
 
-  // Carrega uma miniatura como JPEG (precisa de CORS no host; se faltar, devolve null e o PDF mostra "sem imagem").
+  // Carrega uma miniatura como JPEG pela ponte /imagem (mesma origem, então o canvas pode ler); se falhar, devolve null e o PDF mostra "sem imagem".
   function carregar(url) {
     return new Promise((ok) => {
       const img = new Image(), t = setTimeout(() => ok(null), 20000);
@@ -141,7 +141,7 @@
         } catch { ok(null); }
       };
       img.onerror = () => { clearTimeout(t); ok(null); };
-      img.src = url;
+      img.src = "/imagem?u=" + encodeURIComponent(url);   // pela ponte do próprio site (_worker.js): o repositório não manda CORS
     });
   }
 
