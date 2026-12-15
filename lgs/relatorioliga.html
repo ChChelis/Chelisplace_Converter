@@ -31,13 +31,14 @@ a.marcador{display:inline-block;padding:8px 14px;border:1px dashed var(--acento)
   </ol>
   <details class="conf" id="fonte-sec"><summary>No celular (não dá para usar favorito): colar o código-fonte das páginas</summary>
     <ol>
-      <li><label for="fonte-link">Cole o link da coleção</label><input id="fonte-link" type="url" inputmode="url" placeholder="https://www.ligamagic.com.br/?view=colecao/colecao&amp;id=…" style="width:100%"></li>
-      <li>Para cada página da lista que aparecer: toque em <b>Copiar link</b>, cole na barra de endereço do navegador (abre o código-fonte), selecione tudo, copie, volte aqui, cole na caixa e toque em <b>Adicionar página</b>.</li>
+      <li><label for="fonte-link">Cole o link da coleção</label><input id="fonte-link" type="url" inputmode="url" placeholder="https://www.ligamagic.com.br/?view=colecao/colecao&amp;id=…" style="width:100%"> <button class="acao" id="fonte-confirmar" type="button" disabled>Confirmar link</button></li>
+      <li>Toque em <b>Confirmar link</b>. A lista de páginas aparece.</li>
+      <li>Para cada página da lista: toque em <b>Copiar link</b>, cole na barra de endereço do navegador (abre o código-fonte), selecione tudo, copie, volte aqui, cole na caixa e toque em <b>Adicionar o que colei</b> (pode colar várias páginas de uma vez).</li>
       <li>Quando todas as páginas estiverem adicionadas, toque em <b>Gerar relatório</b>.</li>
     </ol>
     <div id="fonte-links"></div>
     <textarea id="fonte" rows="3" placeholder="Cole aqui o código-fonte da página"></textarea>
-    <button class="acao" id="fonte-add" type="button">Adicionar página</button><button class="acao sec" id="fonte-limpar" type="button">Limpar</button><button class="acao" id="fonte-gerar" type="button" disabled>Gerar relatório</button>
+    <button class="acao" id="fonte-add" type="button">Adicionar o que colei</button><button class="acao sec" id="fonte-limpar" type="button">Limpar</button><button class="acao" id="fonte-gerar" type="button" disabled>Gerar relatório</button>
     <div id="fonte-estado" class="suave" role="status"></div>
   </details>
   <details class="conf"><summary>Plano B: colar ou enviar o JSON</summary>
