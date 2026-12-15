@@ -60,3 +60,8 @@ test("imagem só do host permitido; config inválida volta ao padrão", () => {
   assert.deepEqual(d.rows.map((x) => x.img), ["https://repositorio.sbrauble.com/x.jpg", ""]);
   assert.deepEqual(L.configurar({ limite: -1, descontos: [200], logo: "javascript:x" }), L.CONFIG_PADRAO);
 });
+test("jogo: só LigaMagic ou LigaLorcana; o resto vira LigaMagic", () => {
+  assert.equal(L.validar(mini({ jogo: "LigaLorcana" })).jogo, "LigaLorcana");
+  assert.equal(L.validar(mini({ jogo: "<b>x</b>" })).jogo, "LigaMagic");
+  assert.equal(L.validar(mini()).jogo, "LigaMagic");
+});

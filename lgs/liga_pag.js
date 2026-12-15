@@ -21,7 +21,7 @@ function mostrar(bruto) {
   const c = calc, s = L_.resumo(dados, c), lim = L_.brl(Math.round(c.cfg.limite * 100));
   $("#resultado").hidden = false;
   $("#r-titulo").textContent = dados.titulo || "Coleção " + dados.id;
-  $("#r-sub").textContent = `LigaMagic, id ${dados.id}. Menor preço de compra. Consulta em ${dados.data}.`;
+  $("#r-sub").textContent = `${dados.jogo}, id ${dados.id}. Menor preço de compra. Consulta em ${dados.data}.`;
   $("#r-aviso").textContent = dados.conferido ? "" : "Coleção de uma página só: a soma não foi conferida com o total da Liga. Confira os números.";
   $("#r-simples").innerHTML = tabela(["Item", "Valor"], s.simples.map(([n, v]) => [n, L_.brl(v)]), [1]);
   $("#r-faixas").innerHTML = tabela(["Faixa", "Cartas", "Valor total"], s.faixas.map(([n, q, v]) => [n, L_.num(q), L_.brl(v)]), [1, 2]);
