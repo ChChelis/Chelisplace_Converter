@@ -96,7 +96,7 @@
       try { const p = doc.getImageProperties(cfg.logo), h = Math.min(18, 60 * p.height / p.width), w = h * p.width / p.height; doc.addImage(cfg.logo, p.fileType, 105 - w / 2, y, w, h); y += h + 3; } catch { /* logo inválida: segue sem */ }
     }
     titulo(d.titulo || `Coleção ${d.id}`, 18, true);
-    paragrafo(`LigaMagic, id ${d.id}. Menor preço de compra. Consulta em ${d.data}.`);
+    paragrafo(`${d.jogo}, id ${d.id}. Menor preço de compra. Consulta em ${d.data}.`);
     titulo("Resumo simples", 14);
     tabela([{ w: 120 }, { w: 50, dir: 1 }], ["Item", "Valor"], res.simples.map(([n, v]) => [n, L.brl(v)]), cab3);
 

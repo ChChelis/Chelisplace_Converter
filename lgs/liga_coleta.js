@@ -4,7 +4,7 @@
 // que nunca vai ao servidor. `coletaLiga` é serializada com toString(): não pode usar nada de fora dela.
 async function coletaLiga(SITE) {
   const id = new URL(location.href).searchParams.get("id");
-  if (!/ligamagic\.com\.br$/.test(location.hostname) || !id || !/^\d+$/.test(id)) { alert("Abra a página de uma coleção da LigaMagic (…?view=colecao/colecao&id=…) e clique de novo."); return; }
+  if (!/(ligamagic|ligalorcana)\.com\.br$/.test(location.hostname) || !id || !/^\d+$/.test(id)) { alert("Abra a página de uma coleção da LigaMagic ou da LigaLorcana (…?view=colecao/colecao&id=…) e clique de novo."); return; }
   document.getElementById("__liga_ui")?.remove();
   const ui = document.createElement("div");
   ui.id = "__liga_ui";
@@ -51,7 +51,7 @@ async function coletaLiga(SITE) {
       ler(await buscar(links[0].replace(/([?&]page=)\d+/, "$1" + p)));
     }
     const dados = {
-      id, titulo: doc1.title.split(" - Cole")[0], data: new Date().toLocaleDateString("pt-BR"), pages, done: pages, err: null,
+      id, jogo: /lorcana/.test(location.hostname) ? "LigaLorcana" : "LigaMagic", titulo: doc1.title.split(" - Cole")[0], data: new Date().toLocaleDateString("pt-BR"), pages, done: pages, err: null,
       total_cartas: q && q.get("pgB") ? +q.get("pgB") : null, total_valor: q && q.get("pgC") ? +q.get("pgC") : null, rows,
     };
     const json = JSON.stringify(dados);

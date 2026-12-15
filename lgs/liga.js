@@ -69,7 +69,7 @@ function validar(d) {
   if (d.total_valor != null && Math.abs(soma - centavos(d.total_valor)) >= 5) erro(`Soma dos preços (${brl(soma)}) difere do total da Liga (${brl(centavos(d.total_valor))}).`);
   const data = /^\d{2}\/\d{2}\/\d{4}$/.test(d.data) ? d.data : erro("Data inválida.");
   const id = txt(String(d.id ?? ""), 20).replace(/[^\w-]/g, "");
-  return { id, titulo: txt(d.titulo, 200), data, rows, conferido: d.total_cartas != null && d.total_valor != null };
+  return { id, jogo: d.jogo === "LigaLorcana" ? "LigaLorcana" : "LigaMagic", titulo: txt(d.titulo, 200), data, rows, conferido: d.total_cartas != null && d.total_valor != null };
 }
 
 const nome = (r) => r.en || r.pt;
