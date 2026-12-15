@@ -2,6 +2,24 @@
 // Coleta da LigaMagic (bookmarklet). Roda DENTRO da página da Liga, no navegador do usuário (fora dele a Liga responde 403).
 // Lê todas as páginas da coleção (menor preço, modo imagens), comprime o JSON e o entrega à página /relatorioliga pelo fragmento da URL (#d=...),
 // que nunca vai ao servidor. `coletaLiga` é serializada com toString(): não pode usar nada de fora dela.
+// Lê as cartas de um documento da coleção (modo imagens) e acrescenta em `rows`. Serve ao favorito e ao "colar o código-fonte".
+function lerCartas(doc, rows, base) {
+  doc.querySelectorAll("div.box[id^=cc_card_]").forEach((b) => {
+    const t = (s) => b.querySelector(s)?.textContent.trim() || "";
+    const m = b.querySelector('.col-prices[title*="Compra"]')?.textContent.match(/R\$\s*([\d.]+,\d\d)/);
+    const img = b.querySelector(".col-img img");
+    const href = b.querySelector(".col-subheader a")?.getAttribute("href") || "";
+    const q = b.querySelector(".col-header")?.textContent.match(/(\d+)x/);
+    if (!q) throw new Error("carta sem quantidade (a página da Liga mudou?)");
+    rows.push({
+      q: +q[1], pt: t(".col-header a[target=_blank]"), en: t(".col-subheader a"),
+      ed: new URL(href, base).searchParams.get("ed") || "", ex: t(".col-extras"),
+      v: m ? +m[1].replace(/\./g, "").replace(",", ".") : null,
+      img: img?.getAttribute("data-src") || img?.getAttribute("src") || "",
+    });
+  });
+}
+// `coletaLiga` e `lerCartas` são serializadas com toString() no favorito: `coletaLiga` não pode usar nada de fora, além de `lerCartas`.
 async function coletaLiga(SITE) {
   const id = new URL(location.href).searchParams.get("id");
   if (!/(ligamagic|ligalorcana)\.com\.br$/.test(location.hostname) || !id || !/^\d+$/.test(id)) { alert("Abra a página de uma coleção da LigaMagic ou da LigaLorcana (…?view=colecao/colecao&id=…) e clique de novo."); return; }
@@ -22,20 +40,7 @@ async function coletaLiga(SITE) {
     const cs = (r.headers.get("content-type") || "").match(/charset=([\w-]+)/)?.[1] || document.characterSet;
     return new DOMParser().parseFromString(new TextDecoder(cs).decode(await r.arrayBuffer()), "text/html");
   };
-  const ler = (doc) => doc.querySelectorAll("div.box[id^=cc_card_]").forEach((b) => {
-    const t = (s) => b.querySelector(s)?.textContent.trim() || "";
-    const m = b.querySelector('.col-prices[title*="Compra"]')?.textContent.match(/R\$\s*([\d.]+,\d\d)/);
-    const img = b.querySelector(".col-img img");
-    const href = b.querySelector(".col-subheader a")?.getAttribute("href") || "";
-    const q = b.querySelector(".col-header")?.textContent.match(/(\d+)x/);
-    if (!q) throw new Error("carta sem quantidade (a página da Liga mudou?)");
-    rows.push({
-      q: +q[1], pt: t(".col-header a[target=_blank]"), en: t(".col-subheader a"),
-      ed: new URL(href, location.href).searchParams.get("ed") || "", ex: t(".col-extras"),
-      v: m ? +m[1].replace(/\./g, "").replace(",", ".") : null,
-      img: img?.getAttribute("data-src") || img?.getAttribute("src") || "",
-    });
-  });
+  const ler = (doc) => lerCartas(doc, rows, location.href);
   try {
     const u = new URL("/", location.origin);
     u.search = new URLSearchParams({ view: "colecao/colecao", id, orderBy: "8", modoExibicao: "2" });
@@ -78,4 +83,4 @@ async function coletaLiga(SITE) {
     ui.append(fechar, "Não deu certo: " + (e && e.message || e));
   }
 }
-if (typeof module !== "undefined") module.exports = { coletaLiga };
+if (typeof module !== "undefined") module.exports = { coletaLiga, lerCartas };

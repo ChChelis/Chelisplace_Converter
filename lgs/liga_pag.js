@@ -61,9 +61,43 @@ async function descomprimir(b64) {
   return JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
 }
 
+// Plano C (celular sem favorito): o código-fonte de cada página da coleção, colado aqui, vira o mesmo JSON da coleta.
+const fontes = [];
+function dadosDasFontes() {
+  const rows = [], base = "https://www.ligamagic.com.br/";
+  let pages = 1, q = null, titulo = "";
+  for (const t of fontes) {
+    const doc = new DOMParser().parseFromString(t, "text/html");
+    lerCartas(doc, rows, base);
+    const links = [...doc.querySelectorAll(".col-pagination a")].map((a) => new URL(a.getAttribute("href"), base).href).filter((h) => /[?&]page=\d+/.test(h));
+    if (links.length) { pages = Math.max(pages, ...links.map((h) => +h.match(/[?&]page=(\d+)/)[1])); q = q || new URL(links[0]).searchParams; }
+    titulo = titulo || doc.title.split(" - Cole")[0];
+  }
+  return { id: (q && q.get("id")) || "", jogo: fontes.some((t) => /ligalorcana\.com\.br/i.test(t)) ? "LigaLorcana" : "LigaMagic", titulo, data: new Date().toLocaleDateString("pt-BR"), pages, done: fontes.length,
+    err: null, total_cartas: q && q.get("pgB") ? +q.get("pgB") : null, total_valor: q && q.get("pgC") ? +q.get("pgC") : null, rows };
+}
+function estadoFontes() {
+  const est = $("#fonte-estado");
+  if (!fontes.length) { est.textContent = ""; $("#fonte-gerar").disabled = true; return; }
+  try {
+    const d = dadosDasFontes();
+    est.textContent = `${fontes.length} de ${d.pages} página(s) adicionada(s).` + (fontes.length < d.pages ? ` Faltam as páginas ${[...Array(d.pages).keys()].map((i) => i + 1).slice(fontes.length).join(", ")}: abra o mesmo link com &page=N no fim.` : "");
+    $("#fonte-gerar").disabled = fontes.length < d.pages;
+  } catch (e) { est.textContent = e.message; $("#fonte-gerar").disabled = true; }
+}
+
 function iniciar() {
+  $("#fonte-add").addEventListener("click", () => {
+    const t = $("#fonte").value.trim();
+    if (t.length < 1000) { $("#fonte-estado").textContent = "Cole o código-fonte inteiro da página (ele é bem longo)."; return; }
+    if (!fontes.includes(t)) fontes.push(t);
+    $("#fonte").value = ""; estadoFontes();
+  });
+  $("#fonte-limpar").addEventListener("click", () => { fontes.length = 0; $("#fonte").value = ""; estadoFontes(); });
+  $("#fonte-gerar").addEventListener("click", () => { try { mostrar(dadosDasFontes()); } catch (e) { $("#erro").textContent = e.message; } });
+  estadoFontes();
   const site = location.origin + "/relatorioliga", marca = $("#marcador");
-  marca.href = "javascript:" + encodeURIComponent(`(${coletaLiga.toString()})(${JSON.stringify(site)})`);
+  marca.href = "javascript:" + encodeURIComponent(`${lerCartas.toString()};(${coletaLiga.toString()})(${JSON.stringify(site)})`);
   $("#copiar-codigo").addEventListener("click", async () => {
     const codigo = marca.getAttribute("href").replace(/^javascript:/, ""), cx = $("#codigo"), est = $("#copiar-estado");
     cx.value = "javascript:" + decodeURIComponent(codigo);

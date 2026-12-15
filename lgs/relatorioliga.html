@@ -38,6 +38,12 @@ a.marcador{display:inline-block;padding:8px 14px;border:1px dashed var(--acento)
     <p class="suave">Se o seu navegador não executar favoritos: no Chrome do Android, com a coleção aberta, digite <code>javascript:</code> na barra de endereço, cole o código <b>depois</b> (o Chrome apaga o prefixo se ele vier na colagem) e confirme. Ainda não testei no celular; se não funcionar, use o computador ou o Plano B.</p>
     <textarea id="codigo" rows="3" readonly hidden aria-label="Código do favorito"></textarea>
   </details>
+  <details class="conf" id="fonte-sec"><summary>Celular sem favorito (Brave e outros): colar o código-fonte da página</summary>
+    <p class="suave">Para cada página da coleção: abra o link da coleção no navegador do celular com <code>view-source:</code> na frente (digite na barra de endereço), com <code>&amp;orderBy=8&amp;modoExibicao=2</code> no fim e <code>&amp;page=2</code>, <code>&amp;page=3</code>… para as seguintes. Selecione tudo, copie e cole abaixo. Clique em <b>Adicionar página</b> e repita até completar; depois <b>Gerar relatório</b>.</p>
+    <textarea id="fonte" rows="3" placeholder="Cole aqui o código-fonte da página"></textarea>
+    <button class="acao" id="fonte-add" type="button">Adicionar página</button><button class="acao sec" id="fonte-limpar" type="button">Limpar</button><button class="acao" id="fonte-gerar" type="button" disabled>Gerar relatório</button>
+    <div id="fonte-estado" class="suave" role="status"></div>
+  </details>
   <details class="conf"><summary>Plano B: colar ou enviar o JSON</summary>
     <textarea id="colar" rows="4" placeholder='{"id":"651086","titulo":"…","rows":[…]}'></textarea>
     <button class="acao" id="usar-colado">Usar o JSON colado</button>
