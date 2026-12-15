@@ -76,17 +76,44 @@ function dadosDasFontes() {
   return { id: (q && q.get("id")) || "", jogo: fontes.some((t) => /ligalorcana\.com\.br/i.test(t)) ? "LigaLorcana" : "LigaMagic", titulo, data: new Date().toLocaleDateString("pt-BR"), pages, done: fontes.length,
     err: null, total_cartas: q && q.get("pgB") ? +q.get("pgB") : null, total_valor: q && q.get("pgC") ? +q.get("pgC") : null, rows };
 }
+let baseColecao = "";   // https://www.<liga>.com.br/?view=colecao/colecao&id=…&orderBy=8&modoExibicao=2
+function linkColecao() {
+  try {
+    const u = new URL($("#fonte-link").value.trim());
+    if (!/(^|\.)(ligamagic|ligalorcana)\.com\.br$/.test(u.hostname) || !/^\d+$/.test(u.searchParams.get("id") || "")) return "";
+    return `https://${u.hostname}/?view=colecao/colecao&id=${u.searchParams.get("id")}&orderBy=8&modoExibicao=2`;
+  } catch { return ""; }
+}
+function copiar(texto, botao) {
+  navigator.clipboard.writeText(texto).then(() => (botao.textContent = "Copiado"), () => { prompt_(texto, botao); });
+}
+function prompt_(texto, botao) {   // sem permissão de área de transferência: mostra o link para copiar à mão
+  const c = document.createElement("input"); c.value = texto; c.readOnly = true; c.style.width = "100%"; botao.replaceWith(c); c.select();
+}
+function mostrarLinks(paginas) {
+  const cx = $("#fonte-links"); cx.textContent = "";
+  if (!baseColecao) return;
+  for (let n = 1; n <= paginas; n++) {
+    const l = document.createElement("div"), b = document.createElement("button");
+    b.type = "button"; b.className = "peq"; b.textContent = "Copiar link";
+    const url = "view-source:" + baseColecao + (paginas > 1 || n > 1 ? "&page=" + n : "");
+    b.addEventListener("click", () => copiar(url, b));
+    l.append(`Página ${n} de ${paginas} `, b); cx.append(l);
+  }
+}
 function estadoFontes() {
   const est = $("#fonte-estado");
-  if (!fontes.length) { est.textContent = ""; $("#fonte-gerar").disabled = true; return; }
+  if (!fontes.length) { est.textContent = baseColecao ? "" : "Cole o link da coleção para gerar os links das páginas."; $("#fonte-gerar").disabled = true; mostrarLinks(baseColecao ? 1 : 0); return; }
   try {
     const d = dadosDasFontes();
-    est.textContent = `${fontes.length} de ${d.pages} página(s) adicionada(s).` + (fontes.length < d.pages ? ` Faltam as páginas ${[...Array(d.pages).keys()].map((i) => i + 1).slice(fontes.length).join(", ")}: abra o mesmo link com &page=N no fim.` : "");
+    est.textContent = `${fontes.length} de ${d.pages} página(s) adicionada(s).` + (fontes.length < d.pages ? ` Faltam as páginas ${[...Array(d.pages).keys()].map((i) => i + 1).slice(fontes.length).join(", ")}: use os links da lista.` : "");
     $("#fonte-gerar").disabled = fontes.length < d.pages;
+    mostrarLinks(d.pages);
   } catch (e) { est.textContent = e.message; $("#fonte-gerar").disabled = true; }
 }
 
 function iniciar() {
+  $("#fonte-link").addEventListener("input", () => { baseColecao = linkColecao(); estadoFontes(); });
   $("#fonte-add").addEventListener("click", () => {
     const t = $("#fonte").value.trim();
     if (t.length < 1000) { $("#fonte-estado").textContent = "Cole o código-fonte inteiro da página (ele é bem longo)."; return; }
@@ -98,13 +125,7 @@ function iniciar() {
   estadoFontes();
   const site = location.origin + "/relatorioliga", marca = $("#marcador");
   marca.href = "javascript:" + encodeURIComponent(`${lerCartas.toString()};(${coletaLiga.toString()})(${JSON.stringify(site)})`);
-  $("#copiar-codigo").addEventListener("click", async () => {
-    const codigo = marca.getAttribute("href").replace(/^javascript:/, ""), cx = $("#codigo"), est = $("#copiar-estado");
-    cx.value = "javascript:" + decodeURIComponent(codigo);
-    try { await navigator.clipboard.writeText(cx.value); est.textContent = "Código copiado."; }
-    catch { cx.hidden = false; cx.select(); est.textContent = "Não consegui copiar sozinho: o código está na caixa abaixo, selecione e copie."; }
-  });
-  if (matchMedia("(pointer:coarse)").matches) $("#celular").open = true;
+  if (matchMedia("(pointer:coarse)").matches) $("#fonte-sec").open = true;
   marca.addEventListener("click", (e) => { e.preventDefault(); $("#erro").textContent = "Arraste o botão para a barra de favoritos; clicar aqui não coleta nada."; });
   $("#baixar-relatorio").addEventListener("click", () => baixar("relatorio"));
   $("#baixar-breakdown").addEventListener("click", () => baixar("breakdown"));
