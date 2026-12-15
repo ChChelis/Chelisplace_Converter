@@ -29,3 +29,4 @@ Cloudflare **Pages**, projeto `chelisplace-lgstools` (`chelisplace-lgstools.page
 - Coleção de uma página: a soma não é conferida; a tela avisa.
 - O bookmarklet depende dos seletores da Liga (modo imagens). Se a Liga mudar o HTML, ele acusa erro ou zero cartas.
 - Não foi testado contra a LigaMagic de verdade (só contra uma página simulada), porque daqui ela dá 403.
+- Celular: favorito com código não roda no Brave do Android, e `view-source:` também não abre lá (vira pesquisa). Foi tentado e removido um fluxo de colar o código-fonte. Decisão do Chelis (15/12/2026): no celular, usar a skill do Claude, não o site.
