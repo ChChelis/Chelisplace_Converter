@@ -64,6 +64,13 @@ async function descomprimir(b64) {
 function iniciar() {
   const site = location.origin + "/relatorioliga", marca = $("#marcador");
   marca.href = "javascript:" + encodeURIComponent(`(${coletaLiga.toString()})(${JSON.stringify(site)})`);
+  $("#copiar-codigo").addEventListener("click", async () => {
+    const codigo = marca.getAttribute("href").replace(/^javascript:/, ""), cx = $("#codigo"), est = $("#copiar-estado");
+    cx.value = "javascript:" + decodeURIComponent(codigo);
+    try { await navigator.clipboard.writeText(cx.value); est.textContent = "Código copiado."; }
+    catch { cx.hidden = false; cx.select(); est.textContent = "Não consegui copiar sozinho: o código está na caixa abaixo, selecione e copie."; }
+  });
+  if (matchMedia("(pointer:coarse)").matches) $("#celular").open = true;
   marca.addEventListener("click", (e) => { e.preventDefault(); $("#erro").textContent = "Arraste o botão para a barra de favoritos; clicar aqui não coleta nada."; });
   $("#baixar-relatorio").addEventListener("click", () => baixar("relatorio"));
   $("#baixar-breakdown").addEventListener("click", () => baixar("breakdown"));
