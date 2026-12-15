@@ -123,7 +123,12 @@ function iniciar() {
   $("#fonte-confirmar").addEventListener("click", () => { baseColecao = linkColecao(); estadoFontes(); });
   $("#fonte-add").addEventListener("click", () => {
     const t = $("#fonte").value.trim();
-    if (t.length < 1000) { $("#fonte-estado").textContent = "Cole o código-fonte inteiro da página (ele é bem longo)."; return; }
+    if (t.length < 1000) {
+      $("#fonte-estado").textContent = /^(view-source:)?https?:\/\/\S+$/i.test(t)
+        ? "Isso é o link, não o código-fonte. Cole o link na barra de endereço do navegador, abra, selecione tudo, copie e só então cole aqui."
+        : "Cole o código-fonte inteiro da página (ele é bem longo, milhares de linhas).";
+      return;
+    }
     for (const doc of t.split(/(?=<!doctype\s+html)/i)) if (doc.length > 1000 && !fontes.includes(doc)) fontes.push(doc);
     $("#fonte").value = ""; estadoFontes();
   });
