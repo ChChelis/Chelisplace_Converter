@@ -61,83 +61,9 @@ async function descomprimir(b64) {
   return JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
 }
 
-// Plano C (celular sem favorito): o código-fonte de cada página da coleção, colado aqui, vira o mesmo JSON da coleta.
-const fontes = [];
-function dadosDasFontes() {
-  const rows = [], base = "https://www.ligamagic.com.br/";
-  let pages = 1, q = null, titulo = "";
-  for (const t of fontes) {
-    const doc = new DOMParser().parseFromString(t, "text/html");
-    lerCartas(doc, rows, base);
-    const links = [...doc.querySelectorAll(".col-pagination a")].map((a) => new URL(a.getAttribute("href"), base).href).filter((h) => /[?&]page=\d+/.test(h));
-    if (links.length) { pages = Math.max(pages, ...links.map((h) => +h.match(/[?&]page=(\d+)/)[1])); q = q || new URL(links[0]).searchParams; }
-    titulo = titulo || doc.title.split(" - Cole")[0];
-  }
-  return { id: (q && q.get("id")) || "", jogo: fontes.some((t) => /ligalorcana\.com\.br/i.test(t)) ? "LigaLorcana" : "LigaMagic", titulo, data: new Date().toLocaleDateString("pt-BR"), pages, done: q && q.get("pgB") && rows.reduce((n, r) => n + r.q, 0) === +q.get("pgB") ? pages : fontes.length,
-    err: null, total_cartas: q && q.get("pgB") ? +q.get("pgB") : null, total_valor: q && q.get("pgC") ? +q.get("pgC") : null, rows };
-}
-let baseColecao = "";   // https://www.<liga>.com.br/?view=colecao/colecao&id=…&orderBy=8&modoExibicao=2
-function linkColecao() {
-  try {
-    const u = new URL($("#fonte-link").value.trim());
-    if (!/(^|\.)(ligamagic|ligalorcana)\.com\.br$/.test(u.hostname) || !/^\d+$/.test(u.searchParams.get("id") || "")) return "";
-    return `https://${u.hostname}/?view=colecao/colecao&id=${u.searchParams.get("id")}&orderBy=8&modoExibicao=2`;
-  } catch { return ""; }
-}
-function copiar(texto, botao) {
-  navigator.clipboard.writeText(texto).then(() => (botao.textContent = "Copiado"), () => { prompt_(texto, botao); });
-}
-function prompt_(texto, botao) {   // sem permissão de área de transferência: mostra o link para copiar à mão
-  const c = document.createElement("input"); c.value = texto; c.readOnly = true; c.style.width = "100%"; botao.replaceWith(c); c.select();
-}
-function mostrarLinks(paginas) {
-  const cx = $("#fonte-links"); cx.textContent = "";
-  if (!baseColecao) return;
-  for (let n = 1; n <= paginas; n++) {
-    const l = document.createElement("div"), b = document.createElement("button");
-    b.type = "button"; b.className = "peq"; b.textContent = "Copiar link";
-    const url = "view-source:" + baseColecao + (paginas > 1 || n > 1 ? "&page=" + n : "");
-    b.addEventListener("click", () => copiar(url, b));
-    l.append(`Página ${n} de ${paginas} `, b); cx.append(l);
-  }
-}
-function estadoFontes() {
-  const est = $("#fonte-estado"), gerar = $("#fonte-gerar");
-  gerar.disabled = true;
-  if (!fontes.length) {
-    est.textContent = baseColecao ? `Link confirmado (coleção ${baseColecao.match(/id=(\d+)/)[1]}). Copie o link da página 1, abra, copie o código-fonte e cole abaixo. Os links das outras páginas aparecem depois que você adicionar a página 1 (é nela que o site descobre quantas são).` : "Cole o link da coleção e toque em Confirmar link.";
-    mostrarLinks(baseColecao ? 1 : 0); return;
-  }
-  try {
-    const d = dadosDasFontes(), lidas = d.rows.reduce((n, r) => n + r.q, 0);
-    const completa = fontes.length >= d.pages || (d.total_cartas != null && lidas === d.total_cartas);
-    est.textContent = completa ? `Pronto: ${fontes.length} página(s) lida(s), ${lidas} cartas. Toque em Gerar relatório.`
-      : `${fontes.length} de ${d.pages} página(s) adicionada(s) (${lidas} de ${d.total_cartas ?? "?"} cartas). Faltam as páginas ${[...Array(d.pages).keys()].map((i) => i + 1).slice(fontes.length).join(", ")}: use os links da lista.`;
-    gerar.disabled = !completa;
-    mostrarLinks(d.pages);
-  } catch (e) { est.textContent = e.message; }
-}
-
 function iniciar() {
-  $("#fonte-link").addEventListener("input", () => { $("#fonte-confirmar").disabled = !linkColecao(); baseColecao = ""; estadoFontes(); });
-  $("#fonte-confirmar").addEventListener("click", () => { baseColecao = linkColecao(); estadoFontes(); });
-  $("#fonte-add").addEventListener("click", () => {
-    const t = $("#fonte").value.trim();
-    if (t.length < 1000) {
-      $("#fonte-estado").textContent = /^(view-source:)?https?:\/\/\S+$/i.test(t)
-        ? "Isso é o link, não o código-fonte. Cole o link na barra de endereço do navegador, abra, selecione tudo, copie e só então cole aqui."
-        : "Cole o código-fonte inteiro da página (ele é bem longo, milhares de linhas).";
-      return;
-    }
-    for (const doc of t.split(/(?=<!doctype\s+html)/i)) if (doc.length > 1000 && !fontes.includes(doc)) fontes.push(doc);
-    $("#fonte").value = ""; estadoFontes();
-  });
-  $("#fonte-limpar").addEventListener("click", () => { fontes.length = 0; $("#fonte").value = ""; estadoFontes(); });
-  $("#fonte-gerar").addEventListener("click", () => { try { mostrar(dadosDasFontes()); } catch (e) { $("#erro").textContent = e.message; } });
-  estadoFontes();
   const site = location.origin + "/relatorioliga", marca = $("#marcador");
   marca.href = "javascript:" + encodeURIComponent(`${lerCartas.toString()};(${coletaLiga.toString()})(${JSON.stringify(site)})`);
-  if (matchMedia("(pointer:coarse)").matches) $("#fonte-sec").open = true;
   marca.addEventListener("click", (e) => { e.preventDefault(); $("#erro").textContent = "Arraste o botão para a barra de favoritos; clicar aqui não coleta nada."; });
   $("#baixar-relatorio").addEventListener("click", () => baixar("relatorio"));
   $("#baixar-breakdown").addEventListener("click", () => baixar("breakdown"));
