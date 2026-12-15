@@ -14,6 +14,8 @@
 .miniaturas img{max-width:100%;max-height:150px;border-radius:5px}
 a.marcador{display:inline-block;padding:8px 14px;border:1px dashed var(--acento);border-radius:10px;font-weight:600;cursor:grab}
 .rolagem{max-height:420px;overflow:auto}
+#resultado table{display:block;overflow-x:auto}
+@media (max-width:640px){header{flex-direction:column}main{padding:0 10px}section{padding:14px}button.acao{width:100%;margin-right:0}}
 </style>
 </head>
 <body>
@@ -27,6 +29,15 @@ a.marcador{display:inline-block;padding:8px 14px;border:1px dashed var(--acento)
     <li>Em qualquer aba de coleção da LigaMagic ou da LigaLorcana, clique no favorito que foi criado ao arrastar.</li>
     <li>Clique para ver o relatório no popup.</li>
   </ol>
+  <details class="conf" id="celular"><summary>No celular (não dá para arrastar o botão)</summary>
+    <ol>
+      <li><button class="acao" id="copiar-codigo" type="button">Copiar código do favorito</button> <span id="copiar-estado" class="suave" role="status"></span></li>
+      <li>Favorite esta página no navegador do celular. Depois edite esse favorito: no campo do endereço, apague tudo e cole o código copiado.</li>
+      <li>Abra a coleção na LigaMagic ou na LigaLorcana, abra seus favoritos e toque nesse favorito. Para ver o relatório, toque em <b>Abrir relatório</b> no quadro que aparece.</li>
+    </ol>
+    <p class="suave">Se o seu navegador não executar favoritos: no Chrome do Android, com a coleção aberta, digite <code>javascript:</code> na barra de endereço, cole o código <b>depois</b> (o Chrome apaga o prefixo se ele vier na colagem) e confirme. Ainda não testei no celular; se não funcionar, use o computador ou o Plano B.</p>
+    <textarea id="codigo" rows="3" readonly hidden aria-label="Código do favorito"></textarea>
+  </details>
   <details class="conf"><summary>Plano B: colar ou enviar o JSON</summary>
     <textarea id="colar" rows="4" placeholder='{"id":"651086","titulo":"…","rows":[…]}'></textarea>
     <button class="acao" id="usar-colado">Usar o JSON colado</button>
