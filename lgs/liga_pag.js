@@ -73,7 +73,7 @@ function dadosDasFontes() {
     if (links.length) { pages = Math.max(pages, ...links.map((h) => +h.match(/[?&]page=(\d+)/)[1])); q = q || new URL(links[0]).searchParams; }
     titulo = titulo || doc.title.split(" - Cole")[0];
   }
-  return { id: (q && q.get("id")) || "", jogo: fontes.some((t) => /ligalorcana\.com\.br/i.test(t)) ? "LigaLorcana" : "LigaMagic", titulo, data: new Date().toLocaleDateString("pt-BR"), pages, done: fontes.length,
+  return { id: (q && q.get("id")) || "", jogo: fontes.some((t) => /ligalorcana\.com\.br/i.test(t)) ? "LigaLorcana" : "LigaMagic", titulo, data: new Date().toLocaleDateString("pt-BR"), pages, done: q && q.get("pgB") && rows.reduce((n, r) => n + r.q, 0) === +q.get("pgB") ? pages : fontes.length,
     err: null, total_cartas: q && q.get("pgB") ? +q.get("pgB") : null, total_valor: q && q.get("pgC") ? +q.get("pgC") : null, rows };
 }
 let baseColecao = "";   // https://www.<liga>.com.br/?view=colecao/colecao&id=…&orderBy=8&modoExibicao=2
@@ -102,22 +102,29 @@ function mostrarLinks(paginas) {
   }
 }
 function estadoFontes() {
-  const est = $("#fonte-estado");
-  if (!fontes.length) { est.textContent = baseColecao ? "" : "Cole o link da coleção para gerar os links das páginas."; $("#fonte-gerar").disabled = true; mostrarLinks(baseColecao ? 1 : 0); return; }
+  const est = $("#fonte-estado"), gerar = $("#fonte-gerar");
+  gerar.disabled = true;
+  if (!fontes.length) {
+    est.textContent = baseColecao ? `Link confirmado (coleção ${baseColecao.match(/id=(\d+)/)[1]}). Copie o link da página 1, abra, copie o código-fonte e cole abaixo. Os links das outras páginas aparecem depois que você adicionar a página 1 (é nela que o site descobre quantas são).` : "Cole o link da coleção e toque em Confirmar link.";
+    mostrarLinks(baseColecao ? 1 : 0); return;
+  }
   try {
-    const d = dadosDasFontes();
-    est.textContent = `${fontes.length} de ${d.pages} página(s) adicionada(s).` + (fontes.length < d.pages ? ` Faltam as páginas ${[...Array(d.pages).keys()].map((i) => i + 1).slice(fontes.length).join(", ")}: use os links da lista.` : "");
-    $("#fonte-gerar").disabled = fontes.length < d.pages;
+    const d = dadosDasFontes(), lidas = d.rows.reduce((n, r) => n + r.q, 0);
+    const completa = fontes.length >= d.pages || (d.total_cartas != null && lidas === d.total_cartas);
+    est.textContent = completa ? `Pronto: ${fontes.length} página(s) lida(s), ${lidas} cartas. Toque em Gerar relatório.`
+      : `${fontes.length} de ${d.pages} página(s) adicionada(s) (${lidas} de ${d.total_cartas ?? "?"} cartas). Faltam as páginas ${[...Array(d.pages).keys()].map((i) => i + 1).slice(fontes.length).join(", ")}: use os links da lista.`;
+    gerar.disabled = !completa;
     mostrarLinks(d.pages);
-  } catch (e) { est.textContent = e.message; $("#fonte-gerar").disabled = true; }
+  } catch (e) { est.textContent = e.message; }
 }
 
 function iniciar() {
-  $("#fonte-link").addEventListener("input", () => { baseColecao = linkColecao(); estadoFontes(); });
+  $("#fonte-link").addEventListener("input", () => { $("#fonte-confirmar").disabled = !linkColecao(); baseColecao = ""; estadoFontes(); });
+  $("#fonte-confirmar").addEventListener("click", () => { baseColecao = linkColecao(); estadoFontes(); });
   $("#fonte-add").addEventListener("click", () => {
     const t = $("#fonte").value.trim();
     if (t.length < 1000) { $("#fonte-estado").textContent = "Cole o código-fonte inteiro da página (ele é bem longo)."; return; }
-    if (!fontes.includes(t)) fontes.push(t);
+    for (const doc of t.split(/(?=<!doctype\s+html)/i)) if (doc.length > 1000 && !fontes.includes(doc)) fontes.push(doc);
     $("#fonte").value = ""; estadoFontes();
   });
   $("#fonte-limpar").addEventListener("click", () => { fontes.length = 0; $("#fonte").value = ""; estadoFontes(); });
