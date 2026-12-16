@@ -19,6 +19,8 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 from nucleo import foil_cor, formatos, montagem  # noqa: E402
 
+# a receita 4 (mate) NÃO está no site (teste impresso em dez/2026: sem diferença visível); fica só aqui, para reproduzir a folha
+foil_cor.RECEITAS.setdefault("misto_preto_mate", dict(vibrance=0.40, curva=0.70, calor_m=0.20, calor_y=0.12, preto_frio=1.0, preto_mate=1.0))
 RECEITAS = {1: "misto", 2: "misto_preto", 3: "misto_preto_escuro", 4: "misto_preto_mate"}
 LINHAS = [("carta 1 (Abhorrent Oculus)", [1, 2, 3, 4]), ("carta 2 (runas, HOC 0096)", [4, 3, 2, 1])]
 

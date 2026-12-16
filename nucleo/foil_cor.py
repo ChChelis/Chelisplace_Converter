@@ -5,7 +5,6 @@ Só vale para o foil (formato A4). O A3 em vinil leitoso não passa por aqui.
 Receitas (ver experimentos/holografico/README.md; valores são hipóteses de impressão, não verdades):
   referencia   : nada muda na imagem (como antes). O PDF CMYK ainda sai, convertido por GCR.
   misto        : mistura por tom dos slots 6 e 8 do teste holográfico: saturação em tudo, calor nas sombras, curva nas luzes.
-  misto_preto_mate   : misto_preto + K leve (~20-25%) nas cores frias claras (campo verde/azul claro), sem K nos brilhos mais claros. Teste.
   misto_preto_escuro : misto_preto + escurece as cores frias escuras (o Oculus impresso é mais claro que a carta original). Teste.
   misto_preto  : misto + mais preto nas cores frias escuras (azuis, verdes, ciano, roxo), onde a tinta translúcida sobre a
                  prata vira cor clara (caso Abhorrent Oculus). Hipótese ainda sem teste impresso.
@@ -22,12 +21,10 @@ RECEITAS = {
     "misto": dict(vibrance=0.40, curva=0.70, calor_m=0.20, calor_y=0.12, preto_frio=0.0),
     "misto_preto": dict(vibrance=0.40, curva=0.70, calor_m=0.20, calor_y=0.12, preto_frio=1.0),
     "misto_preto_escuro": dict(vibrance=0.40, curva=0.70, calor_m=0.20, calor_y=0.12, preto_frio=1.0, escuro_frio=0.25),
-    "misto_preto_mate": dict(vibrance=0.40, curva=0.70, calor_m=0.20, calor_y=0.12, preto_frio=1.0, preto_mate=1.0),
 }
 RECEITA_PADRAO = "misto"
 NOMES = {"referencia": "Referência (como antes)", "misto": "Misto por tom (slots 6 + 8)", "misto_preto": "Misto por tom + preto nas cores frias",
-         "misto_preto_escuro": "Misto + preto frio + escurecer cores frias (teste)",
-         "misto_preto_mate": "Misto + preto frio + preto leve nos verdes/azuis claros (mate, teste)"}
+         "misto_preto_escuro": "Misto + preto frio + escurecer cores frias (teste)"}
 TAC = 260                  # limite de tinta total (%)
 GCR_EXP = 1.6              # K = k0**GCR_EXP (k0 = 1 - max(R,G,B))
 LUZ_INI, LUZ_FIM = 0.55, 0.80          # curva só nas luzes: peso sobe de 0 a 1 entre esses lumas

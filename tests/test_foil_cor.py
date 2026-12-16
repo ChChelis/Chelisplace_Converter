@@ -80,10 +80,6 @@ class TestPretoMate(unittest.TestCase):
         self.assertEqual(mate[1], base[1])
         self.assertEqual(mate[2], base[2])
 
-    def test_receita_mate_esta_na_lista_do_site(self):
-        self.assertIn("misto_preto_mate", foil_cor.RECEITAS)
-        self.assertEqual(foil_cor.RECEITAS["misto_preto_mate"]["preto_mate"], 1.0)
-
 
 class TestPdfCmyk(unittest.TestCase):
     def test_pdf_cmyk_tem_o_tamanho_e_o_conteudo_certos(self):
@@ -126,17 +122,6 @@ class TestMontagemFoil(unittest.TestCase):
         self.assertEqual([p.name for p in antigo], ["001_Cli.pdf"])
         novo = montagem.montar_pedido(self.imgs, self.d / "b", "Cli", formato="A4", receita_foil="misto")
         self.assertEqual([p.name for p in novo], ["001_Cli_CMYK.pdf"])
-
-    def test_a4_com_receita_mate_gera_cmyk_com_mais_k_que_a_receita_2(self):
-        ks = {}
-        for rec in ("misto_preto", "misto_preto_mate"):
-            for i in range(8):
-                Image.new("RGB", (816, 1110), (110, 200, 160)).save(self.d / f"{i:02d}.png")
-            pdfs = montagem.montar_pedido(self.imgs, self.d / rec, "Cli", formato="A4", receita_foil=rec)
-            d = pdfs[0].read_bytes()
-            self.assertEqual(pdfs[0].name, "001_Cli_CMYK.pdf")
-            ks[rec] = len(d)
-        self.assertNotEqual(ks["misto_preto"], ks["misto_preto_mate"])
 
     def test_a3_nunca_usa_receita(self):
         pdfs = montagem.montar_pedido(self.imgs, self.d / "c", "Cli", formato="A3", receita_foil="misto")
