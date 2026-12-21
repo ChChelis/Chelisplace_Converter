@@ -47,7 +47,7 @@ class TestFormatos(unittest.TestCase):
 
     def test_niveis_de_aviso_crescem_com_a_margem(self):
         a4 = F.FORMATOS["A4"]
-        niveis = [F.grade(a4, (m,) * 4)["nivel"] for m in (0, 10, 11, 13, 15)]
+        niveis = [F.grade(a4, (m,) * 4)["nivel"] for m in (0, 10, 11, 12, 15)]
         self.assertEqual(niveis, ["completa", "completa", "reduzida", "baixa", "invalida"])
         self.assertTrue(F.grade(a4, (11,) * 4)["avisos"])
         self.assertFalse(F.grade(a4, (10,) * 4)["avisos"])
@@ -60,6 +60,19 @@ class TestFormatos(unittest.TestCase):
                     ra, rb = sl[a]["recorte"], sl[b]["recorte"]
                     ox = min(ra[2], rb[2]) - max(ra[0], rb[0]); oy = min(ra[3], rb[3]) - max(ra[1], rb[1])
                     self.assertFalse(ox > 1e-6 and oy > 1e-6, (m, a, b))
+
+    def test_faca_do_foil_a4_e_maior_e_a_do_a3_nao_muda(self):
+        """Pedido do Chelis (20/12/2026): faca do foil +0,5 mm em cada lateral e +1 mm em cima e embaixo."""
+        self.assertEqual(F.FORMATOS["A3"].corte, (F.CORTE[1], F.CORTE[0]))
+        w, h = F.FORMATOS["A4"].corte
+        self.assertAlmostEqual(F.px_para_mm(w - F.CORTE[0]), 1.0)
+        self.assertAlmostEqual(F.px_para_mm(h - F.CORTE[1]), 2.0)
+        g = F.grade(F.FORMATOS["A4"])
+        self.assertEqual(g["nivel"], "completa")
+        for s in g["slots"]:  # a faca maior continua dentro da imagem do slot (sangria ainda passa de 1 mm)
+            x, y = s["pos"]; x0, y0, x1, y1 = s["corte"]
+            self.assertGreater(x0 - x, F.MM_PX); self.assertGreater(y0 - y, F.MM_PX)
+            self.assertGreater(x + 816 - x1, F.MM_PX); self.assertGreater(y + 1110 - y1, F.MM_PX)
 
     def test_margens_por_lado(self):
         g = F.grade(F.FORMATOS["A4"], (1, 1, 5, 0))
