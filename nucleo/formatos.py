@@ -51,9 +51,9 @@ class Formato:
 FORMATOS = {
     "A3": Formato("A3", (3508, 4961), 3, 6, (1111, 828.6), texto_lateral=True),
     # A4 paisagem: 8 cartas em pé (4x2), como o PSD antigo; sem texto lateral. Margem padrão 10 mm (limite da sangria completa ≈ 10,3 mm).
-    # Faca do foil maior que a do A3 (pedido do Chelis, 20/12/2026): +0,5 mm em cada lateral (+1 mm na largura) e +1 mm em cima e
-    # embaixo (+2 mm na altura), para o corte pegar o foil que descasca na limpeza. A imagem e o A3 não mudam.
-    "A4": Formato("A4", (3508, 2480), 4, 2, (828.6, 1111), girar=0, centralizar=True, margem_mm=(10, 10, 10, 10), corte_extra_mm=(1, 2)),
+    # Faca do foil maior que a do A3 (pedido do Chelis, 20/12/2026): +1 mm na largura (0,5 mm em cada lateral) e +1 mm na altura
+    # (0,5 mm em cima e embaixo), para o corte pegar o foil que descasca na limpeza. A imagem e o A3 não mudam.
+    "A4": Formato("A4", (3508, 2480), 4, 2, (828.6, 1111), girar=0, centralizar=True, margem_mm=(10, 10, 10, 10), corte_extra_mm=(1, 1)),
 }
 
 
