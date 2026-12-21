@@ -466,6 +466,28 @@ class TestImagemMontagem(Base):
         ordem = checagem.ordem_pares(x, nomes)
         self.assertEqual([checagem.id_do_arquivo(n) for n in ordem], ["f1" * 12, "v1" * 12, "f2" * 12, "v2" * 12])
 
+    def test_par_com_varias_copias_usa_um_arquivo_por_copia_e_nao_passa_de_36(self):
+        # pedido real: Fable x3 (frente) + Kiki-Jiki x3 (verso) = 3 pares; 1 par original em pares/ e 2 copias de cada soltas na raiz
+        F, K, O = "F" * 24, "K" * 24, "O" * 24
+        x = xml_mpc.Pedido(frentes=[xml_mpc.Carta(F, [0, 1, 2]), xml_mpc.Carta(O, [3])], versos=[xml_mpc.Carta(K, [0, 1, 2])])
+        raiz = [Path(f"raiz/Fable (copia {n}) (dup) ({F}).png") for n in (1, 2)] + [Path(f"raiz/Kiki (copia {n}) (dup) ({K}).png") for n in (1, 2)] + [Path(f"raiz/Outra ({O}).png")]
+        pares = [Path(f"pares/Fable ({F}).png"), Path(f"pares/Kiki ({K}).png")]
+        ordem, resto = checagem.organizar_pares(x, raiz, pares)
+        self.assertEqual([checagem.id_do_arquivo(p) for p in ordem], [F, K] * 3)           # 3 pares, frente seguida do verso
+        self.assertEqual(len(set(ordem)), 6)                                               # seis arquivos diferentes, nenhum repetido
+        self.assertEqual(ordem[:2], pares)                                                 # o original primeiro
+        self.assertEqual(resto, [Path(f"raiz/Outra ({O}).png")])                           # as copias deixaram a raiz
+        self.assertEqual(len(ordem) + len(resto), 7)                                       # nada some nem aparece a mais: 7 arquivos, 7 slots
+        pag = montagem.planejar(resto, ordem)
+        self.assertEqual(sum(1 for pg in pag for s in pg if s), 7)
+
+    def test_par_sem_copias_suficientes_nao_inventa_slots(self):
+        F, K = "F" * 24, "K" * 24
+        x = xml_mpc.Pedido(frentes=[xml_mpc.Carta(F, [0, 1])], versos=[xml_mpc.Carta(K, [0, 1])])
+        ordem, resto = checagem.organizar_pares(x, [], [Path(f"pares/F ({F}).png"), Path(f"pares/K ({K}).png")])
+        self.assertEqual(len(ordem), 2)   # so ha um arquivo de cada: um par, nao dois
+        self.assertEqual(resto, [])
+
     def test_posicoes(self):
         self.assertEqual(montagem.posicao(0), (0, 0))
         self.assertEqual(montagem.posicao(17), (2222, 4143))

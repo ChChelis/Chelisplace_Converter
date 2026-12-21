@@ -42,7 +42,7 @@ def checar(pasta, xml_path, faltantes_path=None, ignorar=None):
         excesso=[[nome(i), n] for i, n in r.excesso.items()],
         fora_da_lista=r.fora_da_lista, sem_id=r.sem_id, verso_padrao=r.verso_padrao,
         duplicar=duplicar,
-        pares=[[r.existentes[f][0], r.existentes[v][0]] for f, v in r.pares
+        pares=[[r.existentes[f][0], r.existentes[v][0]] for f, v in dict.fromkeys(r.pares)
                if f in r.existentes and v in r.existentes],
         pares_incompletos=[[nome(f), nome(v), f, v] for f, v in r.pares
                            if f not in r.existentes or v not in r.existentes],
@@ -82,13 +82,11 @@ def info_formato(formato, margens_mm=None):
 def montar(pasta_raiz, pasta_pares, pasta_saida, cliente, xml_path=None, pasta_extras=None, formato="A3", margens_mm=None, receita_foil=None, sem_niveis=False):
     """Monta os PDFs; devolve os caminhos. Pares vão para os últimos slots, na ordem do XML se ele vier."""
     lista = lambda p: sorted(x for x in Path(p).iterdir() if x.suffix.lower() == ".png") if Path(p).exists() else []
-    pares = lista(pasta_pares)
+    raiz, pares = lista(pasta_raiz), lista(pasta_pares)
     if xml_path and pares:
-        por_nome = {p.name: p for p in pares}
-        ordem = checagem.ordem_pares(xml_mpc.ler(xml_path), list(por_nome))
-        pares = [por_nome[n] for n in ordem] + [p for p in pares if p.name not in ordem]
+        pares, raiz = checagem.organizar_pares(xml_mpc.ler(xml_path), raiz, pares)   # cada cópia de um par usa o seu arquivo (as da raiz vêm para junto do par)
     extras = lista(pasta_extras) if pasta_extras else []  # a página numera os nomes para fixar a ordem
-    pdfs = montagem.montar_pedido(lista(pasta_raiz), pasta_saida, cliente, pares=pares, extras=extras, formato=formato, margens_mm=margens_mm, receita_foil=receita_foil, **({"niveis": None} if sem_niveis else {}))
+    pdfs = montagem.montar_pedido(raiz, pasta_saida, cliente, pares=pares, extras=extras, formato=formato, margens_mm=margens_mm, receita_foil=receita_foil, **({"niveis": None} if sem_niveis else {}))
     return json.dumps([str(p) for p in pdfs])
 
 

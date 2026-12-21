@@ -163,14 +163,34 @@ def xml_dos_faltantes(pedido, resultado, caminho):
     return novo
 
 
-def ordem_pares(pedido, nomes):
-    """Arquivos dos pares na ordem do XML (slot): cada frente seguida do seu verso."""
+def organizar_pares(pedido, raiz, em_pares):
+    """Pares na ordem do XML, cada frente seguida do seu verso; devolve (pares_ordenados, raiz_sem_os_usados).
+
+    Um par com várias cópias (Fable x3) usa um arquivo DIFERENTE por cópia: primeiro os que já estão em pares/, depois as cópias
+    criadas na conferência que ficaram soltas na raiz (elas saem da raiz e vão para o fim, junto do seu par). Antes, o mesmo arquivo
+    de pares/ era repetido uma vez por slot e as cópias da raiz entravam de novo: o pedido saía com slots a mais (40 em vez de 36).
+    Par sem arquivo para uma das faces fica onde está. Entrada e saída são caminhos (ou nomes): a identidade é o próprio item.
+    """
+    chave = lambda p: (len(Path(p).name), Path(p).name)   # a original (nome mais curto) antes das cópias
     por_id = {}
-    for n in nomes:
-        i = id_do_arquivo(n)
-        if i:
-            por_id.setdefault(i, n)
-    saida = []
-    for f, v in sorted(pares(pedido), key=lambda par: min(c.slots[0] for c in pedido.frentes if c.id == par[0])):
-        saida += [por_id[i] for i in (f, v) if i in por_id]
-    return saida
+    for origem in (em_pares, raiz):
+        for p in sorted(origem, key=chave):
+            i = id_do_arquivo(p)
+            if i:
+                por_id.setdefault(i, []).append(p)
+    primeiro = {}
+    for c in pedido.frentes:
+        primeiro[c.id] = min(primeiro.get(c.id, 10**9), c.slots[0])
+    prox, usados = {}, []
+    for f, v in sorted(pares(pedido), key=lambda par: primeiro.get(par[0], 0)):
+        nf, nv = prox.get(f, 0), prox.get(v, 0)
+        if nf < len(por_id.get(f, [])) and nv < len(por_id.get(v, [])):
+            usados += [por_id[f][nf], por_id[v][nv]]
+            prox[f], prox[v] = nf + 1, nv + 1
+    fora = set(usados)
+    return usados + [p for p in em_pares if p not in fora], [p for p in raiz if p not in fora]
+
+
+def ordem_pares(pedido, nomes):
+    """Arquivos dos pares na ordem do XML (slot): cada frente seguida do seu verso, um arquivo por cópia."""
+    return organizar_pares(pedido, [], nomes)[0]
