@@ -215,13 +215,13 @@ test("mensagem interna: sem valor cobrado, com valor de colagem (páginas x 18 x
 });
 
 test("mensagem ao cliente nunca traz valores nem dados internos; aviso do grupo não traz telefone", () => {
-  const { desc } = montarCard({ cliente: "Rodrigo Grupo", telefone: "+55 31 8825-0936", slots: 956, paginas: 54, valor: 1260, pastaUrl: "https://drive.google.com/x" });
+  const { desc } = montarCard({ cliente: "Rodrigo Grupo", telefone: "+55 31 8888-0000", slots: 956, paginas: 54, valor: 1260, pastaUrl: "https://drive.google.com/x" });
   for (const para of ["Gráfica", "Retirada", "Pronto para entrega"]) {
     const m = avisoMovimento({ cardNome: "x", de: "A", para, card: { name: "Rodrigo Grupo · 956 slots", desc }, previsao: "Prazo máximo de colagem: 25/11/2026 22:00" });
     const cli = decodeURIComponent(m.botoes[0][0].url);
-    assert.match(cli, /^https:\/\/wa\.me\/553188250936\?text=/);
+    assert.match(cli, /^https:\/\/wa\.me\/553188880000\?text=/);
     assert.doesNotMatch(cli.split("?text=")[1], /R\$|\d{3,}|valor|colagem|Pix|previs|prazo|slots/i);
-    assert.doesNotMatch(m.texto, /\+55|8825/); // o grupo não vê o telefone
+    assert.doesNotMatch(m.texto, /\+55|8888/); // o grupo não vê o telefone
   }
 });
 
@@ -236,7 +236,7 @@ test("paraTelegram não italiciza underscores de links nem asteriscos soltos", (
   assert.equal(paraTelegram("2 * 3 = 6 e snake_case_nome"), "2 * 3 = 6 e snake_case_nome");
 });
 test("mensagem completa do grupo usa só *negrito* e _itálico_ do WhatsApp, sem emojis e com o card em texto puro", () => {
-  const { desc } = montarCard({ cliente: "Rodrigo Grupo", telefone: "+55 31 8825-0936", slots: 956, paginas: 54, valor: 1260, pastaUrl: "https://drive.google.com/drive/folders/1AbC_dEf", alteracoes: ["Troca de arte X"] });
+  const { desc } = montarCard({ cliente: "Rodrigo Grupo", telefone: "+55 31 8888-0000", slots: 956, paginas: 54, valor: 1260, pastaUrl: "https://drive.google.com/drive/folders/1AbC_dEf", alteracoes: ["Troca de arte X"] });
   assert.doesNotMatch(desc, /[*]|(^|\s)_/); // a descrição do card (Markdown do Trello) não recebe formatação do WhatsApp
   const m = avisoMovimento({ cardNome: "x", de: "Montagem", para: "Gráfica", card: { name: "Rodrigo Grupo · 956 slots", desc }, previsao: "Previsão de retirada da gráfica: 23/11/2026 17:00" });
   assert.equal(m.texto, [

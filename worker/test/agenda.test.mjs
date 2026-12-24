@@ -16,7 +16,7 @@ test("id do evento só tem letras a-v e dígitos (regra do Google)", () => {
   assert.match(id, /^[a-v0-9]{5,1024}$/);
   assert.equal(id, "trello6afe2b3e71d4339cd994b7bc");
 });
-const cardRodrigo = { id: "6afe2b3e71d4339cd994b7bc", name: "Rodrigo Grupo · 956 slots", desc: "Cliente: Rodrigo Grupo\nTelefone: +55 31 8825-0936\nSlots: 956\nPáginas: 54\nValor cobrado: R$ 1260,00\nPrevisão de retirada da gráfica: 23/11/2026 17:00" };
+const cardRodrigo = { id: "6afe2b3e71d4339cd994b7bc", name: "Rodrigo Grupo · 956 slots", desc: "Cliente: Rodrigo Grupo\nTelefone: +55 31 8888-0000\nSlots: 956\nPáginas: 54\nValor cobrado: R$ 1260,00\nPrevisão de retirada da gráfica: 23/11/2026 17:00" };
 test("montarEventos: viagem às 10h, aviso da véspera (17h do dia útil anterior) e aviso da manhã (8h), sem telefone nem valores", () => {
   const evs = montarEventos({ card: cardRodrigo, inicioMs: br("2026-11-23T10:00:00"), trelloUrl: "https://trello.com/c/abc", agoraMs: br("2026-11-18T22:00:00") });
   assert.equal(evs.length, 3);
@@ -31,7 +31,7 @@ test("montarEventos: viagem às 10h, aviso da véspera (17h do dia útil anterio
   assert.deepEqual(evs.map((e) => e.id), idsDoCard(cardRodrigo.id));
   for (const e of evs) { assert.match(e.id, /^[a-v0-9]{5,1024}$/); assert.deepEqual(e.reminders, { useDefault: false, overrides: [{ method: "popup", minutes: 0 }] }); }
   assert.match(viagem.description, /Páginas: 54/); assert.match(viagem.description, /https:\/\/trello\.com\/c\/abc/);
-  assert.doesNotMatch(JSON.stringify(evs), /8825|1260|Valor/);
+  assert.doesNotMatch(JSON.stringify(evs), /8888|1260|Valor/);
 });
 test("montarEventos não cria avisos que já passaram", () => {
   const evs = montarEventos({ card: cardRodrigo, inicioMs: br("2026-11-23T10:00:00"), agoraMs: br("2026-11-23T09:00:00") });
