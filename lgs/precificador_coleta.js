@@ -96,9 +96,10 @@ async function coletaPrecos(SITE, ESPERA) {
       const doc = f.contentDocument, folhas = [...doc.querySelectorAll("main *")].filter((e) => !e.children.length), antes = texto();
       if (!antes.includes("#" + c[1])) return null;
       folhas.filter((e) => /^Exibir mais Filtros$/i.test(e.textContent.trim()) && e.offsetParent).forEach(clicar);
-      const i = folhas.findIndex((e) => /^Vendas nos Últimos/i.test(e.textContent.trim())), pre = lerCartaTexto(antes);
-      if (pre.r || i >= 0) {
-        clicar(folhas.slice(Math.max(i, 0)).find((e) => /^Ver Mais$/i.test(e.textContent.trim())));
+      // o título tem um ícone dentro, então pega o elemento mais interno que começa com o texto e o primeiro "Ver Mais" depois dele
+      const tit2 = [...doc.querySelectorAll("main *")].filter((e) => /^Vendas nos Últimos/i.test(e.textContent.trim())).pop();
+      if (tit2) {
+        clicar(folhas.find((e) => /^Ver Mais$/i.test(e.textContent.trim()) && tit2.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING));
         for (let n = 0; n < 16 && !lerCartaTexto(antes, texto()).temTabela; n++) await dormir(500);
         await dormir(500);
       } else await dormir(500);
