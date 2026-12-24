@@ -1,0 +1,30 @@
+# Precificador de Lorcana (`lgs/`, endereço `lgstools.chelisplace.com/precificador`)
+
+Sugere preço carta a carta para o estoque da loja virtual. Sem servidor: arquivos, leituras e preços ficam no `localStorage` (`precificador_v1`) do navegador. Arquivos de estoque e a base não vão para o repositório (público).
+
+## Fluxo
+1. Subir os CSV de importação da Loja Virtual (sem preço) e o `base_precificador.json` (decks do meta por nome normalizado: `[nº de listas, máx. por deck, % das partidas]`; menor preço em centavos por `edição|número|idioma|foil`).
+2. **Abrir a Liga com o lote** leva a lista no fragmento `#lote=` (gzip + base64url). Se o fragmento se perder, o favorito pede para colar o lote.
+3. O favorito **Ler preços na Liga** (`coletaPrecos`) abre uma carta por vez num quadro da própria Liga, a cada 24 s, e devolve em `#l=`. O progresso fica no `localStorage` da Liga (`precificador_lote`).
+4. Aceitar ou trocar o preço e baixar o mesmo CSV com a coluna Preço preenchida (o resto sai igual, byte a byte).
+
+## Limites decididos
+- Só lê o que a Liga mostra em texto. Preço e quantidade de cada loja são desenhados fora do texto: não decifrar. A pessoa digita "Preço em que a concorrência tem estoque de verdade".
+- Bloqueio (HTTP 4xx) para na hora. Verificação de segurança: só espera até 40 s, nunca clica. Ritmo fixo.
+- Preço da carta só aparece depois que a página roda: `fetch` do HTML não serve.
+
+## Mensagens de erro do favorito
+| Código | Causa | Precisa de conserto? |
+|---|---|---|
+| PREC-01 | A Liga pediu verificação | Não |
+| PREC-02 | A Liga recusou o acesso | Só se repetir no dia seguinte |
+| PREC-03 | A página não abriu em 40 s | Não |
+| PREC-04 | A carta abriu sem os preços onde ficavam | Sim: seletores em `lerCartaTexto` |
+| PREC-05 | Três cartas seguidas não achadas | Sim: endereço da carta em `lerUma` |
+| PREC-06 | Vendas existem, mas a tabela não abriu | Sim: clique em "Ver Mais" em `lerUma` |
+| PREC-99 | Outro | Sim |
+
+## Conta (`sugerir`, em `lgs/precificador.js`)
+Média entre o preço do meio das vendas da mesma versão e a concorrência + frete por carta (metade se há anúncio em Minas); depois as porcentagens de meta, estoque, pouca oferta e tendência; arredonda para ,49 ou ,99. O dólar só avisa. Porcentagens são palpites iniciais, editáveis na página.
+
+Testes: `node --test lgs/test/precificador.test.mjs`.

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Precificador de cartas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23f2b84b%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+[hidden]{display:none!important}
+#arte{position:fixed;inset:-10%;background:center/cover;filter:blur(70px) saturate(1.3);opacity:.26;z-index:0;pointer-events:none}
+header,main{max-width:1240px}
+input,select{max-width:100%}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+a.marcador{display:inline-block;padding:8px 14px;border:1px dashed var(--acento);border-radius:10px;font-weight:600;cursor:grab}
+.abas{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;align-items:center}
+.abas button{padding:7px 14px;border:1px solid var(--linha);border-radius:99px;background:var(--cartao);color:var(--suave);font:inherit;cursor:pointer}
+.abas button[aria-pressed=true]{background:var(--acento);color:var(--acento-fg);border-color:var(--acento)}
+.abas input{margin-left:auto}
+.tela{display:grid;grid-template-columns:270px minmax(0,1fr) 320px;gap:26px;align-items:start}
+.tela img{width:100%;aspect-ratio:.716;object-fit:cover;border-radius:14px;display:block;background:var(--cartao2);box-shadow:0 30px 60px -20px #000}
+.tela h2{font-size:1.9rem;line-height:1.08;margin:0 0 4px}
+.vend{display:flex;gap:4px;align-items:flex-end;height:78px;margin:12px 0 4px}
+.vend i{flex:1;min-width:0;background:var(--acento);border-radius:3px 3px 0 0;position:relative;min-height:2px}
+.vend i::before{content:attr(data-v);position:absolute;bottom:100%;left:0;right:0;text-align:center;font:normal 12px var(--mono);color:var(--suave);white-space:nowrap}
+.fat{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--linha);cursor:pointer;margin:0;font-size:1rem;color:var(--texto)}
+.fat input{appearance:none;width:38px;height:22px;padding:0;border:0;border-radius:99px;background:var(--linha);position:relative;cursor:pointer}
+.fat input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--suave)}
+.fat input:checked{background:var(--acento)}.fat input:checked::after{left:19px;background:var(--acento-fg)}
+.fat>span:last-child{font:500 14px var(--mono);white-space:nowrap}
+.fat.off>span,.fat.sem>span{opacity:.6}
+header{margin-bottom:14px}
+.bot{background:var(--cartao);border:1px solid var(--acento);border-radius:16px;padding:16px}
+.preco{font-size:3.2rem;font-weight:800;line-height:1.1;color:var(--acento)}
+.bot button.acao{margin:10px 0 0}.bot .larga{width:100%}
+.par{display:flex;gap:8px}.par>*{flex:1;min-width:0}.par input{margin-top:10px}
+.rolagem{max-height:460px;overflow:auto}
+@media(max-width:1020px){.tela{grid-template-columns:190px minmax(0,1fr)}.bot{grid-column:1/-1}}
+@media(max-width:620px){.tela{grid-template-columns:minmax(0,1fr)}.fat>span:last-child{white-space:normal;text-align:right}.tela>.foto{max-width:180px}section{padding:14px}.abas input{margin:0;width:100%}}
+</style>
+</head>
+<body>
+<div id="arte"></div>
+<header><h1>Chelisplace · Precificador de Lorcana</h1><span class="atalhos"><a href="/">LGS Tools</a></span></header>
+<main>
+<section>
+  <h2>1. Arquivos</h2>
+  <p class="suave">Escolha juntos os arquivos de importação sem preço e o <b>base_precificador.json</b> (decks do meta e menor preço). Tudo fica só neste navegador.</p>
+  <input id="arquivos" type="file" multiple accept=".csv,.json" aria-label="Escolher arquivos">
+  <div id="carregados" class="suave" style="margin-top:10px"></div>
+  <div id="erro" class="alerta" role="alert"></div>
+  <div id="aviso" class="ok" role="status"></div>
+</section>
+<section id="s-liga" hidden>
+  <h2>2. Ler preços na Liga</h2>
+  <ol>
+    <li>Só na primeira vez: arraste <a class="marcador" id="marcador" href="#">Ler preços na Liga</a> para a barra de favoritos.</li>
+    <li>Escolha o tamanho do lote e abra a Liga. Se ela pedir verificação, espere passar.</li>
+    <li>Na aba da Liga, clique no favorito e deixe a aba visível. No fim, clique em Levar ao precificador.</li>
+  </ol>
+  <div class="barra"><div id="l-barra"></div></div>
+  <p id="l-estado" class="suave"></p>
+  <label for="l-tam">Cartas neste lote</label>
+  <select id="l-tam"><option value="10">10 (teste, 4 min)</option><option value="60" selected>60 (24 min)</option><option value="120">120 (48 min)</option><option value="9999">Todas as que faltam</option></select>
+  <button class="acao" id="l-abrir">Abrir a Liga com o lote</button>
+  <button class="acao sec" id="l-copiar">Copiar lote</button>
+  <label><input type="checkbox" id="l-reler"> Reler também as cartas lidas há mais de 7 dias</label>
+</section>
+<section id="s-prec" hidden>
+  <h2>3. Precificar</h2>
+  <div class="abas" id="abas"></div>
+  <div id="vazio" class="suave" hidden></div>
+  <div class="tela" id="tela" hidden>
+    <div class="foto"><img id="c-img" alt=""><p class="suave" id="c-est"></p></div>
+    <div><h2 id="c-nome"></h2><div class="suave" id="c-sub"></div>
+      <div class="vend" id="c-vend"></div><div class="suave" id="c-vendt"></div>
+      <div id="c-fat"></div></div>
+    <aside class="bot">
+      <div class="suave">O bot sugere</div><div class="preco" id="c-preco"></div><div class="suave" id="c-conta"></div>
+      <div id="c-avisos"></div>
+      <label for="c-conc">Preço em que a concorrência tem estoque de verdade</label><input id="c-conc" inputmode="decimal" class="larga" autocomplete="off">
+      <button class="acao larga" id="c-ok">Aceitar (Enter)</button>
+      <div class="par"><input id="c-meu" inputmode="decimal" placeholder="Outro preço" aria-label="Outro preço" autocomplete="off"><button class="acao sec" id="c-usar">Usar</button></div>
+      <div class="par"><button class="acao sec" id="c-ant">Anterior</button><button class="acao sec" id="c-prox">Próxima</button></div>
+      <button class="acao sec larga" id="c-liga">Abrir na Liga</button>
+      <p id="c-salvo" class="ok" role="status"></p>
+    </aside>
+  </div>
+  <div id="bulk" hidden>
+    <p class="suave">Menor preço na Liga abaixo de R$ 2,00 e fora das listas do meta. Todas recebem o mesmo preço. Desmarque as que você quer ver uma a uma.</p>
+    <input id="b-preco" inputmode="decimal" value="1,99" aria-label="Preço único"> <button class="acao" id="b-ok"></button>
+    <div class="rolagem"><table><thead><tr><th></th><th>Carta</th><th>Versão</th><th class="n">Qtd</th><th class="n">Menor</th><th class="n">Preço</th></tr></thead><tbody id="b-lista"></tbody></table></div>
+  </div>
+</section>
+<section id="s-baixar" hidden>
+  <h2>4. Baixar com preço</h2>
+  <p id="d-estado"></p>
+  <p class="aviso">Antes de subir tudo, importe um arquivo com poucas cartas e confira o preço na loja: o formato do preço ainda não foi testado lá.</p>
+  <label for="d-dec">Formato do preço no arquivo</label><select id="d-dec"><option value=",">3,49</option><option value=".">3.49</option></select>
+  <button class="acao" id="d-baixar">Baixar arquivos com preço</button>
+  <button class="acao sec" id="d-backup">Baixar cópia do trabalho</button>
+</section>
+<details class="conf" id="s-cfg" hidden><summary>Ajustar a conta do bot</summary><div id="cfg" class="linha"></div></details>
+</main>
+<script src="precificador.js"></script>
+<script src="precificador_coleta.js"></script>
+<script src="precificador_pag.js"></script>
+</body>
+</html>

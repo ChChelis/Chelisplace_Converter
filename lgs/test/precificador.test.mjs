@@ -1,0 +1,117 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const req = createRequire(import.meta.url), P = req("../precificador.js"), { lerCartaTexto } = req("../precificador_coleta.js");
+
+// Texto como a Liga mostra (visto em 24/12/2026), com números de exemplo.
+const ANTES = `Carta Teste
+Detalhes da Carta
+Ver Mais
+Raridade
+Uncommon (LOR11)
+Preço Médio de Venda no Marketplace
+Ver Mais
+N
+Normal
+R$ 1,75
+R$ 4,00
+R$ 1.010,80
+F
+Foil
+R$ 10,00
+R$ 21,21
+R$ 31,50
+Vendas nos Últimos 3 meses
+Ver Mais
+Mais de 250 unidades
+R$ 0,90
+R$ 4,83
+R$ 16,51
+Comprar no Marketplace
+Lista de Compra (Buylist)
+Filtros
+Lojas
+56
+Quantidade
+4 ou mais unidades
+19
+3 ou mais unidades
+21
+Extras
+Normal / Sem Extras
+38
+Foil
+18
+Qualidades
+?
+Praticamente Nova (NM)
+53
+Estado (UF)
+Mato Grosso
+2
+Minas Gerais
+1
+São Paulo
+40
+Média de Avaliações
+?
+5
+56
+Lojas Vendendo
+R$
+
+NM`;
+const TAB = "Últimas Vendas\nExtras:\nTodos\nFoil\nPeríodo:\n12 meses\nDATA\tI\tCOND.\tQ\tPREÇO\n24/12/2026\tEN\tNM\t4\tR$ 4,50\n23/12/2026\tEN\tNM\t1\tR$ 2,90\n22/12/2026\tEN\tNM - Foil\t4\tR$ 13,00\n21/12/2026\tJP\tSP\t1\tR$ 3,90\nVer Mais\nComprar no Marketplace";
+const DEPOIS = ANTES.replace(/Vendas nos Últimos[\s\S]*?Comprar no Marketplace/, TAB);
+
+test("lê o texto da carta: preços, vendas com foil, estados e extras", () => {
+  const x = lerCartaTexto(ANTES, DEPOIS);
+  assert.deepEqual(x.p, { Normal: [175, 400, 101080], Foil: [1000, 2121, 3150] });
+  assert.deepEqual(x.r, [250, 90, 483, 1651]);
+  assert.deepEqual(x.v, [["24/12/2026", "EN", "NM", 0, 4, 450], ["23/12/2026", "EN", "NM", 0, 1, 290], ["22/12/2026", "EN", "NM", 1, 4, 1300], ["21/12/2026", "JP", "SP", 0, 1, 390]]);
+  assert.deepEqual(x.uf, { "Mato Grosso": 2, "Minas Gerais": 1, "São Paulo": 40 });
+  assert.deepEqual(x.ex, { "Normal / Sem Extras": 38, Foil: 18 });
+  assert.equal(x.q4, 19);
+  assert.ok(x.temPreco && x.temTabela);
+  assert.ok(!lerCartaTexto("Itens encontrados").temPreco);
+});
+
+const CAB = '\uFEFF,,,,,,,,,,,,,,,,,,,,\n,,,,"- Aviso com ""aspas""\ne quebra, de linha",,,,,,,,,,,,,,,,\nTipo,"Edição ID","Edição Sigla","Carta ID",Número,Edição,Raridade,Cor,"Nome da Carta PT","Nome da Carta EN","Idioma\n(EN)",Qualidade,"Quantidade Existente","Quantidade Para Somar/Subtrair",Preço,"Foil\n(0 ou 1)",Promo,Alterada,Assinada,Misprint,Oversize\n';
+const L1 = "9,17,LOR11,1,25,Winterspell,Uncommon,Sem Cor,,Angel - Siren Singer,EN,NM,,9,,,,,,,\n", L2 = '9,17,LOR11,2,26,Winterspell,Rare,Sem Cor,,"Belle, a Leitora",JP,NM,,1,,1,,,,,\n';
+test("grava só o preço e devolve o resto igual, byte a byte", () => {
+  const a = P.abrir("x.csv", CAB + L1 + L2);
+  assert.equal(a.linhas.length, 2);
+  assert.equal(a.linhas[1].nome, "Belle, a Leitora");
+  assert.ok(a.linhas[1].foil && !a.linhas[0].foil);
+  assert.equal(P.gravar(a, {}), CAB + L1 + L2);
+  assert.equal(P.gravar(a, { [a.linhas[0].chave]: 349 }), CAB + L1.replace(",9,,", ',9,"3,49",') + L2);
+  assert.equal(P.gravar(a, { [a.linhas[1].chave]: 123450 }, "."), CAB + L1 + L2.replace(",1,,1,", ",1,1234.50,1,"));
+  const b = P.abrir("y.csv", P.gravar(a, { [a.linhas[0].chave]: 349 }));
+  assert.equal(b.linhas[0].preco, 349);
+  assert.equal(b.linhas[0].chave, a.linhas[0].chave);
+  assert.equal(P.gravar(P.abrir("z", (CAB + L1).replace(/\n/g, "\r\n")), {}), (CAB + L1).replace(/\n/g, "\r\n"));
+  assert.throws(() => P.abrir("z.csv", "a,b\n1,2\n"), /modelo de importação/);
+});
+
+const linha = { ed: "LOR11", num: "25", idioma: "EN", foil: false, qtd: 9 };
+const leitura = { p: { Normal: [175, 400, 1080] }, ex: { "Normal / Sem Extras": 38 }, uf: { "Minas Gerais": 1 }, r: null, q4: 0,
+  v: [["24/12/2026", "EN", "NM", 0, 4, 450], ["24/12/2026", "EN", "NM", 0, 1, 450], ["23/12/2026", "EN", "NM", 0, 1, 290], ["22/12/2026", "EN", "NM", 0, 4, 390], ["22/12/2026", "EN", "NM", 0, 1, 90], ["21/12/2026", "EN", "NM", 0, 4, 390], ["20/12/2026", "EN", "NM", 0, 4, 290]] };
+test("sugestão: conta conferida à mão e fatores que desligam", () => {
+  const o = { leitura, decks: [5, 4, 20.5], usd: 0.48 };
+  // âncoras 390 e 175+33; média 299; meta +10, estoque −5, tendência +5 (3 últimas no meio de 450, 3 primeiras em 290) = +10% -> 328,9 -> 349
+  const s = P.sugerir(linha, o);
+  assert.equal(s.bruto, 329); assert.equal(s.preco, 349); assert.ok(s.olhar); assert.equal(s.confianca, "média");
+  assert.equal(P.sugerir(linha, { ...o, off: { conc: 1, frete: 1, meta: 1, estoque: 1 } }).preco, 399);
+  assert.equal(P.sugerir(linha, { ...o, off: { vendas: 1, conc: 1 } }).preco, null);
+  const d = P.sugerir(linha, { ...o, conc: 350 });
+  assert.ok(!d.olhar); assert.equal(d.confianca, "alta");
+  assert.equal(P.sugerir({ ...linha, foil: true }, { menor: 0 }).preco, null);
+  assert.equal(P.sugerir(linha, { menor: 250 }).confianca, "baixa");
+});
+test("dinheiro e entrada não confiável", () => {
+  assert.deepEqual(["1,99", "R$ 1.234,50", "3.5", "0", "abc", "-1", ""].map(P.centavos), [199, 123450, 350, null, null, null, null]);
+  assert.deepEqual([30, 120, 225, 358, 1000].map(P.arredondar), [49, 99, 249, 349, 999]);
+  assert.throws(() => P.validarLeituras({}), /incompletos/);
+  const v = P.validarLeituras({ lidas: { "LOR1|1": { t: 1798151487878, p: { "Normal": [1, 2, 3], x: ["<b>", 1, 1] }, v: [["<img>", "EN", "NM", 0, 1, 1]], uf: { SP: "9" }, ex: {} }, "<x>|1": { t: 1 } } });
+  assert.deepEqual(Object.keys(v.lidas), ["LOR1|1"]); assert.deepEqual(v.lidas["LOR1|1"].p, { Normal: [1, 2, 3] }); assert.deepEqual(v.lidas["LOR1|1"].v, []); assert.deepEqual(v.lidas["LOR1|1"].uf, {});
+});
