@@ -62,12 +62,14 @@ function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, co
   const pct = (n) => (n > 0 ? "+" : "−") + Math.abs(n) + "%";
   const P = leitura?.p || {}, cat = (l.foil ? (l.ed === "DLPC1" ? ["Promo", "Foil"] : ["Foil", "Promo"]) : ["Normal"]).find((x) => P[x]);
   let faixa = cat ? P[cat] : null;
-  if (!faixa && Object.keys(P).length === 1) { faixa = Object.values(P)[0]; avisos.push(`A Liga só mostra preço de ${Object.keys(P)[0]} para esta carta. Confira se é a mesma versão.`); }
-  const mesmas = (leitura?.v || []).filter((v) => !!v[3] === l.foil), idi = mesmas.filter((v) => v[1] === l.idioma), vs = idi.length >= 3 ? idi : mesmas;
+  if (!faixa && Object.keys(P).length === 1) { faixa = Object.values(P)[0]; if (!l.foil || leitura.ex["Normal / Sem Extras"]) avisos.push(`A Liga só mostra preço de ${Object.keys(P)[0]} para esta carta. Confira se é a mesma versão.`); }
+  // carta que só existe em foil: a Liga chama o preço de "Normal", mas os anúncios são todos foil
+  const dia = (d) => Date.UTC(+d.slice(6), +d.slice(3, 5) - 1, +d.slice(0, 2)), corte = leitura?.t ? leitura.t - 91 * 864e5 : 0;
+  const mesmas = (leitura?.v || []).filter((v) => !!v[3] === l.foil && dia(v[0]) >= corte), idi = mesmas.filter((v) => v[1] === l.idioma), vs = idi.length >= 3 ? idi : mesmas;
   const un = vs.reduce((s, v) => s + v[4], 0), mv = meio(vs), min = faixa ? faixa[0] : menor || null;
   const vezes = (n) => (n === 1 ? "1 unidade" : n + " unidades");
   const ancoras = [];
-  if (usar("vendas", "Vendas recentes", !leitura ? "Ainda não lida na Liga" : vs.length ? `${vezes(un)} em ${vs.length} venda${vs.length > 1 ? "s" : ""}, de ${vs[vs.length - 1][0].slice(0, 5)} a ${vs[0][0].slice(0, 5)}${idi.length >= 3 ? ", " + l.idioma : ", todos os idiomas"}` : "Nenhuma venda desta versão na tabela da Liga", mv ? brl(mv) : "sem dado", mv !== null)) ancoras.push(mv);
+  if (usar("vendas", "Vendas recentes", !leitura ? "Ainda não lida na Liga" : vs.length ? `${vezes(un)} em ${vs.length} venda${vs.length > 1 ? "s" : ""}, de ${vs[vs.length - 1][0].slice(0, 5)} a ${vs[0][0].slice(0, 5)}${idi.length >= 3 ? ", " + l.idioma : ", todos os idiomas"}` : "Nenhuma venda desta versão nos últimos 3 meses", mv ? brl(mv) : "sem dado", mv !== null)) ancoras.push(mv);
   const anuncios = leitura ? (l.foil ? (leitura.ex.Foil || 0) + (l.ed === "DLPC1" ? leitura.ex.Promo || 0 : 0) : leitura.ex["Normal / Sem Extras"] || 0) : null;
   const rc = conc || min, noEstado = leitura ? leitura.uf["Minas Gerais"] || 0 : null;
   const usaConc = usar("conc", "Concorrência", (conc ? "Preço que você digitou" : faixa ? `Menor, médio e maior: ${faixa.map(brl).join(", ")}` : menor ? "Menor preço do relatório da Liga" : "Sem oferta na Liga") + (anuncios !== null ? `; ${anuncios} anúncio${anuncios === 1 ? "" : "s"}` : ""), rc ? brl(rc) : "sem dado", !!rc);

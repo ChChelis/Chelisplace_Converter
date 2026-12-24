@@ -108,6 +108,13 @@ test("sugestão: conta conferida à mão e fatores que desligam", () => {
   assert.equal(P.sugerir({ ...linha, foil: true }, { menor: 0 }).preco, null);
   assert.equal(P.sugerir(linha, { menor: 250 }).confianca, "baixa");
 });
+test("carta só em foil e venda antiga (lidos na Liga em 24/12/2026)", () => {
+  const x = { t: Date.UTC(2026, 11, 24), p: { Normal: [54900, 54900, 54900] }, r: null, q4: 0, uf: { "Paraná": 1 }, ex: { Foil: 1 }, v: [["01/07/2026", "EN", "NM", 1, 1, 50000], ["13/06/2026", "EN", "NM", 1, 1, 29000]] };
+  const s = P.sugerir({ ...linha, foil: true, qtd: 1 }, { leitura: x });
+  assert.deepEqual(s.avisos, []); assert.equal(s.confianca, "baixa");
+  assert.equal(s.fatores.find((f) => f.id === "vendas").tem, false);
+  assert.equal(s.preco, 60449);  // (549 + 0,67) + 10% de pouca oferta = 604,64
+});
 test("dinheiro e entrada não confiável", () => {
   assert.deepEqual(["1,99", "R$ 1.234,50", "3.5", "0", "abc", "-1", ""].map(P.centavos), [199, 123450, 350, null, null, null, null]);
   assert.deepEqual([30, 120, 225, 358, 1000].map(P.arredondar), [49, 99, 249, 349, 999]);
