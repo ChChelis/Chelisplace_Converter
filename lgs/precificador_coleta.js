@@ -25,7 +25,14 @@ function lerCartaTexto(antes, depois) {
 }
 
 async function coletaPrecos(SITE, ESPERA) {
-  const CH = "precificador_lote", dormir = (ms) => new Promise((s) => setTimeout(s, ms));
+  const CH = "precificador_lote", espera = new Map(); let relogio = null, nEsp = 0;
+  // o Chrome segura os relógios de aba escondida em 1 por minuto; o de um Worker continua no ritmo certo
+  try {
+    relogio = new Worker(URL.createObjectURL(new Blob(["onmessage=(e)=>setTimeout(()=>postMessage(e.data[0]),e.data[1])"], { type: "text/javascript" })));
+    relogio.onmessage = (e) => { espera.get(e.data)?.(); espera.delete(e.data); };
+    relogio.onerror = () => { relogio = null; for (const s of espera.values()) s(); espera.clear(); };
+  } catch { relogio = null; }
+  const dormir = (ms) => new Promise((s) => { if (relogio) { espera.set(++nEsp, s); relogio.postMessage([nEsp, ms]); } else setTimeout(s, ms); });
   document.getElementById("__prec_ui")?.remove();
   const ui = document.createElement("div"); ui.id = "__prec_ui";
   ui.style.cssText = "position:fixed;top:12px;right:12px;z-index:2147483647;width:360px;max-width:calc(100vw - 24px);max-height:92vh;overflow:auto;background:#10131a;color:#eef0f5;font:14px/1.45 system-ui,sans-serif;padding:14px 16px;border:1px solid #f2b84b;border-radius:12px;box-shadow:0 8px 30px #000c;text-align:left";
