@@ -51,6 +51,7 @@ async function coletaPrecos(SITE, ESPERA) {
     "PREC-04 PÁGINA MUDOU": ["A carta abriu, mas não achei os preços onde eles ficavam. A Liga deve ter mudado a página.", "Isto precisa de conserto: copie o erro e cole no chat."],
     "PREC-05 CARTAS NÃO ACHADAS": ["Três cartas seguidas não foram achadas na Liga. O endereço das cartas deve ter mudado.", "Isto precisa de conserto: copie o erro e cole no chat."],
     "PREC-06 VENDAS NÃO LIDAS": ["Três cartas seguidas mostram vendas, mas a tabela de vendas não abriu. A Liga deve ter mudado a página.", "Isto precisa de conserto: copie o erro e cole no chat."],
+    "PREC-07 SEM LOGIN": ["A Liga só mostra as vendas para quem está logado, e este navegador não está.", "Entre na sua conta da Liga aqui e clique no favorito de novo. Se as cartas já foram lidas em outro Chrome, use o precificador naquele."],
     "PREC-99 OUTRO": ["Aconteceu um erro que não estava previsto.", "Isto precisa de conserto: copie o erro e cole no chat."],
   };
   const falha = (cod, carta, detalhe) => Object.assign(new Error(cod), { cod, carta, detalhe });
@@ -113,6 +114,7 @@ async function coletaPrecos(SITE, ESPERA) {
         clicar(folhas.find((e) => /^Ver Mais$/i.test(e.textContent.trim()) && tit2.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING));
         for (let n = 0; n < 16 && !lerCartaTexto(antes, texto()).temTabela; n++) {
           const lim = texto().match(/atingiu o limite de (\d+) consultas em (\d+) horas/i); // cota da própria Liga para a tabela de vendas
+          if (/precisa estar logado/i.test(texto())) throw falha("PREC-07 SEM LOGIN", info, "a tabela de vendas pediu login");
           if (lim) throw Object.assign(falha("LIMITE", info, lim[0]), { max: +lim[1], horas: +lim[2] });
           await dormir(500);
         }

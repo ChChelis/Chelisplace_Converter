@@ -122,7 +122,7 @@ function mostrar() {
   } else if (fila.length) { pos = Math.min(Math.max(pos, 0), fila.length - 1); carta(fila[pos]); } else atual = null;
   const f = faltamLer(), lidas = new Set(at.map((l) => l.carta).filter((k) => E.leituras[k])).size, tot = new Set(at.map((l) => l.carta)).size;
   $("#l-barra").style.width = (tot ? (100 * lidas) / tot : 0) + "%";
-  $("#l-estado").textContent = `${lidas} de ${plural(tot, "carta lida", "cartas lidas")}.` + (f.length ? ` Faltam ${f.length}: cerca de ${Math.ceil((f.length * (ESPERA + 4000)) / 60000)} minutos no total.` : " Não falta nenhuma.") + (E.falhas.length ? ` ${plural(E.falhas.length, "não achada", "não achadas")} na Liga.` : "");
+  $("#l-estado").textContent = `${lidas} de ${plural(tot, "carta lida", "cartas lidas")}.` + (f.length ? ` Faltam ${f.length}: cerca de ${Math.ceil((f.length * (ESPERA + 4000)) / 60000)} minutos no total.` : " Não falta nenhuma.") + (tot && !lidas ? " Este navegador não tem nenhuma leitura guardada. Se você já leu em outro Chrome, suba os arquivos naquele." : "") + (E.falhas.length ? ` ${plural(E.falhas.length, "não achada", "não achadas")} na Liga.` : "");
   $("#l-abrir").disabled = $("#l-copiar").disabled = !f.length;
   const com = linhas.filter((l) => E.precos[l.chave]).length;
   $("#d-estado").textContent = `${com.toLocaleString("pt-BR")} de ${plural(linhas.length, "linha tem", "linhas têm")} preço. As linhas sem preço vão em branco, e a loja as ignora.`;

@@ -22,6 +22,7 @@ Sugere preço carta a carta para o estoque da loja virtual. Sem servidor: arquiv
 | PREC-04 | A carta abriu sem os preços onde ficavam | Sim: seletores em `lerCartaTexto` |
 | PREC-05 | Três cartas seguidas não achadas | Sim: endereço da carta em `lerUma` |
 | PREC-06 | Vendas existem, mas a tabela não abriu | Sim: clique em "Ver Mais" em `lerUma` |
+| PREC-07 | A Liga pede login para mostrar as vendas e o navegador não está logado | Não |
 | PREC-99 | Outro | Sim |
 
 ## Conta (`sugerir`, em `lgs/precificador.js`)
