@@ -129,7 +129,9 @@ async function coletaPrecos(SITE, ESPERA) {
       msg.textContent = `Carta ${feitas + 1} de ${total}: ${c[2]}`;
       sub.textContent = `Faltam cerca de ${Math.ceil(((fila.length - n) * (ESPERA + 4000)) / 60000)} min. Deixe esta aba aberta.`;
       try {
-        const x = await lerUma(c);
+        let x = await lerUma(c);
+        // algumas cartas da edição 12 estão na Liga com hífen tipográfico: "Good‐Natured", "Wind‐Up"
+        if (!x && /\w-\w/.test(c[2])) x = await lerUma([c[0], c[1], c[2].replace(/(\w)-(?=\w)/g, "$1\u2010")]);
         if (!x) { nAchou++; est.falhas.push({ k: k(c), nome: c[2] }); if (nAchou >= 3) { est.falhas.splice(-3); guardar(est); throw falha("PREC-05 CARTAS NÃO ACHADAS", `${c[2]} (${c[0]} nº ${c[1]})\n${f.src}`, texto().replace(/\s+/g, " ").slice(0, 300)); } }
         else { nAchou = 0; nVendas = x.semVendas ? nVendas + 1 : 0; est.lidas[k(c)] = x; if (nVendas >= 3) { fila.slice(n - 2, n + 1).forEach((y) => delete est.lidas[k(y)]); guardar(est); throw falha("PREC-06 VENDAS NÃO LIDAS", `${c[2]} (${c[0]} nº ${c[1]})\n${f.src}`, texto().replace(/\s+/g, " ").slice(300, 900)); } }
         est.levado = false; repetiu = false; guardar(est);
