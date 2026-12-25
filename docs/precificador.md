@@ -28,3 +28,5 @@ Sugere preço carta a carta para o estoque da loja virtual. Sem servidor: arquiv
 Média entre o preço do meio das vendas da mesma versão e a concorrência + frete por carta (metade se há anúncio em Minas); depois as porcentagens de meta, estoque, pouca oferta e tendência; arredonda para ,49 ou ,99. O dólar só avisa. Porcentagens são palpites iniciais, editáveis na página.
 
 Testes: `node --test lgs/test/precificador.test.mjs`.
+
+Cota da Liga (vista em 24/12/2026): a tabela de vendas responde "Você atingiu o limite de 200 consultas em 4 horas". O favorito mostra até quando vai esperar e continua sozinho; não é erro e não tem código PREC.

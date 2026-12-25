@@ -111,7 +111,11 @@ async function coletaPrecos(SITE, ESPERA) {
       const tit2 = [...doc.querySelectorAll("main *")].filter((e) => /^Vendas nos Últimos/i.test(e.textContent.trim())).pop();
       if (tit2) {
         clicar(folhas.find((e) => /^Ver Mais$/i.test(e.textContent.trim()) && tit2.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING));
-        for (let n = 0; n < 16 && !lerCartaTexto(antes, texto()).temTabela; n++) await dormir(500);
+        for (let n = 0; n < 16 && !lerCartaTexto(antes, texto()).temTabela; n++) {
+          const lim = texto().match(/atingiu o limite de (\d+) consultas em (\d+) horas/i); // cota da própria Liga para a tabela de vendas
+          if (lim) throw Object.assign(falha("LIMITE", info, lim[0]), { max: +lim[1], horas: +lim[2] });
+          await dormir(500);
+        }
         await dormir(500);
       } else await dormir(500);
       const x = lerCartaTexto(antes, texto());
@@ -123,7 +127,7 @@ async function coletaPrecos(SITE, ESPERA) {
     for (let n = 0; n < fila.length && !parar; n++) {
       const c = fila[n], ini = Date.now(), feitas = total - fila.length + n;
       msg.textContent = `Carta ${feitas + 1} de ${total}: ${c[2]}`;
-      sub.textContent = `Faltam cerca de ${Math.ceil(((fila.length - n) * (ESPERA + 4000)) / 60000)} min. Deixe esta aba visível.`;
+      sub.textContent = `Faltam cerca de ${Math.ceil(((fila.length - n) * (ESPERA + 4000)) / 60000)} min. Deixe esta aba aberta.`;
       try {
         const x = await lerUma(c);
         if (!x) { nAchou++; est.falhas.push({ k: k(c), nome: c[2] }); if (nAchou >= 3) { est.falhas.splice(-3); guardar(est); throw falha("PREC-05 CARTAS NÃO ACHADAS", `${c[2]} (${c[0]} nº ${c[1]})\n${f.src}`, texto().replace(/\s+/g, " ").slice(0, 300)); } }
@@ -131,6 +135,15 @@ async function coletaPrecos(SITE, ESPERA) {
         est.levado = false; repetiu = false; guardar(est);
       } catch (e) {
         if (e.cod === "PREC-03 NÃO ABRIU" && !repetiu && !parar) { repetiu = true; sub.textContent = "A Liga não respondeu. Esperando 1 minuto para tentar esta carta mais uma vez."; await dormir(ESPERA * 3); n--; continue; }
+        if (e.cod === "LIMITE") {
+          // respeita a cota: espera até caber o resto do lote (10 de folga, para consultas feitas à mão) e nunca menos de 15 min
+          const jan = e.horas * 36e5, ts = Object.values({ ...est.antes, ...est.lidas }).map((x) => x.t).filter((x) => Date.now() - x < jan).sort((x, y) => x - y);
+          const sair = Math.min(ts.length, ts.length + (fila.length - n) - (e.max - 10)), ate = Math.max(Date.now() + 9e5, sair > 0 ? ts[sair - 1] + jan + 3e5 : 0);
+          msg.textContent = `Pausa até ${new Date(ate).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}. ${n + total - fila.length} de ${total} cartas lidas.`;
+          sub.textContent = `A Liga deixa ver as vendas de ${e.max} cartas a cada ${e.horas} horas. Deixe esta aba aberta: a leitura continua sozinha.`;
+          while (Date.now() < ate && !parar) await dormir(1000);
+          n--; continue;
+        }
         erro = e; break;
       }
       while (n < fila.length - 1 && !parar && Date.now() - ini < ESPERA + 4000) await dormir(250);
