@@ -59,7 +59,7 @@ const arredondar = (c) => Math.max(49, Math.round((c + 1) / 50) * 50 - 1);
 function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, conc = null, cfg = {}, off = {} } = {}) {
   const c = { ...PADRAO, ...cfg }, f = [], avisos = [];
   const usar = (id, titulo, detalhe, valor, tem = true) => { f.push({ id, titulo, detalhe, valor, tem }); return tem && !off[id]; };
-  const pct = (n) => (n > 0 ? "+" : "−") + Math.abs(n) + "%";
+  const pct = (n) => !n ? "0%" : (n > 0 ? "+" : "−") + Math.abs(n) + "%";
   const P = leitura?.p || {}, cat = (l.foil ? (l.ed === "DLPC1" ? ["Promo", "Foil"] : ["Foil", "Promo"]) : ["Normal"]).find((x) => P[x]);
   let faixa = cat ? P[cat] : null;
   if (!faixa && Object.keys(P).length === 1) { faixa = Object.values(P)[0]; if (!l.foil || leitura.ex["Normal / Sem Extras"]) avisos.push(`A Liga só mostra preço de ${Object.keys(P)[0]} para esta carta. Confira se é a mesma versão.`); }
