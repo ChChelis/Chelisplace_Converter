@@ -47,7 +47,7 @@ async function coletaPrecos(SITE, ESPERA) {
   const AJUDA = {
     "PREC-01 VERIFICAÇÃO": ["A Liga pediu verificação de segurança.", "Abra uma carta qualquer da Liga numa aba, espere a verificação passar e clique no favorito de novo. Ele continua de onde parou."],
     "PREC-02 BLOQUEIO": ["A Liga recusou o acesso.", "Pare por hoje e tente amanhã. Se repetir amanhã, copie o erro e peça conserto."],
-    "PREC-03 NÃO ABRIU": ["A página da carta não abriu em 40 segundos.", "Confira a internet e se a Liga está no ar, e clique no favorito de novo."],
+    "PREC-03 NÃO ABRIU": ["A Liga não respondeu, mesmo depois de esperar 1 minuto e tentar de novo. Não é bloqueio: é a internet ou o site fora do ar.", "Confira a internet e se a Liga está no ar, e clique no favorito de novo."],
     "PREC-04 PÁGINA MUDOU": ["A carta abriu, mas não achei os preços onde eles ficavam. A Liga deve ter mudado a página.", "Isto precisa de conserto: copie o erro e cole no chat."],
     "PREC-05 CARTAS NÃO ACHADAS": ["Três cartas seguidas não foram achadas na Liga. O endereço das cartas deve ter mudado.", "Isto precisa de conserto: copie o erro e cole no chat."],
     "PREC-06 VENDAS NÃO LIDAS": ["Três cartas seguidas mostram vendas, mas a tabela de vendas não abriu. A Liga deve ter mudado a página.", "Isto precisa de conserto: copie o erro e cole no chat."],
@@ -76,16 +76,20 @@ async function coletaPrecos(SITE, ESPERA) {
     const fila = est.cartas.filter((c) => !est.lidas[k(c)] && !est.antes?.[k(c)] && !est.falhas.some((x) => x.k === k(c)));
     const texto = () => f.contentDocument?.querySelector("main")?.innerText || f.contentDocument?.body?.innerText || "";
     const clicar = (e) => e && e.click();
-    let nAchou = 0, nVendas = 0, erro = null;
+    let nAchou = 0, nVendas = 0, repetiu = false, erro = null;
 
     const lerUma = async (c) => {
       const u = new URL("/", location.origin);
       u.search = new URLSearchParams({ view: "cards/card", card: `${c[2]} (${c[1]})`, ed: c[0], num: c[1] });
       const url = u.href, info = `${c[2]} (${c[0]} nº ${c[1]})\n${url}`, fim = Date.now() + 40000;
+      performance.clearResourceTimings(); // a lista do navegador para em 250
       await new Promise((ok) => { f.onload = ok; f.src = url; setTimeout(ok, 40000); });
       for (;;) {
         let doc = null; try { doc = f.contentDocument; } catch {}
-        if (!doc) throw falha("PREC-02 BLOQUEIO", info, "o quadro da carta foi recusado");
+        if (!doc) { // quadro ilegível: página de erro do navegador (sem resposta, status 0) ou recusa da Liga
+          const h = performance.getEntriesByType("resource").filter((e) => e.initiatorType === "iframe").pop()?.responseStatus;
+          throw h === 0 ? falha("PREC-03 NÃO ABRIU", info, "sem resposta da Liga; internet " + (navigator.onLine ? "ligada" : "desligada")) : falha("PREC-02 BLOQUEIO", info, "o quadro da carta foi recusado, HTTP " + h);
+        }
         const st = f.contentWindow.performance.getEntriesByType("navigation")[0]?.responseStatus || 0, t = texto();
         if (/um momento|just a moment|attention required/i.test(doc.title) || /verificação de segurança|verify you are human/i.test(t.slice(0, 600))) {
           // a verificação às vezes passa sozinha; só espera, nunca clica
@@ -124,8 +128,11 @@ async function coletaPrecos(SITE, ESPERA) {
         const x = await lerUma(c);
         if (!x) { nAchou++; est.falhas.push({ k: k(c), nome: c[2] }); if (nAchou >= 3) { est.falhas.splice(-3); guardar(est); throw falha("PREC-05 CARTAS NÃO ACHADAS", `${c[2]} (${c[0]} nº ${c[1]})\n${f.src}`, texto().replace(/\s+/g, " ").slice(0, 300)); } }
         else { nAchou = 0; nVendas = x.semVendas ? nVendas + 1 : 0; est.lidas[k(c)] = x; if (nVendas >= 3) { fila.slice(n - 2, n + 1).forEach((y) => delete est.lidas[k(y)]); guardar(est); throw falha("PREC-06 VENDAS NÃO LIDAS", `${c[2]} (${c[0]} nº ${c[1]})\n${f.src}`, texto().replace(/\s+/g, " ").slice(300, 900)); } }
-        est.levado = false; guardar(est);
-      } catch (e) { erro = e; break; }
+        est.levado = false; repetiu = false; guardar(est);
+      } catch (e) {
+        if (e.cod === "PREC-03 NÃO ABRIU" && !repetiu && !parar) { repetiu = true; sub.textContent = "A Liga não respondeu. Esperando 1 minuto para tentar esta carta mais uma vez."; await dormir(ESPERA * 3); n--; continue; }
+        erro = e; break;
+      }
       while (n < fila.length - 1 && !parar && Date.now() - ini < ESPERA + 4000) await dormir(250);
     }
 

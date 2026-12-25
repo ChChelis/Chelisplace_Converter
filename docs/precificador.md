@@ -18,7 +18,7 @@ Sugere preço carta a carta para o estoque da loja virtual. Sem servidor: arquiv
 |---|---|---|
 | PREC-01 | A Liga pediu verificação | Não |
 | PREC-02 | A Liga recusou o acesso | Só se repetir no dia seguinte |
-| PREC-03 | A página não abriu em 40 s | Não |
+| PREC-03 | A Liga não respondeu (internet ou site fora do ar), mesmo após esperar 1 minuto e repetir a carta uma vez | Não |
 | PREC-04 | A carta abriu sem os preços onde ficavam | Sim: seletores em `lerCartaTexto` |
 | PREC-05 | Três cartas seguidas não achadas | Sim: endereço da carta em `lerUma` |
 | PREC-06 | Vendas existem, mas a tabela não abriu | Sim: clique em "Ver Mais" em `lerUma` |
