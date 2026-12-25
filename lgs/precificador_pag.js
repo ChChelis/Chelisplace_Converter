@@ -30,8 +30,12 @@ async function receber(files) {
   erro(""); aviso("");
   const novos = [];
   try {
+    const soltos = [];
     for (const f of files) {
       if (f.size > 20e6) throw new Error(f.name + ": arquivo grande demais.");
+      soltos.push(...(/\.zip$/i.test(f.name) ? await Prec.abrirZip(f) : [f]));
+    }
+    for (const f of soltos) {
       const t = await f.text();
       if (/\.json$/i.test(f.name)) {
         let j; try { j = JSON.parse(t); } catch { throw new Error(f.name + ": não é um JSON válido."); }

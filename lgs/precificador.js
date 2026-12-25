@@ -113,6 +113,31 @@ function validarLeituras(d) {
   }
   return { lidas: out, falhas: (Array.isArray(d.falhas) ? d.falhas : []).filter((x) => obj(x) && typeof x.k === "string").map((x) => x.k.slice(0, 30)).slice(0, 5000) };
 }
-const api = { PADRAO, brl, centavos, norm, base, abrir, gravar, sugerir, arredondar, meio, validarLeituras };
+// Zip -> arquivos .csv e .json de dentro (o descompactador é o do navegador)
+async function abrirZip(arq, MAX = 20e6) {
+  const buf = await arq.arrayBuffer(), d = new DataView(buf), nao = (m) => new Error(`${arq.name}: ${m}`), out = [];
+  let f = buf.byteLength - 22; while (f >= 0 && d.getUint32(f, true) !== 0x06054b50) f--;
+  if (f < 0) throw nao("não é um zip válido ou veio incompleto.");
+  try {
+    for (let n = d.getUint16(f + 10, true), p = d.getUint32(f + 16, true); n--;) {
+      if (d.getUint32(p, true) !== 0x02014b50) throw nao("zip danificado.");
+      const flags = d.getUint16(p + 8, true), metodo = d.getUint16(p + 10, true), tam = d.getUint32(p + 20, true), nl = d.getUint16(p + 28, true), ini = d.getUint32(p + 42, true);
+      const cam = new TextDecoder().decode(new Uint8Array(buf, p + 46, nl)), nome = cam.split("/").pop();
+      p += 46 + nl + d.getUint16(p + 30, true) + d.getUint16(p + 32, true);
+      if (!/\.(csv|json)$/i.test(nome) || /^\._|^__MACOSX\//.test(cam) || nome.startsWith("._")) continue;
+      if (flags & 1) throw nao("o zip tem senha.");
+      if (metodo !== 0 && metodo !== 8) throw nao(`não sei abrir ${nome} deste zip. Extraia e suba os arquivos soltos.`);
+      if (out.some((x) => x.name === nome)) throw nao(`tem dois arquivos chamados ${nome}.`);
+      let s = new Blob([new Uint8Array(buf, ini + 30 + d.getUint16(ini + 26, true) + d.getUint16(ini + 28, true), tam)]).stream();
+      if (metodo === 8) s = s.pipeThrough(new DecompressionStream("deflate-raw"));
+      const partes = []; let soma = 0;
+      for (const r = s.getReader(); ;) { const { done, value } = await r.read(); if (done) break; if ((soma += value.length) > MAX) throw nao(`${nome} é grande demais.`); partes.push(value); }
+      out.push(new File(partes, nome));
+    }
+  } catch (e) { throw e.message.startsWith(arq.name) ? e : nao("zip danificado."); }
+  if (!out.length) throw nao("não achei .csv nem .json dentro do zip.");
+  return out;
+}
+const api = { abrirZip, PADRAO, brl, centavos, norm, base, abrir, gravar, sugerir, arredondar, meio, validarLeituras };
 if (typeof module !== "undefined") module.exports = api; else raiz.Prec = api;
 })(this);

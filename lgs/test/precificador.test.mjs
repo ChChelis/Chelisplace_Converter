@@ -122,3 +122,25 @@ test("dinheiro e entrada não confiável", () => {
   const v = P.validarLeituras({ lidas: { "LOR1|1": { t: 1798151487878, p: { "Normal": [1, 2, 3], x: ["<b>", 1, 1] }, v: [["<img>", "EN", "NM", 0, 1, 1]], uf: { SP: "9" }, ex: {} }, "<x>|1": { t: 1 } } });
   assert.deepEqual(Object.keys(v.lidas), ["LOR1|1"]); assert.deepEqual(v.lidas["LOR1|1"].p, { Normal: [1, 2, 3] }); assert.deepEqual(v.lidas["LOR1|1"].v, []); assert.deepEqual(v.lidas["LOR1|1"].uf, {});
 });
+
+test("zip: abre csv e json, ignora o resto e avisa quando está ruim", async () => {
+  const { deflateRawSync } = await import("node:zlib");
+  const zip = (itens, flags = 0) => {
+    const loc = [], cen = []; let pos = 0;
+    for (const [nome, txt, metodo] of itens) {
+      const n = Buffer.from(nome), c = metodo ? deflateRawSync(txt) : Buffer.from(txt), l = Buffer.alloc(30), h = Buffer.alloc(46);
+      l.writeUInt32LE(0x04034b50, 0); l.writeUInt16LE(n.length, 26);
+      h.writeUInt32LE(0x02014b50, 0); h.writeUInt16LE(flags, 8); h.writeUInt16LE(metodo, 10); h.writeUInt32LE(c.length, 20); h.writeUInt16LE(n.length, 28); h.writeUInt32LE(pos, 42);
+      loc.push(l, n, c); cen.push(h, n); pos += 30 + n.length + c.length;
+    }
+    const f = Buffer.alloc(22); f.writeUInt32LE(0x06054b50, 0); f.writeUInt16LE(itens.length, 10); f.writeUInt32LE(pos, 16);
+    return new File([...loc, ...cen, f], "x.zip");
+  };
+  const r = await P.abrirZip(zip([["pasta/a.csv", "ação".repeat(500), 8], ["b.json", "{}", 0], ["__MACOSX/._a.csv", "lixo", 0], ["foto.png", "x", 0]]));
+  assert.deepEqual(r.map((f) => f.name), ["a.csv", "b.json"]); assert.equal(await r[0].text(), "ação".repeat(500));
+  await assert.rejects(P.abrirZip(new File(["nada"], "x.zip")), /não é um zip válido/);
+  await assert.rejects(P.abrirZip(zip([["a.csv", "x", 0]], 1)), /senha/);
+  await assert.rejects(P.abrirZip(zip([["foto.png", "x", 0]])), /não achei/);
+  await assert.rejects(P.abrirZip(zip([["a.csv", "x", 0], ["p/a.csv", "y", 0]])), /dois arquivos/);
+  await assert.rejects(P.abrirZip(zip([["a.csv", "z".repeat(999), 8]]), 100), /grande demais/);
+});
