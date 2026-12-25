@@ -2,7 +2,7 @@
 // Regras do precificador: lê e grava o CSV da Loja Virtual da Liga e sugere o preço. Dinheiro em centavos inteiros. Navegador e Node.
 (function (raiz) {
 const CAMPO_PRECO = 14, COLUNAS = 21;
-const PADRAO = { frete: 20, cartasPedido: 30, meta: 10, metaMin: 5, estoque: 5, estoqueMin: 8, escassez: 10, escassezMax: 5, tendencia: 5, dolar: 5.5, avisoDolar: 40, decimal: "," };
+const PADRAO = { bh: 50, bhMeio: 10, meta: 10, metaMin: 5, estoque: 5, estoqueMin: 8, escassez: 10, escassezMax: 5, tendencia: 5, dolar: 5.5, avisoDolar: 40, decimal: "," };
 
 const brl = (c) => "R$ " + (c / 100).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 function centavos(t) {
@@ -73,11 +73,13 @@ function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, co
   const anuncios = leitura ? (l.foil ? (leitura.ex.Foil || 0) + (l.ed === "DLPC1" ? leitura.ex.Promo || 0 : 0) : leitura.ex["Normal / Sem Extras"] || 0) : null;
   const rc = conc || min, noEstado = leitura ? leitura.uf["Minas Gerais"] || 0 : null;
   const usaConc = usar("conc", "Concorrência", (conc ? "Preço que você digitou" : faixa ? `Menor, médio e maior: ${faixa.map(brl).join(", ")}` : menor ? "Menor preço do relatório da Liga" : "Sem oferta na Liga") + (anuncios !== null ? `; ${anuncios} anúncio${anuncios === 1 ? "" : "s"}` : ""), rc ? brl(rc) : "sem dado", !!rc);
-  // com concorrente em Minas o frete pesa metade: parte dos compradores tem opção perto
-  const rateio = Math.round((c.frete * 100) / Math.max(1, c.cartasPedido) / (noEstado ? 2 : 1));
-  const usaFrete = usar("frete", "Frete até BH", noEstado === null ? "Parte do frete por carta" : noEstado ? `${noEstado} anúncio${noEstado > 1 ? "s" : ""} em Minas: conto metade` : "Ninguém em Minas: quem compra fora paga frete", "+ " + brl(rateio), !!rc);
-  if (usaConc) ancoras.push(rc + (usaFrete ? rateio : 0));
+  if (usaConc) ancoras.push(rc);
+  const partida = ancoras.length ? ancoras.reduce((a, b) => a + b, 0) / ancoras.length : 0;
+  // quem compra de fora paga carta + frete: em carta barata o frete é quase tudo, em carta cara quase nada. Estoque e raridade só reduzem.
+  const freia = [[noEstado, `${noEstado} anúncio${noEstado > 1 ? "s" : ""} em Minas: metade`, 0.5], [l.qtd >= c.estoqueMin, `${l.qtd} no estoque: metade`, 0.5], [l.raridade === "Common", "comum: três quartos", 0.75]].filter((x) => x[0]);
+  const bh = freia.reduce((s, x) => s * x[2], (c.bh * c.bhMeio * 100) / Math.max(1, c.bhMeio * 100 + partida));
   let aj = 0;
+  if (usar("bh", "Comprar em BH sem frete", partida ? ["Maior na carta barata, quase nada na cara", ...freia.map((x) => x[1])].join("; ") : "Sem preço de partida", partida ? pct(Math.round(bh)) : "sem dado", !!partida)) aj += bh;
   if (usar("meta", "Decks do meta", decks ? `Em ${decks[0]} das 41 listas, até ${decks[1]} por deck; ${String(decks[2]).replace(".", ",")}% das partidas` : "Fora das listas", decks && decks[2] >= c.metaMin ? pct(c.meta) : "0%", !!decks) && decks[2] >= c.metaMin) aj += c.meta;
   if (usar("estoque", "Nosso estoque", `${vezes(l.qtd)}${l.qtd >= c.estoqueMin ? ": vale girar" : ""}`, l.qtd >= c.estoqueMin ? pct(-c.estoque) : "0%") && l.qtd >= c.estoqueMin) aj -= c.estoque;
   const rara = anuncios !== null && anuncios <= c.escassezMax;
@@ -89,7 +91,7 @@ function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, co
   const usaUsd = usar("usd", "Dólar (TCGplayer)", usd ? `US$ ${usd.toFixed(2).replace(".", ",")}; só compara` : "Sem preço em dólar", reais ? brl(reais) : "sem dado", !!reais);
 
   if (!ancoras.length) return { preco: null, fatores: f, avisos, confianca: "nenhuma", olhar: true };
-  const bruto = (ancoras.reduce((a, b) => a + b, 0) / ancoras.length) * (1 + aj / 100), preco = arredondar(bruto);
+  const bruto = partida * (1 + aj / 100), preco = arredondar(bruto);
   let olhar = false;
   if (mv && min && !conc && Math.max(mv, min) >= 200 && Math.max(mv / min, min / mv) >= 1.8) { olhar = true; avisos.push(`As vendas saem perto de ${brl(mv)}, mas o menor anúncio é ${brl(min)}. Abra a carta, veja a partir de qual preço há estoque de verdade e digite.`); }
   else if (faixa && !mv && !conc && faixa[1] >= 200 && faixa[1] / faixa[0] >= 1.8) { olhar = true; avisos.push(`O menor anúncio (${brl(faixa[0])}) está bem longe do médio (${brl(faixa[1])}) e não há vendas para comparar. Vale olhar a lista de lojas.`); }

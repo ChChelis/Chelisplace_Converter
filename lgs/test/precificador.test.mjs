@@ -98,10 +98,10 @@ const leitura = { p: { Normal: [175, 400, 1080] }, ex: { "Normal / Sem Extras": 
   v: [["24/12/2026", "EN", "NM", 0, 4, 450], ["24/12/2026", "EN", "NM", 0, 1, 450], ["23/12/2026", "EN", "NM", 0, 1, 290], ["22/12/2026", "EN", "NM", 0, 4, 390], ["22/12/2026", "EN", "NM", 0, 1, 90], ["21/12/2026", "EN", "NM", 0, 4, 390], ["20/12/2026", "EN", "NM", 0, 4, 290]] };
 test("sugestão: conta conferida à mão e fatores que desligam", () => {
   const o = { leitura, decks: [5, 4, 20.5], usd: 0.48 };
-  // âncoras 390 e 175+33; média 299; meta +10, estoque −5, tendência +5 (3 últimas no meio de 450, 3 primeiras em 290) = +10% -> 328,9 -> 349
+  // âncoras 390 e 175; média 282,5; BH 50×10/12,825 = 38,99% ÷2 (Minas) ÷2 (9 no estoque) = 9,75%; meta +10, estoque −5, tendência +5 = +19,75% -> 338,3 -> 349
   const s = P.sugerir(linha, o);
-  assert.equal(s.bruto, 329); assert.equal(s.preco, 349); assert.ok(s.olhar); assert.equal(s.confianca, "média");
-  assert.equal(P.sugerir(linha, { ...o, off: { conc: 1, frete: 1, meta: 1, estoque: 1 } }).preco, 399);
+  assert.equal(s.bruto, 338); assert.equal(s.preco, 349); assert.ok(s.olhar); assert.equal(s.confianca, "média");
+  assert.equal(P.sugerir(linha, { ...o, off: { conc: 1, bh: 1, meta: 1, estoque: 1 } }).preco, 399);
   assert.equal(P.sugerir(linha, { ...o, off: { vendas: 1, conc: 1 } }).preco, null);
   const d = P.sugerir(linha, { ...o, conc: 350 });
   assert.ok(!d.olhar); assert.equal(d.confianca, "alta");
@@ -113,7 +113,15 @@ test("carta só em foil e venda antiga (lidos na Liga em 24/12/2026)", () => {
   const s = P.sugerir({ ...linha, foil: true, qtd: 1 }, { leitura: x });
   assert.deepEqual(s.avisos, []); assert.equal(s.confianca, "baixa");
   assert.equal(s.fatores.find((f) => f.id === "vendas").tem, false);
-  assert.equal(s.preco, 60449);  // (549 + 0,67) + 10% de pouca oferta = 604,64
+  assert.equal(s.preco, 60899);  // 549 + 10% de pouca oferta + 0,89% de BH = 608,81
+});
+test("comprar em BH pesa na carta barata e some na cara; estoque e raridade só reduzem", () => {
+  const b = (menor, l = {}, o = {}) => P.sugerir({ ...linha, qtd: 1, raridade: "Rare", ...l }, { menor, ...o }).bruto;
+  assert.deepEqual([200, 1000, 5000, 15000].map((m) => b(m)), [283, 1250, 5417, 15469]);
+  assert.equal(b(200, {}, { off: { bh: 1 } }), 200);
+  assert.equal(b(1000, { raridade: "Common" }), 1188);
+  assert.equal(b(1000, { qtd: 8 }, { off: { estoque: 1 } }), 1125);
+  assert.equal(b(1000, {}, { cfg: { bh: 0 } }), 1000);
 });
 test("dinheiro e entrada não confiável", () => {
   assert.deepEqual(["1,99", "R$ 1.234,50", "3.5", "0", "abc", "-1", ""].map(P.centavos), [199, 123450, 350, null, null, null, null]);
