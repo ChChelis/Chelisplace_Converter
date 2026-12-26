@@ -139,7 +139,10 @@ function carta(l) {
   const v = (x?.v || []).filter((r) => !!r[3] === l.foil).slice(0, 8).reverse(), mx = Math.max(...v.map((r) => r[5]), 1);
   $("#c-vend").hidden = !v.length; $("#c-vend").innerHTML = v.map((r) => `<i style="height:${Math.round((r[5] / mx) * 58)}px" data-v="${r[4]}×${Prec.brl(r[5]).slice(3)}" title="${esc(r[0] + " " + r[1] + " " + r[2])}"></i>`).join("");
   $("#c-vendt").textContent = v.length ? `Vendas desta versão, ${v[0][0].slice(0, 5)} a ${v[v.length - 1][0].slice(0, 5)} (quantidade × preço)` : "";
-  $("#c-fat").innerHTML = s.fatores.map((f) => `<label class="fat ${E.off[f.id] ? "off" : ""} ${f.tem ? "" : "sem"}"><input type="checkbox" data-fat="${f.id}" ${E.off[f.id] ? "" : "checked"}><span>${esc(f.titulo)}<br><span class="suave">${esc(f.detalhe)}</span></span><span>${esc(f.valor)}</span></label>`).join("");
+  // na foil, o preço já aceito da não foil entra no meio da conferência, sem botão: não muda a conta
+  const nf = l.foil ? linhas.filter((y) => y.carta === l.carta && !y.foil && E.precos[y.chave]) : [], igual = nf.filter((y) => y.idioma === l.idioma && y.qual === l.qual);
+  const compara = (igual.length ? igual : nf).map((y) => `<div class="fat comp"><span></span><span>Nossa versão não foil<br><span class="suave">Preço que você aceitou (${esc(y.idioma)}, ${esc(y.qual)}); só compara</span></span><span>${Prec.brl(E.precos[y.chave])}</span></div>`).join("");
+  $("#c-fat").innerHTML = s.fatores.map((f) => `${f.id === "bh" ? compara : ""}<label class="fat ${E.off[f.id] ? "off" : ""} ${f.tem ? "" : "sem"}"><input type="checkbox" data-fat="${f.id}" ${E.off[f.id] ? "" : "checked"}><span>${esc(f.titulo)}<br><span class="suave">${esc(f.detalhe)}</span></span><span>${esc(f.valor)}</span></label>`).join("");
   $("#c-preco").textContent = s.preco ? Prec.brl(s.preco) : "Sem dado"; $("#c-ok").disabled = !s.preco;
   $("#c-conta").textContent = s.preco ? `${Prec.brl(s.bruto)} antes de arredondar. Confiança ${s.confianca}.` : "Leia a carta na Liga ou digite o preço.";
   $("#c-avisos").innerHTML = s.avisos.map((t) => `<p class="aviso" style="margin:8px 0 0">${esc(t)}</p>`).join("");
@@ -150,7 +153,7 @@ function definir(c) {
   const l = atual; if (!l || !c) return;
   E.precos[l.chave] = c; if (!salvar()) return;
   if (aba === "feitas") pos++;
-  mostrar(); $("#c-salvo").textContent = `Salvo: ${l.nome} a ${Prec.brl(c)}.`;
+  mostrar(); $("#c-salvo").textContent = `Salvo: ${l.nome} (${l.foil ? "foil" : "não foil"}) a ${Prec.brl(c)}.`;
 }
 function baixar(nome, texto, tipo) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([texto], { type: tipo })); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 
