@@ -129,7 +129,9 @@ function mostrar() {
   $("#t-estado").textContent = Prec.resumoTempo(T, E.precos);
   if (aba === "lote") {
     atual = null; botaoLote();
-    $("#o-lista").innerHTML = fila.map((l) => `<tr><td><input type="checkbox" data-lote="${esc(l.chave)}" aria-label="Aceitar ${esc(l.nome)}" ${semLote.has(l.chave) ? "" : "checked"}></td><td>${esc(l.nome)}</td><td>${esc([l.ed, l.num, l.idioma, l.qual].join(" "))}${l.foil ? " <b>FOIL</b>" : ""}</td><td class="n">${l.qtd}</td><td class="n">${Prec.brl(sug(l).preco)}</td></tr>`).join("");
+    const ver = E.cfg.lote === "lista" ? "lista" : "grade";
+    for (const b of document.querySelectorAll("[data-ver]")) b.setAttribute("aria-pressed", b.dataset.ver === ver);
+    $("#o-lista").className = "lt " + ver; $("#o-lista").innerHTML = fila.map(cartaLote).join("");
   } else if (aba === "bulk") {
     $("#b-ok").textContent = `Aplicar a ${plural(fila.length, "linha", "linhas")}`; $("#b-ok").disabled = !fila.length;
     $("#b-lista").innerHTML = fila.map((l) => `<tr><td><button class="peq" data-fora="${esc(l.chave)}">Tirar</button></td><td>${esc(l.nome)}</td><td>${esc([l.ed, l.num, l.idioma, l.foil ? "foil" : ""].join(" "))}</td><td class="n">${l.qtd}</td><td class="n">${Prec.brl(l.menor)}</td><td class="n">${E.precos[l.chave] ? Prec.brl(E.precos[l.chave]) : ""}</td></tr>`).join("");
@@ -142,17 +144,30 @@ function mostrar() {
   $("#d-estado").textContent = `${com.toLocaleString("pt-BR")} de ${plural(linhas.length, "linha tem", "linhas têm")} preço. As linhas sem preço vão em branco, e a loja as ignora.`;
   $("#d-baixar").disabled = !com; $("#d-dec").value = E.cfg.decimal || ",";
 }
+const imagem = (l) => { const id = E.lorcast?.c[chaveLorcast(l)]?.[2]; return id ? `https://cards.lorcast.io/card/digital/normal/${id}.avif` : ""; };
+const linkLiga = (l) => { const u = new URL("https://www.ligalorcana.com.br/"); u.search = new URLSearchParams({ view: "cards/card", card: `${l.nome} (${l.num})`, ed: l.ed, num: l.num }); return u.href; };
+// últimas vendas da mesma versão, da mais antiga para a mais nova; `curto` mostra só o preço em cima da barra
+const vendas = (l, n) => (E.leituras[l.carta]?.v || []).filter((r) => !!r[3] === l.foil).slice(0, n).reverse();
+function barras(v, alt, curto) { const mx = Math.max(...v.map((r) => r[5]), 1); return v.map((r) => `<i style="height:${Math.round((r[5] / mx) * alt)}px" data-v="${curto ? "" : r[4] + "×"}${Prec.brl(r[5]).slice(3)}" title="${esc(`${r[0]} ${r[1]} ${r[2]}: ${r[4]} × ${Prec.brl(r[5])}`)}"></i>`).join(""); }
+function cartaLote(l) {
+  const s = sug(l), v = vendas(l, 5), im = imagem(l), k = esc(l.chave), conc = s.fatores.find((f) => f.id === "conc");
+  return `<li class="${l.foil ? "foil" : ""}"><label class="lf"><input type="checkbox" data-lote="${k}" ${semLote.has(l.chave) ? "" : "checked"} aria-label="Aceitar ${esc(l.nome)}${l.foil ? " foil" : ""} a ${Prec.brl(s.preco)}">${im ? `<img src="${im}" alt="" loading="lazy">` : '<span class="semfoto">Sem imagem</span>'}${l.foil ? '<span class="selo">FOIL</span>' : ""}</label>
+<div class="ln"><b>${esc(l.nome)}</b><span class="suave">${esc([l.ed, "nº " + l.num, l.idioma, l.qual].join(" "))} · ${l.foil ? "<b>foil</b>" : "não foil"} · ${plural(l.qtd, "unidade", "unidades")}</span></div>
+<div class="lv">${v.length ? `<div class="vend">${barras(v, 34, true)}</div><span class="suave">${v.length > 1 ? `Vendas de ${v[0][0].slice(0, 5)} a ${v[v.length - 1][0].slice(0, 5)}` : `Venda de ${v[0][0].slice(0, 5)}`}</span>` : '<span class="suave">Sem vendas recentes desta versão</span>'}</div>
+<span class="suave lc">${esc(conc.detalhe.replace(/R\$ /g, "R$\u00a0"))}</span>
+<div class="lp"><strong>${Prec.brl(s.preco)}</strong><a href="${esc(linkLiga(l))}" target="_blank" rel="noopener">Ver na Liga</a></div></li>`;
+}
 function botaoLote() { const n = fila.filter((l) => !semLote.has(l.chave)).length; $("#o-ok").textContent = `Aceitar ${plural(n, "preço", "preços")}`; $("#o-ok").disabled = !n; }
 function carta(l) {
   const troca = atual?.chave !== l.chave; atual = l;
-  const x = E.leituras[l.carta], s = sug(l), id = E.lorcast?.c[chaveLorcast(l)]?.[2], im = id ? `https://cards.lorcast.io/card/digital/normal/${id}.avif` : "";
+  const x = E.leituras[l.carta], s = sug(l), im = imagem(l);
   if ($("#c-img").getAttribute("src") !== im) { im ? $("#c-img").setAttribute("src", im) : $("#c-img").removeAttribute("src"); $("#arte").style.backgroundImage = im ? `url("${im}")` : ""; }
   $("#c-img").alt = l.nome + (l.foil ? " (foil)" : ""); $("#c-nome").textContent = l.nome;
   $("#tela").classList.toggle("foil", l.foil); $("#c-tit").textContent = l.foil ? "O bot sugere para a versão foil" : "O bot sugere para a versão normal (não foil)"; $("#c-ok").textContent = l.foil ? "Aceitar preço da FOIL (Enter)" : "Aceitar (Enter)";
   $("#c-sub").textContent = `${l.ed} nº ${l.num} · ${l.raridade} · ${l.idioma} · ${l.foil ? "foil" : "não foil"} · ${l.qual} · ${pos + 1} de ${fila.length}`;
   $("#c-est").textContent = `${plural(l.qtd, "unidade", "unidades")} no nosso estoque` + (x ? `. Liga lida em ${new Date(x.t).toLocaleDateString("pt-BR")}.` : ". Ainda não lida na Liga.");
-  const v = (x?.v || []).filter((r) => !!r[3] === l.foil).slice(0, 8).reverse(), mx = Math.max(...v.map((r) => r[5]), 1);
-  $("#c-vend").hidden = !v.length; $("#c-vend").innerHTML = v.map((r) => `<i style="height:${Math.round((r[5] / mx) * 58)}px" data-v="${r[4]}×${Prec.brl(r[5]).slice(3)}" title="${esc(r[0] + " " + r[1] + " " + r[2])}"></i>`).join("");
+  const v = vendas(l, 8);
+  $("#c-vend").hidden = !v.length; $("#c-vend").innerHTML = barras(v, 58);
   $("#c-vendt").textContent = v.length ? `Vendas desta versão, ${v[0][0].slice(0, 5)} a ${v[v.length - 1][0].slice(0, 5)} (quantidade × preço)` : "";
   // na foil, o preço já aceito da não foil entra no meio da conferência, sem botão: não muda a conta
   const nf = l.foil ? linhas.filter((y) => y.carta === l.carta && !y.foil && E.precos[y.chave]) : [], igual = nf.filter((y) => y.idioma === l.idioma && y.qual === l.qual);
@@ -182,6 +197,7 @@ function iniciar() {
   document.addEventListener("click", (e) => {
     const d = e.target.dataset;
     if (d.aba) { aba = d.aba; pos = 0; mostrar(); }
+    if (d.ver) { E.cfg.lote = d.ver; salvar(); mostrar(); }
     if (d.tirar) { E.arquivos.splice(+d.tirar, 1); montar(); salvar(); tudo(); }
     if (d.fora) { E.fora.push(d.fora); delete E.precos[d.fora]; montar(); salvar(); mostrar(); }
   });
@@ -197,7 +213,7 @@ function iniciar() {
   const usar = () => { const c = Prec.centavos($("#c-meu").value); c ? definir(c) : ($("#c-salvo").textContent = "Digite um preço, como 3,49."); };
   $("#c-usar").onclick = usar;
   $("#c-ant").onclick = () => { pos--; mostrar(); }; $("#c-prox").onclick = () => { pos = (pos + 1) % fila.length; mostrar(); };
-  $("#c-liga").onclick = () => { const u = new URL("https://www.ligalorcana.com.br/"); u.search = new URLSearchParams({ view: "cards/card", card: `${atual.nome} (${atual.num})`, ed: atual.ed, num: atual.num }); window.open(u.href, "_blank", "noopener"); };
+  $("#c-liga").onclick = () => window.open(linkLiga(atual), "_blank", "noopener");
   document.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && e.target.id === "c-meu") return usar();
     if ($("#tela").hidden || /INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY/.test(e.target.tagName)) return;

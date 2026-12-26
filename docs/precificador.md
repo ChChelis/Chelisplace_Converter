@@ -9,7 +9,7 @@ Sugere preço carta a carta para o estoque da loja virtual. Sem servidor: arquiv
 4. Aceitar ou trocar o preço e baixar o mesmo CSV com a coluna Preço preenchida (o resto sai igual, byte a byte).
 
 ## Em lote e cronômetro
-- **Em lote** lista as pendentes já lidas com sugestão até R$ 1,50 e sem nenhum aviso (`cabeLote`). As desmarcadas continuam em "A precificar".
+- **Em lote** lista as pendentes já lidas com sugestão até R$ 1,50 e sem nenhum aviso (`cabeLote`). As desmarcadas continuam em "A precificar". Em grade ou lista (`cfg.lote`), com foto, últimas 5 vendas, anúncios, destaque de foil e link da Liga.
 - O cronômetro soma o intervalo entre dois sinais de atividade (mouse, teclado, troca de aba) quando ele é de até 2 minutos, separado em uma a uma e em lote. Fica em `precificador_tempo`, fora do `precificador_v1`, e vai em `tempo` na cópia do trabalho. Preços salvos antes dele aparecem como não medidos.
 
 ## Limites decididos
