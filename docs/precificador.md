@@ -3,6 +3,8 @@
 Sugere preço carta a carta para o estoque da loja virtual. Sem servidor: arquivos, leituras e preços ficam no `localStorage` (`precificador_v1`) do navegador. Arquivos de estoque e a base não vão para o repositório (público).
 
 ## Fluxo
+Uma tela por etapa, no endereço (`#favorito`, `#arquivo`, `#precificar`, `#exportar`). A do favorito só abre sozinha no primeiro uso: sem nenhuma leitura guardada e sem o "Já instalei" (`cfg.favorito`), porque a página não enxerga a barra de favoritos. **Próximo** só habilita com todas as linhas precificadas; antes disso, **Exportar no estado atual** abre a mesma tela de baixar. A conta do bot fica no botão discreto do topo.
+
 1. Subir os CSV de importação da Loja Virtual (sem preço) e o `base_precificador.json` (decks do meta por nome normalizado: `[nº de listas, máx. por deck, % das partidas]`; menor preço em centavos por `edição|número|idioma|foil`).
 2. **Abrir a Liga com o lote** leva a lista no fragmento `#lote=` (gzip + base64url). Se o fragmento se perder, o favorito pede para colar o lote.
 3. O favorito **Ler preços na Liga** (`coletaPrecos`) abre uma carta por vez num quadro da própria Liga, a cada 24 s, e devolve em `#l=`. O progresso fica no `localStorage` da Liga (`precificador_lote`).

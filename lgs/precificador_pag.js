@@ -15,7 +15,7 @@ function salvar() {
 function carregarTempo() { try { T = Prec.abrirTempo(JSON.parse(localStorage.getItem(CHT))); } catch {} }
 function gravarTempo() { gravado = Date.now(); try { localStorage.setItem(CHT, JSON.stringify(T)); } catch {} $("#t-estado").textContent = Prec.resumoTempo(T, E.precos); }
 function mexeu() {
-  if (!linhas.length) return;
+  if (etapa !== "precificar") { visto = 0; return; } // só conta tempo na tela de precificar
   const t = Date.now(); if (visto) Prec.somarTempo(T, aba === "lote" || aba === "bulk" ? "l" : "u", t - visto);
   visto = t; if (t - gravado > 5000) gravarTempo();
 }
@@ -122,10 +122,22 @@ async function receberLeituras(cod) {
   } catch (e) { erro("Não consegui ler os dados do favorito: " + e.message + " Eles continuam guardados na aba da Liga: clique no favorito lá de novo."); }
 }
 
-// ---- tela
+// ---- telas: uma etapa por vez, guardada no endereço para o Voltar do navegador funcionar
+const TELAS = { favorito: "#s-favorito", arquivo: "#s-arquivo", precificar: "#s-prec", exportar: "#s-baixar" };
+let etapa = "";
+// A página não enxerga a barra de favoritos: leitura guardada ou o "Já instalei" indicam que ele existe.
+const temFavorito = () => !!E.cfg.favorito || Object.keys(E.leituras).length > 0;
+function abrirEtapa() {
+  const h = location.hash.slice(1), tem = linhas.length > 0;
+  const x = TELAS[h] && (tem || h === "favorito" || h === "arquivo") ? h : !tem ? (temFavorito() ? "arquivo" : "favorito") : Object.keys(E.precos).length || Object.keys(E.leituras).length ? "precificar" : "arquivo";
+  if (x !== etapa) { if (etapa === "precificar" && visto) gravarTempo(); etapa = x; visto = 0; scrollTo(0, 0); }
+  for (const [k, s] of Object.entries(TELAS)) $(s).hidden = k !== etapa;
+}
+function ir(x) { erro(""); aviso(""); if (location.hash === "#" + x) abrirEtapa(); else location.hash = x; }
+
 function tudo() {
   const tem = linhas.length > 0;
-  for (const s of ["#s-liga", "#s-prec", "#s-baixar", "#s-cfg"]) $(s).hidden = !tem;
+  $("#s-liga").hidden = !tem; abrirEtapa();
   $("#carregados").innerHTML = E.arquivos.map((a, i) => `${esc(a.nome)}: ${plural(arqs[i].linhas.length, "linha", "linhas")} <button class="peq" data-tirar="${i}">Tirar</button>`).concat(tem ? [E.base ? `Base de ${esc(E.base.data)}` : '<span class="aviso">Falta o base_precificador.json: sem ele não há decks do meta nem bulk.</span>'] : []).join("<br>");
   if (tem) mostrar();
 }
@@ -151,8 +163,12 @@ function mostrar() {
   const f = faltamLer(), lidas = new Set(at.map((l) => l.carta).filter((k) => E.leituras[k])).size, tot = new Set(at.map((l) => l.carta)).size;
   $("#l-barra").style.width = (tot ? (100 * lidas) / tot : 0) + "%";
   $("#l-estado").textContent = `${lidas} de ${plural(tot, "carta lida", "cartas lidas")}.` + (f.length ? ` Faltam ${f.length}: cerca de ${Math.ceil((f.length * (ESPERA + 4000)) / 60000)} minutos no total.` : " Não falta nenhuma.") + (tot && !lidas ? " Este navegador não tem nenhuma leitura guardada. Se você já leu em outro Chrome, suba os arquivos naquele." : "") + (E.falhas.length ? ` ${plural(E.falhas.length, "não achada", "não achadas")} na Liga.` : "");
-  $("#l-abrir").disabled = $("#l-copiar").disabled = !f.length;
-  const com = linhas.filter((l) => E.precos[l.chave]).length;
+  $("#l-ler").hidden = !f.length;
+  const com = linhas.filter((l) => E.precos[l.chave]).length, falta = linhas.length - com;
+  $("#v-prec").textContent = com ? "Continuar precificando" : "Começar a precificar"; $("#v-prec").classList.toggle("sec", f.length > 0);
+  $("#p-falta").textContent = falta ? `${plural(falta, "linha sem preço", "linhas sem preço")} de ${linhas.length.toLocaleString("pt-BR")}` : "Tudo precificado";
+  $("#p-proximo").disabled = falta > 0; $("#p-exportar").hidden = !falta;
+  $("#d-titulo").textContent = falta ? "Exportar no estado atual" : "Tudo precificado: baixar para a loja";
   $("#d-estado").textContent = `${com.toLocaleString("pt-BR")} de ${plural(linhas.length, "linha tem", "linhas têm")} preço. As linhas sem preço vão em branco, e a loja as ignora.`;
   const inv = linhas.filter((l) => l.foil && E.precos[l.chave] && l.par.some((y) => E.precos[y.chave] > E.precos[l.chave]));
   $("#d-inv").hidden = !inv.length;
@@ -274,6 +290,9 @@ function iniciar() {
   carregar(); carregarTempo(); try { montar(); } catch (e) { erro("O trabalho guardado não abriu: " + e.message); E.arquivos = []; montar(); }
   $("#marcador").href = "javascript:" + encodeURIComponent(`${lerCartaTexto.toString()};(${coletaPrecos.toString()})(${JSON.stringify(location.origin + "/precificador")},${ESPERA})`);
   $("#marcador").onclick = (e) => { e.preventDefault(); aviso("Arraste o botão para a barra de favoritos. Clicar aqui não lê nada."); };
+  $("#b-cfg").onclick = () => $("#s-cfg").showModal();
+  $("#v-ok").onclick = () => { E.cfg.favorito = 1; salvar(); ir("arquivo"); };
+  $("#v-prec").onclick = () => ir("precificar");
   $("#cfg").innerHTML = Object.entries(CFG).map(([k, t]) => `<label>${t}<br><input type="number" min="0" step="any" data-cfg="${k}" value="${esc(E.cfg[k] ?? Prec.PADRAO[k])}"></label>`).join("");
   $("#arquivos").onchange = async (e) => { const f = [...e.target.files]; e.target.value = ""; await receber(f); };
   document.addEventListener("click", (e) => {
@@ -282,7 +301,8 @@ function iniciar() {
     if (d.lliga && !e.ctrlKey && !e.metaKey && !e.shiftKey) { const l = fila.find((x) => x.chave === d.lliga); if (l) { e.preventDefault(); abrirLiga(l); } }
     if (d.lok) precoLote(d.lok);
     if (d.lfora && retirar([d.lfora])) { gravarTempo(); mostrar(); dizer("Carta retirada do lote. Ela está em Vale olhar."); }
-    if (d.ir) { const l = linhas.find((x) => x.chave === d.ir); busca = l.nome; aba = l.bulk ? "bulk" : "feitas"; pos = 0; mostrar(); pos = Math.max(0, fila.indexOf(l)); mostrar(); $("#s-prec").scrollIntoView(); }
+    if (d.ir) { const l = linhas.find((x) => x.chave === d.ir); busca = l.nome; aba = l.bulk ? "bulk" : "feitas"; pos = 0; mostrar(); pos = Math.max(0, fila.indexOf(l)); mostrar(); ir("precificar"); }
+    if (d.etapa) ir(d.etapa);
     if (d.ver) { E.cfg.lote = d.ver; salvar(); mostrar(); }
     if (d.tirar) { E.arquivos.splice(+d.tirar, 1); montar(); salvar(); tudo(); }
     if (d.fora) { E.fora.push(d.fora); delete E.precos[d.fora]; montar(); salvar(); mostrar(); }
@@ -304,7 +324,7 @@ function iniciar() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && e.target.id === "c-meu") return usar();
     if (e.key === "Enter" && e.target.dataset.lpreco) return precoLote(e.target.dataset.lpreco);
-    if ($("#tela").hidden || /INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY/.test(e.target.tagName)) return;
+    if (etapa !== "precificar" || $("#s-cfg").open || $("#tela").hidden || /INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY/.test(e.target.tagName)) return;
     if (e.key === "Enter") $("#c-ok").click(); if (e.key === "ArrowRight") $("#c-prox").click(); if (e.key === "ArrowLeft") $("#c-ant").click();
   });
   $("#b-ok").onclick = () => { const c = Prec.centavos($("#b-preco").value); if (!c) return erro("Digite o preço único do bulk, como 1,99."); erro(""); for (const l of fila) por(l, c, true); if (salvar()) { gravarTempo(); mostrar(); aviso(`${plural(fila.length, "linha", "linhas")} do bulk a ${Prec.brl(c)}.`); } };
@@ -324,8 +344,11 @@ function iniciar() {
   for (const ev of ["pointerdown", "pointermove", "keydown", "wheel", "visibilitychange"]) document.addEventListener(ev, mexeu, { capture: true, passive: true });
   window.addEventListener("pagehide", () => { if (visto) gravarTempo(); });
   window.addEventListener("storage", (e) => { if (e.key === CHT) carregarTempo(); if (e.key === CH) { carregar(); montar(); tudo(); aviso("Atualizado com o que chegou em outra aba."); } });
-  const m = location.hash.match(/^#l=([\w-]+)$/);
-  if (m) history.replaceState(null, "", location.pathname);
-  (m ? receberLeituras(m[1]) : Promise.resolve()).then(() => { tudo(); lorcast(); });
+  const chegar = async () => {
+    const m = location.hash.match(/^#l=([\w-]+)$/); if (!m) return;
+    history.replaceState(null, "", "#arquivo"); await receberLeituras(m[1]);
+  };
+  window.addEventListener("hashchange", () => chegar().then(tudo));
+  chegar().then(() => { tudo(); lorcast(); });
 }
 iniciar();

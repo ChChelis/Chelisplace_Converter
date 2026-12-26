@@ -36,6 +36,9 @@ header{margin-bottom:14px}
 .bot{background:var(--cartao);border:1px solid var(--acento);border-radius:16px;padding:16px}
 .preco{font-size:3.2rem;font-weight:800;line-height:1.1;color:var(--acento)}
 .bot button.acao{margin:10px 0 0}.bot .larga{width:100%}
+.topo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.topo .acao{margin:0}.topo span{margin:0 auto 0 4px}
+.atalhos .peq{font-size:13px;color:var(--suave);margin:0 10px 0 0;min-height:28px}#erro:not(:empty),#aviso:not(:empty){margin:0 0 12px}
+dialog{background:#10131a;color:var(--texto);border:1px solid var(--linha);border-radius:14px;padding:20px;max-width:min(760px,calc(100vw - 24px))}dialog::backdrop{background:#000a}dialog h2{margin-top:0}
 .par{display:flex;gap:8px}.par>*{flex:1;min-width:0}.par input{margin-top:10px}
 .selo{display:none;background:linear-gradient(100deg,#ff9ad5,#ffe58a 28%,#9dffc4 52%,#8fd3ff 76%,#d0a6ff);color:#14101c;font-weight:800;text-align:center;letter-spacing:.14em;border-radius:10px;padding:6px 12px;margin:0 0 10px;font-size:1.25rem}
 .tela.foil .selo{display:block}
@@ -63,34 +66,43 @@ header{margin-bottom:14px}
 </head>
 <body>
 <div id="arte"></div>
-<header><h1>Chelisplace · Precificador de Lorcana</h1><span class="atalhos"><a href="/">LGS Tools</a></span></header>
+<header><h1>Chelisplace · Precificador de Lorcana</h1><span class="atalhos"><button class="peq" id="b-cfg" title="Ajustar a conta do bot" aria-label="Ajustar a conta do bot">⚙ Conta do bot</button> <a href="/">LGS Tools</a></span></header>
 <main>
-<section>
-  <h2>1. Arquivos</h2>
-  <p class="suave">Escolha juntos os arquivos de importação sem preço e o <b>base_precificador.json</b> (decks do meta e menor preço), soltos ou num zip. Tudo fica só neste navegador.</p>
+<div id="erro" class="alerta" role="alert"></div>
+<div id="aviso" class="ok" role="status"></div>
+<section id="s-favorito" hidden>
+  <h2>Primeiro uso: instale o favorito</h2>
+  <p>É ele que lê os preços na Liga. Só precisa fazer isto uma vez em cada navegador.</p>
+  <ol>
+    <li>Mostre a barra de favoritos do Chrome (Ctrl+Shift+B, ou Cmd+Shift+B no Mac).</li>
+    <li>Arraste este botão para ela: <a class="marcador" id="marcador" href="#">Ler preços na Liga</a></li>
+  </ol>
+  <button class="acao" id="v-ok">Já instalei, continuar</button>
+</section>
+<section id="s-arquivo" hidden>
+  <h2>Escolha o arquivo</h2>
+  <p class="suave">Escolha juntos os arquivos de importação sem preço e o <b>base_precificador.json</b> (decks do meta e menor preço), soltos ou num zip. Para continuar de onde parou, escolha a cópia do trabalho. Tudo fica só neste navegador.</p>
   <input id="arquivos" type="file" multiple accept=".csv,.json,.zip" aria-label="Escolher arquivos">
   <div id="carregados" class="suave" style="margin-top:10px"></div>
-  <div id="erro" class="alerta" role="alert"></div>
-  <div id="aviso" class="ok" role="status"></div>
-</section>
-<section id="s-liga" hidden>
-  <h2>2. Ler preços na Liga</h2>
-  <ol>
-    <li>Só na primeira vez: arraste <a class="marcador" id="marcador" href="#">Ler preços na Liga</a> para a barra de favoritos.</li>
-    <li>Escolha o tamanho do lote e abra a Liga. Se ela pedir verificação, espere passar.</li>
-    <li>Na aba da Liga, clique no favorito e deixe a aba aberta. No fim, clique em Levar ao precificador.</li>
-    <li>A Liga deixa ver as vendas de 200 cartas a cada 4 horas. Acima disso, o favorito espera e continua sozinho.</li>
-  </ol>
-  <div class="barra"><div id="l-barra"></div></div>
-  <p id="l-estado" class="suave"></p>
-  <label for="l-tam">Cartas neste lote</label>
-  <select id="l-tam"><option value="10">10 (teste, 4 min)</option><option value="60" selected>60 (24 min)</option><option value="120">120 (48 min)</option><option value="9999">Todas as que faltam</option></select>
-  <button class="acao" id="l-abrir">Abrir a Liga com o lote</button>
-  <button class="acao sec" id="l-copiar">Copiar lote</button>
-  <label><input type="checkbox" id="l-reler"> Reler também as cartas lidas há mais de 7 dias</label>
+  <div id="s-liga" hidden>
+    <h3>Preços da Liga</h3>
+    <div class="barra"><div id="l-barra"></div></div>
+    <p id="l-estado" class="suave"></p>
+    <div id="l-ler">
+      <p>Abra a Liga com o lote, espere a verificação passar e clique no favorito <b>Ler preços na Liga</b>. Deixe a aba aberta e, no fim, clique em Levar ao precificador.</p>
+      <p class="suave">A Liga deixa ver as vendas de 200 cartas a cada 4 horas. Acima disso, o favorito espera e continua sozinho.</p>
+      <label for="l-tam">Cartas neste lote</label>
+      <select id="l-tam"><option value="10">10 (teste, 4 min)</option><option value="60" selected>60 (24 min)</option><option value="120">120 (48 min)</option><option value="9999">Todas as que faltam</option></select>
+      <button class="acao" id="l-abrir">Abrir a Liga com o lote</button>
+      <button class="acao sec" id="l-copiar">Copiar lote</button>
+    </div>
+    <label><input type="checkbox" id="l-reler"> Reler também as cartas lidas há mais de 7 dias</label>
+    <button class="acao" id="v-prec"></button>
+  </div>
+  <p class="suave">Navegador novo ou favorito apagado? <button class="peq" data-etapa="favorito">Instalar o favorito</button></p>
 </section>
 <section id="s-prec" hidden>
-  <h2>3. Precificar</h2>
+  <div class="topo"><button class="acao sec" data-etapa="arquivo">Voltar</button><span class="suave" id="p-falta"></span><button class="acao sec" id="p-exportar" data-etapa="exportar">Exportar no estado atual</button><button class="acao" id="p-proximo" data-etapa="exportar">Próximo</button></div>
   <div class="abas" id="abas"></div>
   <p class="suave" id="t-estado"></p>
   <div id="vazio" class="suave" hidden></div>
@@ -122,15 +134,17 @@ header{margin-bottom:14px}
   </div>
 </section>
 <section id="s-baixar" hidden>
-  <h2>4. Baixar com preço</h2>
+  <h2 id="d-titulo"></h2>
   <p id="d-estado"></p>
   <div class="alerta" id="d-inv" hidden></div>
   <p class="aviso">Antes de subir tudo, importe um arquivo com poucas cartas e confira o preço na loja: o formato do preço ainda não foi testado lá.</p>
   <label for="d-dec">Formato do preço no arquivo</label><select id="d-dec"><option value=",">3,49</option><option value=".">3.49</option></select>
   <button class="acao" id="d-baixar">Baixar arquivos com preço</button>
   <button class="acao sec" id="d-backup">Baixar cópia do trabalho</button>
+  <p class="suave">A cópia do trabalho guarda tudo (leituras, preços e tempo) para continuar depois, aqui ou em outro navegador.</p>
+  <button class="acao sec" data-etapa="precificar">Voltar a precificar</button>
 </section>
-<details class="conf" id="s-cfg" hidden><summary>Ajustar a conta do bot</summary><div id="cfg" class="linha"></div></details>
+<dialog id="s-cfg" aria-labelledby="g-tit"><h2 id="g-tit">Ajustar a conta do bot</h2><p class="suave">Vale na hora para as sugestões. Preço já salvo não muda.</p><div id="cfg" class="linha"></div><form method="dialog"><button class="acao">Fechar</button></form></dialog>
 </main>
 <template id="flut">
 <style>
