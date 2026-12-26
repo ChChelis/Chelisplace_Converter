@@ -2,7 +2,7 @@
 // Página /precificador: guarda tudo no localStorage deste navegador (arquivos, leituras da Liga e preços aceitos).
 const $ = (s) => document.querySelector(s), CH = "precificador_v1", CHT = "precificador_tempo", ESPERA = 20000;
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const vazio = () => ({ arquivos: [], base: null, leituras: {}, falhas: [], precos: {}, conc: {}, off: {}, fora: [], cfg: {}, lote: {}, lorcast: null }); // lote: 1 = desmarcada, 2 = retirada do lote para ver uma a uma
+const vazio = () => ({ arquivos: [], base: null, leituras: {}, falhas: [], precos: {}, off: {}, fora: [], cfg: {}, lote: {}, lorcast: null }); // lote: 1 = desmarcada, 2 = retirada do lote para ver uma a uma
 let E = vazio(), arqs = [], linhas = [], aba = "pend", pos = 0, fila = [], atual = null, busca = "", T = Prec.abrirTempo(), visto = 0, gravado = 0;
 const digitado = new Map(); // preço digitado e ainda não confirmado nas desmarcadas do lote
 const erro = (t) => { $("#erro").textContent = t; }, aviso = (t) => { $("#aviso").textContent = t; };
@@ -25,7 +25,10 @@ const plural = (n, s, p) => `${n.toLocaleString("pt-BR")} ${n === 1 ? s : p}`;
 function montar() {
   arqs = E.arquivos.map((a) => Prec.abrir(a.nome, a.texto));
   linhas = arqs.flatMap((a) => a.linhas);
+  const pares = new Map(), idPar = (l) => [l.carta, l.idioma, l.qual].join("|");
+  for (const l of linhas) { const k = idPar(l); pares.has(k) ? pares.get(k).push(l) : pares.set(k, [l]); }
   for (const l of linhas) {
+    l.par = pares.get(idPar(l)).filter((y) => y.foil !== l.foil);
     l.decks = E.base?.decks[Prec.norm(Prec.base(l.nome))] || null;
     l.menor = E.base?.menor[[l.ed, l.num, l.idioma, l.foil ? 1 : 0].join("|")] ?? null;
     l.bulk = !l.decks && l.menor > 0 && l.menor < 200 && !E.fora.includes(l.chave);
@@ -33,7 +36,16 @@ function montar() {
 }
 const usd = (l) => { const x = E.lorcast?.c[chaveLorcast(l)]; return x ? x[l.foil ? 1 : 0] : null; };
 function chaveLorcast(l) { const p = l.num.match(/^(\w+)-(P\d|PD1|C\d|D23)$/); return p ? p[2] + "|" + p[1] : l.ed.replace(/^LOR/, "") + "|" + l.num; }
-const sug = (l) => Prec.sugerir(l, { leitura: E.leituras[l.carta] || null, menor: l.menor, decks: l.decks, usd: usd(l), conc: E.conc[l.chave] || null, cfg: E.cfg, off: E.off });
+const conta = (l) => Prec.sugerir(l, { leitura: E.leituras[l.carta] || null, menor: l.menor, decks: l.decks, usd: usd(l), cfg: E.cfg, off: E.off });
+// Foil mais barata que a normal da mesma carta, idioma e estado quase sempre é engano. Compara o preço salvo ou, sem ele, a sugestão.
+const valor = (l) => E.precos[l.chave] || conta(l).preco;
+function invertida(l) {
+  const v = valor(l); if (!v) return "";
+  const o = l.par.find((y) => { const w = valor(y); return w && (l.foil ? v < w : w < v); }); if (!o) return "";
+  const [f, n] = l.foil ? [l, o] : [o, l];
+  return `A foil (${Prec.brl(valor(f))}) está mais barata que a normal (${Prec.brl(valor(n))}). Confira as duas.`;
+}
+function sug(l) { const s = conta(l), t = invertida(l); if (t) { s.avisos.unshift(t); s.olhar = true; } return s; }
 
 // ---- arquivos
 async function receber(files) {
@@ -142,6 +154,9 @@ function mostrar() {
   $("#l-abrir").disabled = $("#l-copiar").disabled = !f.length;
   const com = linhas.filter((l) => E.precos[l.chave]).length;
   $("#d-estado").textContent = `${com.toLocaleString("pt-BR")} de ${plural(linhas.length, "linha tem", "linhas têm")} preço. As linhas sem preço vão em branco, e a loja as ignora.`;
+  const inv = linhas.filter((l) => l.foil && E.precos[l.chave] && l.par.some((y) => E.precos[y.chave] > E.precos[l.chave]));
+  $("#d-inv").hidden = !inv.length;
+  $("#d-inv").innerHTML = inv.length ? `<b>${plural(inv.length, "foil está mais barata", "foils estão mais baratas")} que a normal.</b> Confira antes de subir: ${inv.map((l) => `<button class="peq" data-ir="${esc(l.chave)}">${esc(l.nome)} (${esc([l.ed, l.num, l.idioma].join(" "))}): foil ${Prec.brl(E.precos[l.chave])}, normal ${Prec.brl(Math.max(...l.par.map((y) => E.precos[y.chave] || 0)))}</button>`).join(" ")}` : "";
   $("#d-baixar").disabled = !com; $("#d-dec").value = E.cfg.decimal || ",";
 }
 const imagem = (l) => { const id = E.lorcast?.c[chaveLorcast(l)]?.[2]; return id ? `https://cards.lorcast.io/card/digital/normal/${id}.avif` : ""; };
@@ -155,7 +170,7 @@ function cartaLote(l) {
 <div class="ln"><b>${esc(l.nome)}</b><span class="suave">${esc([l.ed, "nº " + l.num, l.idioma, l.qual].join(" "))} · ${l.foil ? "<b>foil</b>" : "não foil"} · ${plural(l.qtd, "unidade", "unidades")}</span></div>
 <div class="lv">${v.length ? `<div class="vend">${barras(v, 34, true)}</div><span class="suave">${v.length > 1 ? `Vendas de ${v[0][0].slice(0, 5)} a ${v[v.length - 1][0].slice(0, 5)}` : `Venda de ${v[0][0].slice(0, 5)}`}</span>` : '<span class="suave">Sem vendas recentes desta versão</span>'}</div>
 <span class="suave lc">${esc(conc.detalhe.replace(/R\$ /g, "R$\u00a0"))}</span>
-<div class="lp"><strong>${Prec.brl(s.preco)}</strong><a href="${esc(linkLiga(l))}" target="_blank" rel="noopener">Ver na Liga</a></div>
+<div class="lp"><strong>${Prec.brl(s.preco)}</strong><a href="${esc(linkLiga(l))}" target="_blank" rel="noopener" data-lliga="${k}">Ver na Liga</a></div>
 <div class="lr"><input data-lpreco="${k}" inputmode="decimal" autocomplete="off" placeholder="Seu preço" aria-label="Seu preço para ${esc(l.nome)}"><button class="acao" data-lok="${k}">Confirmar preço</button><button class="acao sec" data-lfora="${k}">Confirmar retirada</button></div></li>`;
 }
 // Só cria o que mudou: assim confirmar uma carta não apaga o que está digitado nas outras nem move a página.
@@ -200,16 +215,57 @@ function carta(l) {
   const compara = (igual.length ? igual : nf).map((y) => `<div class="fat comp"><span></span><span>Nossa versão não foil<br><span class="suave">Preço que você aceitou (${esc(y.idioma)}, ${esc(y.qual)}); só compara</span></span><span>${Prec.brl(E.precos[y.chave])}</span></div>`).join("");
   $("#c-fat").innerHTML = s.fatores.map((f) => `${f.id === "bh" ? compara : ""}<label class="fat ${E.off[f.id] ? "off" : ""} ${f.tem ? "" : "sem"}"><input type="checkbox" data-fat="${f.id}" ${E.off[f.id] ? "" : "checked"}><span>${esc(f.titulo)}<br><span class="suave">${esc(f.detalhe)}</span></span><span>${esc(f.valor)}</span></label>`).join("");
   $("#c-preco").textContent = s.preco ? Prec.brl(s.preco) : "Sem dado"; $("#c-ok").disabled = !s.preco;
+  $("#c-alt").hidden = !s.alt; if (s.alt) $("#c-alt").textContent = `Usar 60% do médio: ${Prec.brl(s.alt)}`;
   $("#c-conta").textContent = s.preco ? `${Prec.brl(s.bruto)} antes de arredondar. Confiança ${s.confianca}.` : "Leia a carta na Liga ou digite o preço.";
   $("#c-avisos").innerHTML = s.avisos.map((t) => `<p class="aviso" style="margin:8px 0 0">${esc(t)}</p>`).join("");
-  if (troca) { $("#c-conc").value = E.conc[l.chave] ? Prec.brl(E.conc[l.chave]).slice(3) : ""; $("#c-meu").value = ""; }
+  if (troca) { $("#c-meu").value = ""; if (F && aba !== "lote") pintarFlut(l); }
   const p = E.precos[l.chave]; if (p || troca) $("#c-salvo").textContent = p ? "Preço salvo: " + Prec.brl(p) : "";
 }
 function definir(c) {
   const l = atual; if (!l || !c) return;
   por(l, c); if (!salvar()) return; gravarTempo();
   if (aba === "feitas") pos++;
-  mostrar(); $("#c-salvo").textContent = `Salvo: ${l.nome} (${l.foil ? "foil" : "não foil"}) a ${Prec.brl(c)}.`;
+  mostrar(); $("#c-salvo").textContent = `Salvo: ${l.nome} (${l.foil ? "foil" : "não foil"}) a ${Prec.brl(c)}.${invertida(l) ? " Atenção: " + invertida(l) : ""}`;
+}
+
+// ---- janela flutuante: fica por cima de qualquer aba e grava direto aqui
+let F = null; // { w: janela, l: linha mostrada }
+const temFlut = () => "documentPictureInPicture" in window;
+async function abrirLiga(l) {
+  // o Chrome só deixa abrir uma janela por clique: no primeiro abre a flutuante, e o botão dela abre a Liga; com ela aberta, um clique basta
+  if (F || !temFlut()) { window.open(linkLiga(l), "_blank", "noopener"); if (F) pintarFlut(l); return; }
+  try {
+    const w = await documentPictureInPicture.requestWindow({ width: 340, height: 500 }), d = w.document;
+    d.documentElement.lang = "pt-BR"; d.title = "Preço da carta"; d.body.append($("#flut").content.cloneNode(true)); F = { w, l };
+    for (const ev of ["pointerdown", "pointermove", "keydown"]) d.addEventListener(ev, mexeu, { capture: true, passive: true });
+    d.querySelector("#f-form").onsubmit = (e) => { e.preventDefault(); confirmarFlut(Prec.centavos(d.querySelector("#f-preco").value)); };
+    d.querySelector("#f-ok").onclick = () => confirmarFlut(sug(F.l).preco);
+    d.querySelector("#f-alt").onclick = () => confirmarFlut(sug(F.l).alt);
+    d.querySelector("#f-liga").onclick = () => w.open(linkLiga(F.l), "_blank", "noopener");
+    w.addEventListener("pagehide", () => { F = null; });
+    pintarFlut(l);
+  } catch { F = null; erro("O Chrome não abriu a janela flutuante. Clique de novo em Abrir na Liga."); }
+}
+function pintarFlut(l, recado) {
+  const f = (s) => F.w.document.querySelector(s), s = l && sug(l), im = l && imagem(l), p = l && E.precos[l.chave];
+  F.l = l; f("#f-carta").hidden = !l; f("#f-recado").textContent = recado || (p ? "Preço salvo: " + Prec.brl(p) : ""); if (!l) return;
+  f("#f-carta").classList.toggle("foil", l.foil); f("#f-img").hidden = !im; if (im) f("#f-img").src = im;
+  f("#f-nome").textContent = l.nome; f("#f-sub").textContent = `${l.ed} nº ${l.num} · ${l.idioma} · ${l.qual} · ${l.foil ? "FOIL" : "não foil"} · ${plural(l.qtd, "unidade", "unidades")}`;
+  f("#f-sug").textContent = s.preco ? Prec.brl(s.preco) : "Sem dado"; f("#f-ok").disabled = !s.preco;
+  f("#f-alt").hidden = !s.alt; if (s.alt) f("#f-alt").textContent = `Usar 60% do médio: ${Prec.brl(s.alt)}`;
+  f("#f-aviso").textContent = s.avisos.join(" "); f("#f-preco").value = "";
+}
+function confirmarFlut(c) {
+  const l = F?.l; if (!l) return;
+  const d = F.w.document;
+  if (!c) { d.querySelector("#f-recado").textContent = "Digite um preço, como 3,49."; return; }
+  const i = fila.findIndex((x) => x.chave === l.chave);
+  por(l, c, aba === "lote"); delete E.lote[l.chave]; digitado.delete(l.chave);
+  if (!salvar()) { d.querySelector("#f-recado").textContent = "Não consegui guardar. Volte ao precificador."; return; }
+  gravarTempo(); if (aba === "feitas" && i >= 0) pos = i + 1; mostrar();
+  const inv = invertida(l), prox = i < 0 ? l : aba === "feitas" ? fila[pos] : fila[Math.min(i, fila.length - 1)];
+  if (i >= 0 && aba !== "feitas" && aba !== "lote" && prox) { pos = fila.indexOf(prox); mostrar(); }
+  pintarFlut(prox || null, `Salvo: ${l.nome} (${l.foil ? "foil" : "não foil"}) a ${Prec.brl(c)}.${inv ? " Atenção: " + inv : ""}${prox ? "" : " Acabaram as cartas desta aba."}`);
 }
 function baixar(nome, texto, tipo) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([texto], { type: tipo })); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 
@@ -223,8 +279,10 @@ function iniciar() {
   document.addEventListener("click", (e) => {
     const d = e.target.dataset;
     if (d.aba) { aba = d.aba; pos = 0; mostrar(); }
+    if (d.lliga && !e.ctrlKey && !e.metaKey && !e.shiftKey) { const l = fila.find((x) => x.chave === d.lliga); if (l) { e.preventDefault(); abrirLiga(l); } }
     if (d.lok) precoLote(d.lok);
     if (d.lfora && retirar([d.lfora])) { gravarTempo(); mostrar(); dizer("Carta retirada do lote. Ela está em Vale olhar."); }
+    if (d.ir) { const l = linhas.find((x) => x.chave === d.ir); busca = l.nome; aba = l.bulk ? "bulk" : "feitas"; pos = 0; mostrar(); pos = Math.max(0, fila.indexOf(l)); mostrar(); $("#s-prec").scrollIntoView(); }
     if (d.ver) { E.cfg.lote = d.ver; salvar(); mostrar(); }
     if (d.tirar) { E.arquivos.splice(+d.tirar, 1); montar(); salvar(); tudo(); }
     if (d.fora) { E.fora.push(d.fora); delete E.precos[d.fora]; montar(); salvar(); mostrar(); }
@@ -236,13 +294,13 @@ function iniciar() {
     if (t.id === "busca") { const p = t.selectionStart; busca = t.value; pos = 0; mostrar(); $("#busca").focus(); $("#busca").setSelectionRange(p, p); }
     if (d.fat) { t.checked ? delete E.off[d.fat] : (E.off[d.fat] = 1); salvar(); const k = d.fat; mostrar(); $(`[data-fat=${k}]`)?.focus(); }
     if (d.cfg) { const n = parseFloat(t.value); if (n >= 0) E.cfg[d.cfg] = n; else delete E.cfg[d.cfg]; salvar(); mostrar(); }
-    if (t.id === "c-conc" && atual) { const c = Prec.centavos(t.value); c ? (E.conc[atual.chave] = c) : delete E.conc[atual.chave]; salvar(); carta(atual); }
   });
   $("#c-ok").onclick = () => definir(atual && sug(atual).preco);
   const usar = () => { const c = Prec.centavos($("#c-meu").value); c ? definir(c) : ($("#c-salvo").textContent = "Digite um preço, como 3,49."); };
+  $("#c-alt").onclick = () => definir(atual && sug(atual).alt);
   $("#c-usar").onclick = usar;
   $("#c-ant").onclick = () => { pos--; mostrar(); }; $("#c-prox").onclick = () => { pos = (pos + 1) % fila.length; mostrar(); };
-  $("#c-liga").onclick = () => window.open(linkLiga(atual), "_blank", "noopener");
+  $("#c-liga").onclick = () => abrirLiga(atual);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && e.target.id === "c-meu") return usar();
     if (e.key === "Enter" && e.target.dataset.lpreco) return precoLote(e.target.dataset.lpreco);

@@ -56,7 +56,7 @@ function meio(vs) { const u = vs.flatMap((v) => Array(Math.min(v[4], 100)).fill(
 const arredondar = (c, min = 49) => Math.max(min, Math.round((c + 1) / 50) * 50 - 1);
 
 // Lote: sugestão barata, de carta lida e sem aviso nenhum, que dá para aceitar de uma vez.
-const TETO_LOTE = 150, cabeLote = (s) => s.preco > 0 && s.preco <= TETO_LOTE && !s.olhar && !s.avisos.length;
+const TETO_LOTE = 500, cabeLote = (s) => s.preco > 0 && s.preco <= TETO_LOTE && !s.olhar && !s.avisos.length;
 
 // Cronômetro: u e l são ms mexendo uma a uma e em lote; h guarda, por linha, quando o preço foi salvo e se foi em lote.
 const PAUSA = 120000;
@@ -69,7 +69,7 @@ function resumoTempo(T, precos) {
 }
 
 // Uma linha do estoque + o que se sabe da carta -> sugestão explicada. `off` são os fatores desligados.
-function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, conc = null, cfg = {}, off = {} } = {}) {
+function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, cfg = {}, off = {} } = {}) {
   const c = { ...PADRAO, ...cfg }, f = [], avisos = [];
   const usar = (id, titulo, detalhe, valor, tem = true) => { f.push({ id, titulo, detalhe, valor, tem }); return tem && !off[id]; };
   const pct = (n) => !n ? "0%" : (n > 0 ? "+" : "−") + Math.abs(n) + "%";
@@ -84,13 +84,13 @@ function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, co
   const ancoras = [];
   if (usar("vendas", "Vendas recentes", !leitura ? "Ainda não lida na Liga" : vs.length ? `${vezes(un)} em ${vs.length} venda${vs.length > 1 ? "s" : ""}, de ${vs[vs.length - 1][0].slice(0, 5)} a ${vs[0][0].slice(0, 5)}${idi.length >= 3 ? ", " + l.idioma : ", todos os idiomas"}` : "Nenhuma venda desta versão nos últimos 3 meses", mv ? brl(mv) : "sem dado", mv !== null)) ancoras.push(mv);
   const anuncios = leitura ? (l.foil ? (leitura.ex.Foil || 0) + (l.ed === "DLPC1" ? leitura.ex.Promo || 0 : 0) : leitura.ex["Normal / Sem Extras"] || 0) : null;
-  const rc = conc || min, noEstado = leitura ? leitura.uf["Minas Gerais"] || 0 : null;
-  const usaConc = usar("conc", "Concorrência", (conc ? "Preço que você digitou" : faixa ? `Menor, médio e maior: ${faixa.map(brl).join(", ")}` : menor ? "Menor preço do relatório da Liga" : "Sem oferta na Liga") + (anuncios !== null ? `; ${anuncios} anúncio${anuncios === 1 ? "" : "s"}` : ""), rc ? brl(rc) : "sem dado", !!rc);
+  const noEstado = leitura ? leitura.uf["Minas Gerais"] || 0 : null;
+  const usaConc = usar("conc", "Concorrência", (faixa ? `Menor, médio e maior: ${faixa.map(brl).join(", ")}` : menor ? "Menor preço do relatório da Liga" : "Sem oferta na Liga") + (anuncios !== null ? `; ${anuncios} anúncio${anuncios === 1 ? "" : "s"}` : ""), min ? brl(min) : "sem dado", !!min);
   // foil sem venda recente: partir do menor anúncio sugeria muito baixo, então parte do preço médio dos anúncios e não soma porcentagem nenhuma
-  const soMedio = l.foil && mv === null && !conc && !!faixa && usaConc;
+  const soMedio = l.foil && mv === null && !!faixa && usaConc;
   const doMedio = soMedio ? (faixa[1] * c.foilMedio) / 100 : 0, piso = soMedio && doMedio < min; // nunca parte de menos que o menor anúncio
   if (soMedio) f[f.length - 1].valor = brl(Math.round(Math.max(doMedio, min)));
-  if (usaConc) ancoras.push(soMedio ? Math.max(doMedio, min) : rc);
+  if (usaConc) ancoras.push(soMedio ? Math.max(doMedio, min) : min);
   const partida = ancoras.length ? ancoras.reduce((a, b) => a + b, 0) / ancoras.length : 0;
   // quem compra de fora paga carta + frete: em carta barata o frete é quase tudo, em carta cara quase nada. Estoque e raridade só reduzem.
   const freia = [[noEstado, `${noEstado} anúncio${noEstado > 1 ? "s" : ""} em Minas: metade`, 0.5], [l.qtd >= c.estoqueMin, `${l.qtd} no estoque: metade`, 0.5], [l.raridade === "Common", "comum: três quartos", 0.75]].filter((x) => x[0]);
@@ -111,15 +111,17 @@ function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, co
     aj = 0; f.find((x) => x.id === "conc").detalhe += `. Foil sem venda recente: ${piso ? `${c.foilMedio}% do médio fica abaixo do menor anúncio, então vale o menor` : `${c.foilMedio}% do médio`}`;
     for (const x of f) if (["bh", "meta", "estoque", "oferta", "tendencia"].includes(x.id)) { x.valor = "não entra"; x.tem = false; }
   }
-  if (!ancoras.length) return { preco: null, fatores: f, avisos, confianca: "nenhuma", olhar: true };
-  const bruto = partida * (1 + aj / 100), preco = arredondar(bruto, Math.max(1, Math.round(c.minimo * 100)));
+  // com menos de 3 vendas recentes, um segundo preço só para escolher: 60% do médio dos anúncios. Não entra na conta.
+  const chao = Math.max(1, Math.round(c.minimo * 100)), alt = faixa && faixa[1] && vs.length < 3 ? arredondar(faixa[1] * 0.6, chao) : null;
+  if (!ancoras.length) return { preco: null, alt, fatores: f, avisos, confianca: "nenhuma", olhar: true };
+  const bruto = partida * (1 + aj / 100), preco = arredondar(bruto, chao);
   let olhar = false;
-  if (mv && min && !conc && Math.max(mv, min) >= 200 && Math.max(mv / min, min / mv) >= 1.8) { olhar = true; avisos.push(`As vendas saem perto de ${brl(mv)}, mas o menor anúncio é ${brl(min)}. Abra a carta, veja a partir de qual preço há estoque de verdade e digite.`); }
-  else if (faixa && !mv && !conc && faixa[1] >= 200 && faixa[1] / faixa[0] >= 1.8) { olhar = true; avisos.push(`O menor anúncio (${brl(faixa[0])}) está bem longe do médio (${brl(faixa[1])}) e não há vendas para comparar. Vale olhar a lista de lojas.`); }
+  if (mv && min && Math.max(mv, min) >= 200 && Math.max(mv / min, min / mv) >= 1.8) { olhar = true; avisos.push(`As vendas saem perto de ${brl(mv)}, mas o menor anúncio é ${brl(min)}. Abra a carta na Liga, veja a partir de qual preço há estoque de verdade e digite o seu preço.`); }
+  else if (faixa && !mv && faixa[1] >= 200 && faixa[1] / faixa[0] >= 1.8) { olhar = true; avisos.push(`O menor anúncio (${brl(faixa[0])}) está bem longe do médio (${brl(faixa[1])}) e não há vendas para comparar. Vale olhar a lista de lojas.`); }
   if (usaUsd && Math.max(preco / reais, reais / preco) - 1 > c.avisoDolar / 100 && Math.max(preco, reais) >= 200) avisos.push(`Longe do dólar convertido (${brl(reais)}).`);
   if (!leitura) avisos.push("Esta carta ainda não foi lida na Liga.");
-  const confianca = !leitura || !vs.length || (!mv && !conc) ? "baixa" : olhar || vs.length < 3 || ancoras.length < 2 ? "média" : "alta";
-  return { preco, bruto: Math.round(bruto), fatores: f, avisos, confianca, olhar };
+  const confianca = !leitura || !vs.length || !mv ? "baixa" : olhar || vs.length < 3 || ancoras.length < 2 ? "média" : "alta";
+  return { preco, alt: alt === preco ? null : alt, bruto: Math.round(bruto), fatores: f, avisos, confianca, olhar };
 }
 
 // Dados que chegam do favorito pelo endereço: só entra o que tem o formato esperado.
@@ -161,6 +163,6 @@ async function abrirZip(arq, MAX = 20e6) {
   if (!out.length) throw nao("não achei .csv nem .json dentro do zip.");
   return out;
 }
-const api = { abrirZip, PADRAO, brl, centavos, norm, base, abrir, gravar, sugerir, arredondar, meio, validarLeituras, cabeLote, PAUSA, abrirTempo, somarTempo, resumoTempo };
+const api = { abrirZip, PADRAO, brl, centavos, norm, base, abrir, gravar, sugerir, arredondar, meio, validarLeituras, TETO_LOTE, cabeLote, PAUSA, abrirTempo, somarTempo, resumoTempo };
 if (typeof module !== "undefined") module.exports = api; else raiz.Prec = api;
 })(this);

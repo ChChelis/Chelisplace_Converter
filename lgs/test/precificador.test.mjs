@@ -103,7 +103,7 @@ test("sugestão: conta conferida à mão e fatores que desligam", () => {
   assert.equal(s.bruto, 338); assert.equal(s.preco, 349); assert.ok(s.olhar); assert.equal(s.confianca, "média");
   assert.equal(P.sugerir(linha, { ...o, off: { conc: 1, bh: 1, meta: 1, estoque: 1 } }).preco, 399);
   assert.equal(P.sugerir(linha, { ...o, off: { vendas: 1, conc: 1 } }).preco, null);
-  const d = P.sugerir(linha, { ...o, conc: 350 });
+  const d = P.sugerir(linha, { ...o, leitura: { ...leitura, p: { Normal: [350, 400, 500] } } });
   assert.ok(!d.olhar); assert.equal(d.confianca, "alta");
   assert.equal(P.sugerir({ ...linha, foil: true }, { menor: 0 }).preco, null);
   assert.equal(P.sugerir(linha, { menor: 250 }).confianca, "baixa");
@@ -130,8 +130,7 @@ test("foil sem venda recente: 80% do médio, sem porcentagens; o resto da conta 
   assert.ok(s.fatores.filter((f) => ["bh", "meta", "estoque", "oferta"].includes(f.id)).every((f) => f.valor === "não entra"));
   assert.equal(P.sugerir(l, { ...o, cfg: { foilMedio: 90 } }).bruto, 2250);
   assert.equal(P.sugerir(l, { ...o, off: { conc: 1 } }).preco, null);
-  // preço digitado, venda recente ou carta não foil seguem a conta de antes
-  assert.ok(P.sugerir(l, { ...o, conc: 1000 }).bruto > 1100);
+  // venda recente ou carta não foil seguem a conta de antes
   assert.notEqual(P.sugerir(l, { ...o, leitura: { ...x, v: [["24/12/2026", "EN", "NM", 1, 1, 1500]] } }).bruto, 2000);
   assert.ok(P.sugerir({ ...l, foil: false }, o).bruto > 100);
 });
@@ -166,11 +165,17 @@ test("zip: abre csv e json, ignora o resto e avisa quando está ruim", async () 
 });
 
 test("lote só leva sugestão barata sem aviso, e o cronômetro soma só o tempo mexendo", () => {
-  const s = { preco: 150, olhar: false, avisos: [] };
-  assert.deepEqual([s, { ...s, preco: 199 }, { ...s, preco: null }, { ...s, olhar: true }, { ...s, avisos: ["x"] }].map(P.cabeLote), [true, false, false, false, false]);
+  const s = { preco: 499, olhar: false, avisos: [] };
+  assert.deepEqual([s, { ...s, preco: 549 }, { ...s, preco: null }, { ...s, olhar: true }, { ...s, avisos: ["x"] }].map(P.cabeLote), [true, false, false, false, false]);
   const T = P.abrirTempo({ u: "x", l: -5, h: { a: [1, 0], b: [2, 1], c: "lixo" } });
   assert.deepEqual(T, { u: 0, l: 0, h: { a: [1, 0], b: [2, 1] } }); assert.deepEqual(P.abrirTempo(null), { u: 0, l: 0, h: {} });
   P.somarTempo(T, "u", 60000); P.somarTempo(T, "u", P.PAUSA + 1); P.somarTempo(T, "u", -9); P.somarTempo(T, "l", 4000);
   assert.equal(T.u, 60000); assert.equal(T.l, 4000);
   assert.equal(P.resumoTempo(T, { a: 99, b: 99, z: 99 }), "Tempo mexendo: 1 min para 2 linhas, 32 s por linha. Uma a uma: 1, 60 s por linha. Em lote: 1, 4 s por linha. Pausa acima de 2 minutos não conta. 1 preço salvo antes do cronômetro, sem medição.");
+});
+test("com menos de 3 vendas recentes, segundo preço de 60% do médio, sem mudar a sugestão", () => {
+  const l = { ...linha, foil: true }, v = (n) => Array.from({ length: n }, () => ["24/12/2026", "EN", "NM", 1, 1, 1500]);
+  const x = (n) => P.sugerir(l, { leitura: { p: { Foil: [1000, 2500, 4000] }, ex: { Foil: 3 }, uf: {}, r: null, q4: 0, v: v(n) } });
+  assert.deepEqual([0, 2, 3].map((n) => x(n).alt), [1499, 1499, null]);
+  assert.equal(x(0).preco, 1999); assert.equal(P.sugerir(l, { menor: 250 }).alt, null);
 });

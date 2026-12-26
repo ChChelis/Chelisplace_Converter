@@ -9,11 +9,15 @@ Sugere preço carta a carta para o estoque da loja virtual. Sem servidor: arquiv
 4. Aceitar ou trocar o preço e baixar o mesmo CSV com a coluna Preço preenchida (o resto sai igual, byte a byte).
 
 ## Em lote e cronômetro
-- **Em lote** lista as pendentes já lidas com sugestão até R$ 1,50 e sem nenhum aviso (`cabeLote`). A desmarcada abre um campo de preço; sem preço, "Confirmar retirada" (ou aceitar o lote) a tira daqui e ela aparece em "Vale olhar" (`estado.lote`: 1 desmarcada, 2 retirada). Em grade ou lista (`cfg.lote`), com foto, últimas 5 vendas, anúncios, destaque de foil e link da Liga.
+- **Em lote** lista as pendentes já lidas com sugestão até R$ 5,00 (`TETO_LOTE`) e sem nenhum aviso (`cabeLote`). A desmarcada abre um campo de preço; sem preço, "Confirmar retirada" (ou aceitar o lote) a tira daqui e ela aparece em "Vale olhar" (`estado.lote`: 1 desmarcada, 2 retirada). Em grade ou lista (`cfg.lote`), com foto, últimas 5 vendas, anúncios, destaque de foil e link da Liga.
 - O cronômetro soma o intervalo entre dois sinais de atividade (mouse, teclado, troca de aba) quando ele é de até 2 minutos, separado em uma a uma e em lote. Fica em `precificador_tempo`, fora do `precificador_v1`, e vai em `tempo` na cópia do trabalho. Preços salvos antes dele aparecem como não medidos.
 
+## Janela flutuante e foil invertida
+- "Abrir na Liga" usa a Document Picture-in-Picture (Chrome de computador): janela sempre por cima, que grava direto no precificador. O Chrome só abre uma janela por clique; por isso o primeiro clique abre a flutuante e o botão dela abre a Liga. Não dá para deixá-la transparente nem escolher a posição: o conteúdo esmaece sem o mouse, e a pessoa arrasta pela barra. Sem suporte, abre só a Liga.
+- Foil mais barata que a normal da mesma carta, idioma e estado vira aviso (sai do lote e entra em "Vale olhar") e, com os dois preços salvos, aparece na seção de baixar.
+
 ## Limites decididos
-- Só lê o que a Liga mostra em texto. Preço e quantidade de cada loja são desenhados fora do texto: não decifrar. A pessoa digita "Preço em que a concorrência tem estoque de verdade".
+- Só lê o que a Liga mostra em texto. Preço e quantidade de cada loja são desenhados fora do texto: não decifrar. Nas cartas sinalizadas, a pessoa olha na Liga e digita o preço final.
 - Bloqueio (HTTP 4xx) para na hora. Verificação de segurança: só espera até 40 s, nunca clica. Ritmo fixo.
 - Preço da carta só aparece depois que a página roda: `fetch` do HTML não serve.
 
@@ -30,7 +34,7 @@ Sugere preço carta a carta para o estoque da loja virtual. Sem servidor: arquiv
 | PREC-99 | Outro | Sim |
 
 ## Conta (`sugerir`, em `lgs/precificador.js`)
-Média entre o preço do meio das vendas da mesma versão e a concorrência; depois as porcentagens de compra em BH, meta, estoque, pouca oferta e tendência; arredonda para ,49 ou ,99, nunca abaixo da sugestão mínima (R$ 0,49, editável). O dólar só avisa. Compra em BH: `50 × 10 ÷ (10 + preço em R$)` %, porque o frete pesa muito na carta barata e pouco na cara; cai à metade com anúncio em Minas, à metade com estoque alto e a três quartos em carta comum. Foil sem venda recente (e sem preço digitado) usa 80% do preço médio dos anúncios, com o menor anúncio como piso, e não soma nenhuma porcentagem: nas 53 foils sem venda que Chelis precificou até 26/12/2026, a mediana de preço aceito ÷ médio foi 0,79. Porcentagens são palpites iniciais, editáveis na página.
+Média entre o preço do meio das vendas da mesma versão e a concorrência; depois as porcentagens de compra em BH, meta, estoque, pouca oferta e tendência; arredonda para ,49 ou ,99, nunca abaixo da sugestão mínima (R$ 0,49, editável). O dólar só avisa. Compra em BH: `50 × 10 ÷ (10 + preço em R$)` %, porque o frete pesa muito na carta barata e pouco na cara; cai à metade com anúncio em Minas, à metade com estoque alto e a três quartos em carta comum. Foil sem venda recente usa 80% do preço médio dos anúncios, com o menor anúncio como piso, e não soma nenhuma porcentagem: nas 53 foils sem venda que Chelis precificou até 26/12/2026, a mediana de preço aceito ÷ médio foi 0,79. Com menos de 3 vendas recentes aparece um segundo botão com 60% do preço médio dos anúncios (`alt`), que não mexe na sugestão. Porcentagens são palpites iniciais, editáveis na página.
 
 Testes: `node --test lgs/test/precificador.test.mjs`.
 

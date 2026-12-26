@@ -102,8 +102,8 @@ header{margin-bottom:14px}
     <aside class="bot">
       <div class="selo">PREÇO DA FOIL</div><div class="suave" id="c-tit"></div><div class="preco" id="c-preco"></div><div class="suave" id="c-conta"></div>
       <div id="c-avisos"></div>
-      <label for="c-conc">Preço em que a concorrência tem estoque de verdade</label><input id="c-conc" inputmode="decimal" class="larga" autocomplete="off">
       <button class="acao larga" id="c-ok">Aceitar (Enter)</button>
+      <button class="acao sec larga" id="c-alt" hidden></button>
       <div class="par"><input id="c-meu" inputmode="decimal" placeholder="Outro preço" aria-label="Outro preço" autocomplete="off"><button class="acao sec" id="c-usar">Usar</button></div>
       <div class="par"><button class="acao sec" id="c-ant">Anterior</button><button class="acao sec" id="c-prox">Próxima</button></div>
       <button class="acao sec larga" id="c-liga">Abrir na Liga</button>
@@ -111,7 +111,7 @@ header{margin-bottom:14px}
     </aside>
   </div>
   <div id="lote" hidden>
-    <p class="suave">Sugestões até R$ 1,50, sem nenhum alerta. Desmarque a que não concordar: digite o seu preço ou retire do lote, e ela fica em Vale olhar para avaliar com calma depois.</p>
+    <p class="suave">Sugestões até R$ 5,00, sem nenhum alerta. Desmarque a que não concordar: digite o seu preço ou retire do lote, e ela fica em Vale olhar para avaliar com calma depois.</p>
     <div class="abas barra-lote"><button class="acao" id="o-ok"></button><span class="suave" id="o-nota"></span><button data-ver="grade">Grade</button><button data-ver="lista">Lista</button></div>
     <ul id="o-lista"></ul>
   </div>
@@ -124,6 +124,7 @@ header{margin-bottom:14px}
 <section id="s-baixar" hidden>
   <h2>4. Baixar com preço</h2>
   <p id="d-estado"></p>
+  <div class="alerta" id="d-inv" hidden></div>
   <p class="aviso">Antes de subir tudo, importe um arquivo com poucas cartas e confira o preço na loja: o formato do preço ainda não foi testado lá.</p>
   <label for="d-dec">Formato do preço no arquivo</label><select id="d-dec"><option value=",">3,49</option><option value=".">3.49</option></select>
   <button class="acao" id="d-baixar">Baixar arquivos com preço</button>
@@ -131,6 +132,25 @@ header{margin-bottom:14px}
 </section>
 <details class="conf" id="s-cfg" hidden><summary>Ajustar a conta do bot</summary><div id="cfg" class="linha"></div></details>
 </main>
+<template id="flut">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;padding:10px 12px;background:#10131a;color:#eef0f5;font:15px/1.35 system-ui,sans-serif}
+.arraste{margin:0 0 8px;color:#9aa2b5;font-size:13px}
+#f-carta{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px}#f-img{width:104px;min-height:145px;background:#1a1f2b;border-radius:7px}.foil #f-img{outline:3px solid #ffe58a;box-shadow:0 0 0 5px #d0a6ff}
+#f-selo{display:none;background:linear-gradient(100deg,#ff9ad5,#ffe58a 28%,#9dffc4 52%,#8fd3ff 76%,#d0a6ff);color:#14101c;font-weight:800;text-align:center;letter-spacing:.14em;border-radius:6px;margin-bottom:6px}.foil #f-selo{display:block}
+#f-nome{font-weight:700}.m{color:#9aa2b5;font-size:13px}#f-sug{font-size:28px;font-weight:800;color:#f2b84b;line-height:1.2;white-space:nowrap}#f-aviso{color:#f2b84b;font-size:13px;grid-column:1/-1}
+#f-acoes{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}form{display:flex;gap:8px;margin:0}input,button{font:inherit;min-height:40px;border-radius:9px;border:1px solid #3a4256;background:#08090c;color:inherit;padding:0 12px}input{flex:1;min-width:0}button{cursor:pointer;font-weight:600;background:#1a1f2b}#f-ok,#f-confirmar{background:#f2b84b;color:#1b1200;border-color:#f2b84b}button:disabled{opacity:.5}
+:focus-visible{outline:2px solid #f2b84b;outline-offset:2px}#f-recado{margin:10px 0 0;font-size:14px}
+#f-img,.dado,#f-acoes,.arraste,#f-recado{transition:opacity .15s}
+html:not(:hover) body:not(:focus-within) :is(#f-img,.arraste,#f-recado){opacity:.4}html:not(:hover) body:not(:focus-within) .dado{opacity:.7}html:not(:hover) body:not(:focus-within) #f-acoes{opacity:.15}
+</style>
+<p class="arraste">Arraste pela barra de cima da janela</p>
+<div id="f-carta"><img id="f-img" alt=""><div class="dado"><div id="f-selo">FOIL</div><div id="f-nome"></div><div id="f-sub" class="m"></div><div class="m" style="margin-top:8px">O bot sugere</div><div id="f-sug"></div></div>
+<div id="f-aviso" class="dado"></div>
+<div id="f-acoes"><button id="f-liga">Abrir esta carta na Liga</button><button id="f-ok">Aceitar a sugestão</button><button id="f-alt" hidden></button><form id="f-form"><input id="f-preco" inputmode="decimal" autocomplete="off" placeholder="Outro preço" aria-label="Outro preço"><button id="f-confirmar">Confirmar</button></form></div></div>
+<p id="f-recado" role="status"></p>
+</template>
 <script src="precificador.js"></script>
 <script src="precificador_coleta.js"></script>
 <script src="precificador_pag.js"></script>
