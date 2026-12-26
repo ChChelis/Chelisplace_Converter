@@ -2,9 +2,9 @@
 // Página /precificador: guarda tudo no localStorage deste navegador (arquivos, leituras da Liga e preços aceitos).
 const $ = (s) => document.querySelector(s), CH = "precificador_v1", CHT = "precificador_tempo", ESPERA = 20000;
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const vazio = () => ({ arquivos: [], base: null, leituras: {}, falhas: [], precos: {}, conc: {}, off: {}, fora: [], cfg: {}, lorcast: null });
+const vazio = () => ({ arquivos: [], base: null, leituras: {}, falhas: [], precos: {}, conc: {}, off: {}, fora: [], cfg: {}, lote: {}, lorcast: null }); // lote: 1 = desmarcada, 2 = retirada do lote para ver uma a uma
 let E = vazio(), arqs = [], linhas = [], aba = "pend", pos = 0, fila = [], atual = null, busca = "", T = Prec.abrirTempo(), visto = 0, gravado = 0;
-const semLote = new Set(); // desmarcadas na lista do lote
+const digitado = new Map(); // preço digitado e ainda não confirmado nas desmarcadas do lote
 const erro = (t) => { $("#erro").textContent = t; }, aviso = (t) => { $("#aviso").textContent = t; };
 function carregar() { try { E = { ...vazio(), ...JSON.parse(localStorage.getItem(CH)) }; } catch {} }
 function salvar() {
@@ -120,7 +120,7 @@ function tudo() {
 const ABAS = { pend: "A precificar", olhar: "Vale olhar", lote: "Em lote", bulk: "Bulk", feitas: "Precificadas" };
 function mostrar() {
   if (!linhas.length) return;
-  const at = linhas.filter((l) => !l.bulk), pend = at.filter((l) => !E.precos[l.chave]), g = { pend, olhar: pend.filter((l) => E.leituras[l.carta] && sug(l).olhar), lote: pend.filter((l) => E.leituras[l.carta] && Prec.cabeLote(sug(l))), bulk: linhas.filter((l) => l.bulk), feitas: at.filter((l) => E.precos[l.chave]) };
+  const at = linhas.filter((l) => !l.bulk), pend = at.filter((l) => !E.precos[l.chave]), g = { pend, olhar: pend.filter((l) => E.lote[l.chave] === 2 || (E.leituras[l.carta] && sug(l).olhar)), lote: pend.filter((l) => E.lote[l.chave] !== 2 && E.leituras[l.carta] && Prec.cabeLote(sug(l))), bulk: linhas.filter((l) => l.bulk), feitas: at.filter((l) => E.precos[l.chave]) };
   $("#abas").innerHTML = Object.entries(ABAS).map(([k, t]) => `<button data-aba="${k}" aria-pressed="${k === aba}">${t} ${g[k].length}</button>`).join("") + `<input id="busca" type="search" placeholder="Buscar carta" aria-label="Buscar carta" value="${esc(busca)}">`;
   const q = Prec.norm(busca); fila = g[aba].filter((l) => !q || Prec.norm(l.nome).includes(q));
   if (aba !== "bulk") fila.sort((a, b) => !!E.leituras[b.carta] - !!E.leituras[a.carta] || (b.decks?.[2] || 0) - (a.decks?.[2] || 0) || a.nome.localeCompare(b.nome));
@@ -131,7 +131,7 @@ function mostrar() {
     atual = null; botaoLote();
     const ver = E.cfg.lote === "lista" ? "lista" : "grade";
     for (const b of document.querySelectorAll("[data-ver]")) b.setAttribute("aria-pressed", b.dataset.ver === ver);
-    $("#o-lista").className = "lt " + ver; $("#o-lista").innerHTML = fila.map(cartaLote).join("");
+    $("#o-lista").className = "lt " + ver; listarLote();
   } else if (aba === "bulk") {
     $("#b-ok").textContent = `Aplicar a ${plural(fila.length, "linha", "linhas")}`; $("#b-ok").disabled = !fila.length;
     $("#b-lista").innerHTML = fila.map((l) => `<tr><td><button class="peq" data-fora="${esc(l.chave)}">Tirar</button></td><td>${esc(l.nome)}</td><td>${esc([l.ed, l.num, l.idioma, l.foil ? "foil" : ""].join(" "))}</td><td class="n">${l.qtd}</td><td class="n">${Prec.brl(l.menor)}</td><td class="n">${E.precos[l.chave] ? Prec.brl(E.precos[l.chave]) : ""}</td></tr>`).join("");
@@ -151,13 +151,39 @@ const vendas = (l, n) => (E.leituras[l.carta]?.v || []).filter((r) => !!r[3] ===
 function barras(v, alt, curto) { const mx = Math.max(...v.map((r) => r[5]), 1); return v.map((r) => `<i style="height:${Math.round((r[5] / mx) * alt)}px" data-v="${curto ? "" : r[4] + "×"}${Prec.brl(r[5]).slice(3)}" title="${esc(`${r[0]} ${r[1]} ${r[2]}: ${r[4]} × ${Prec.brl(r[5])}`)}"></i>`).join(""); }
 function cartaLote(l) {
   const s = sug(l), v = vendas(l, 5), im = imagem(l), k = esc(l.chave), conc = s.fatores.find((f) => f.id === "conc");
-  return `<li class="${l.foil ? "foil" : ""}"><label class="lf"><input type="checkbox" data-lote="${k}" ${semLote.has(l.chave) ? "" : "checked"} aria-label="Aceitar ${esc(l.nome)}${l.foil ? " foil" : ""} a ${Prec.brl(s.preco)}">${im ? `<img src="${im}" alt="" loading="lazy">` : '<span class="semfoto">Sem imagem</span>'}${l.foil ? '<span class="selo">FOIL</span>' : ""}</label>
+  return `<li class="${l.foil ? "foil" : ""}"><label class="lf"><input type="checkbox" data-lote="${k}" checked aria-label="Aceitar ${esc(l.nome)}${l.foil ? " foil" : ""} a ${Prec.brl(s.preco)}">${im ? `<img src="${im}" alt="" loading="lazy">` : '<span class="semfoto">Sem imagem</span>'}${l.foil ? '<span class="selo">FOIL</span>' : ""}</label>
 <div class="ln"><b>${esc(l.nome)}</b><span class="suave">${esc([l.ed, "nº " + l.num, l.idioma, l.qual].join(" "))} · ${l.foil ? "<b>foil</b>" : "não foil"} · ${plural(l.qtd, "unidade", "unidades")}</span></div>
 <div class="lv">${v.length ? `<div class="vend">${barras(v, 34, true)}</div><span class="suave">${v.length > 1 ? `Vendas de ${v[0][0].slice(0, 5)} a ${v[v.length - 1][0].slice(0, 5)}` : `Venda de ${v[0][0].slice(0, 5)}`}</span>` : '<span class="suave">Sem vendas recentes desta versão</span>'}</div>
 <span class="suave lc">${esc(conc.detalhe.replace(/R\$ /g, "R$\u00a0"))}</span>
-<div class="lp"><strong>${Prec.brl(s.preco)}</strong><a href="${esc(linkLiga(l))}" target="_blank" rel="noopener">Ver na Liga</a></div></li>`;
+<div class="lp"><strong>${Prec.brl(s.preco)}</strong><a href="${esc(linkLiga(l))}" target="_blank" rel="noopener">Ver na Liga</a></div>
+<div class="lr"><input data-lpreco="${k}" inputmode="decimal" autocomplete="off" placeholder="Seu preço" aria-label="Seu preço para ${esc(l.nome)}"><button class="acao" data-lok="${k}">Confirmar preço</button><button class="acao sec" data-lfora="${k}">Confirmar retirada</button></div></li>`;
 }
-function botaoLote() { const n = fila.filter((l) => !semLote.has(l.chave)).length; $("#o-ok").textContent = `Aceitar ${plural(n, "preço", "preços")}`; $("#o-ok").disabled = !n; }
+// Só cria o que mudou: assim confirmar uma carta não apaga o que está digitado nas outras nem move a página.
+function listarLote() {
+  const ul = $("#o-lista"), velhos = new Map([...ul.children].map((e) => [e.dataset.k, e]));
+  const novos = fila.map((l) => {
+    const h = cartaLote(l), v = velhos.get(l.chave); let e = v;
+    if (v?.html !== h) { const t = document.createElement("template"); t.innerHTML = h; e = t.content.firstElementChild; e.html = h; e.dataset.k = l.chave; }
+    e.querySelector("[data-lote]").checked = !E.lote[l.chave]; if (e !== v) e.querySelector("[data-lpreco]").value = digitado.get(l.chave) || "";
+    return e;
+  });
+  const fica = new Set(novos); for (const e of [...ul.children]) if (!fica.has(e)) e.remove();
+  if (novos.some((e, i) => ul.children[i] !== e)) ul.replaceChildren(...novos);
+}
+// recado na barra presa ao topo do lote, que é onde a pessoa está olhando
+function dizer(t) { aviso(t); $("#o-nota").textContent = t; }
+function precoLote(k) {
+  const l = fila.find((x) => x.chave === k), c = Prec.centavos(digitado.get(k)); if (!l) return;
+  if (!c) return dizer(`${l.nome}: digite um preço, como 3,49, ou clique em Confirmar retirada.`);
+  por(l, c, true); delete E.lote[k]; digitado.delete(k); if (!salvar()) return;
+  gravarTempo(); mostrar(); dizer(`Salvo: ${l.nome} (${l.foil ? "foil" : "não foil"}) a ${Prec.brl(c)}.`);
+}
+function retirar(ks) { for (const k of ks) { E.lote[k] = 2; digitado.delete(k); } return salvar(); }
+function botaoLote() {
+  const n = fila.filter((l) => !E.lote[l.chave]).length, m = fila.filter((l) => E.lote[l.chave] && !digitado.get(l.chave)).length;
+  $("#o-ok").textContent = n ? `Aceitar ${plural(n, "preço", "preços")}` : `Retirar ${plural(m, "desmarcada", "desmarcadas")}`; $("#o-ok").disabled = !n && !m;
+  $("#o-nota").textContent = n && m ? `${plural(m, "desmarcada sem preço vai", "desmarcadas sem preço vão")} para Vale olhar.` : "";
+}
 function carta(l) {
   const troca = atual?.chave !== l.chave; atual = l;
   const x = E.leituras[l.carta], s = sug(l), im = imagem(l);
@@ -197,13 +223,16 @@ function iniciar() {
   document.addEventListener("click", (e) => {
     const d = e.target.dataset;
     if (d.aba) { aba = d.aba; pos = 0; mostrar(); }
+    if (d.lok) precoLote(d.lok);
+    if (d.lfora && retirar([d.lfora])) { gravarTempo(); mostrar(); dizer("Carta retirada do lote. Ela está em Vale olhar."); }
     if (d.ver) { E.cfg.lote = d.ver; salvar(); mostrar(); }
     if (d.tirar) { E.arquivos.splice(+d.tirar, 1); montar(); salvar(); tudo(); }
     if (d.fora) { E.fora.push(d.fora); delete E.precos[d.fora]; montar(); salvar(); mostrar(); }
   });
   document.addEventListener("input", (e) => {
     const t = e.target, d = t.dataset;
-    if (d.lote) { t.checked ? semLote.delete(d.lote) : semLote.add(d.lote); botaoLote(); }
+    if (d.lote) { t.checked ? delete E.lote[d.lote] : (E.lote[d.lote] = 1); if (t.checked) { digitado.delete(d.lote); t.closest("li").querySelector("[data-lpreco]").value = ""; } salvar(); botaoLote(); }
+    if (d.lpreco) { t.value.trim() ? digitado.set(d.lpreco, t.value) : digitado.delete(d.lpreco); botaoLote(); }
     if (t.id === "busca") { const p = t.selectionStart; busca = t.value; pos = 0; mostrar(); $("#busca").focus(); $("#busca").setSelectionRange(p, p); }
     if (d.fat) { t.checked ? delete E.off[d.fat] : (E.off[d.fat] = 1); salvar(); const k = d.fat; mostrar(); $(`[data-fat=${k}]`)?.focus(); }
     if (d.cfg) { const n = parseFloat(t.value); if (n >= 0) E.cfg[d.cfg] = n; else delete E.cfg[d.cfg]; salvar(); mostrar(); }
@@ -216,11 +245,18 @@ function iniciar() {
   $("#c-liga").onclick = () => window.open(linkLiga(atual), "_blank", "noopener");
   document.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && e.target.id === "c-meu") return usar();
+    if (e.key === "Enter" && e.target.dataset.lpreco) return precoLote(e.target.dataset.lpreco);
     if ($("#tela").hidden || /INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY/.test(e.target.tagName)) return;
     if (e.key === "Enter") $("#c-ok").click(); if (e.key === "ArrowRight") $("#c-prox").click(); if (e.key === "ArrowLeft") $("#c-ant").click();
   });
   $("#b-ok").onclick = () => { const c = Prec.centavos($("#b-preco").value); if (!c) return erro("Digite o preço único do bulk, como 1,99."); erro(""); for (const l of fila) por(l, c, true); if (salvar()) { gravarTempo(); mostrar(); aviso(`${plural(fila.length, "linha", "linhas")} do bulk a ${Prec.brl(c)}.`); } };
-  $("#o-ok").onclick = () => { const f = fila.filter((l) => !semLote.has(l.chave)); for (const l of f) { const c = sug(l).preco; if (c) por(l, c, true); } if (salvar()) { gravarTempo(); mostrar(); aviso(`${plural(f.length, "preço aceito", "preços aceitos")} em lote. Para mudar algum, abra Precificadas.`); } };
+  $("#o-ok").onclick = () => {
+    const f = fila.filter((l) => !E.lote[l.chave]), r = fila.filter((l) => E.lote[l.chave] && !digitado.get(l.chave)), d = fila.length - f.length - r.length;
+    for (const l of f) { const c = sug(l).preco; if (c) por(l, c, true); }
+    if (!retirar(r.map((l) => l.chave))) return;
+    gravarTempo(); mostrar();
+    dizer([f.length ? `${plural(f.length, "preço aceito", "preços aceitos")} em lote. Para mudar algum, abra Precificadas.` : "", r.length ? `${plural(r.length, "carta retirada está", "cartas retiradas estão")} em Vale olhar.` : "", d ? `${plural(d, "carta tem preço digitado e não confirmado", "cartas têm preço digitado e não confirmado")}: ainda está aqui.` : ""].filter(Boolean).join(" "));
+  };
   $("#l-abrir").onclick = async () => { const w = window.open("about:blank", "_blank"), c = await lote(); if (!w) return erro("O navegador bloqueou a aba da Liga. Permita pop-ups para este site e clique de novo."); w.opener = null; w.location.href = "https://www.ligalorcana.com.br/?view=cards/search#lote=" + c; };
   $("#l-copiar").onclick = async () => { try { await navigator.clipboard.writeText(await lote()); aviso("Lote copiado. Cole no quadro que o favorito mostra na Liga."); } catch { erro("O navegador não deixou copiar o lote."); } };
   $("#l-reler").onchange = mostrar;
