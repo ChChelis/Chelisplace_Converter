@@ -285,7 +285,7 @@ function confirmarFlut(c) {
 }
 function baixar(nome, texto, tipo) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([texto], { type: tipo })); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 
-const CFG = { bh: "Comprar em BH: aumento máximo (%)", bhMeio: "Comprar em BH: preço em que cai à metade (R$)", foilMedio: "Foil sem venda: % do preço médio", meta: "Aumento do meta (%)", metaMin: "Meta a partir de (% das partidas)", estoque: "Desconto de estoque alto (%)", estoqueMin: "Estoque alto a partir de", escassez: "Aumento por pouca oferta (%)", escassezMax: "Pouca oferta até (anúncios)", tendencia: "Tendência (%)", minimo: "Sugestão mínima (R$)", dolar: "Dólar (R$)", avisoDolar: "Avisar longe do dólar (%)" };
+const CFG = { bh: "Comprar em BH: aumento máximo (%)", bhMeio: "Comprar em BH: preço em que cai à metade (R$)", foilMedio: "Foil sem venda: % do preço médio", foilPiso: "Foil com venda: mínimo em % do preço médio", meta: "Aumento do meta (%)", metaMin: "Meta a partir de (% das partidas)", estoque: "Desconto de estoque alto (%)", estoqueMin: "Estoque alto a partir de", escassez: "Aumento por pouca oferta (%)", escassezMax: "Pouca oferta até (anúncios)", tendencia: "Tendência (%)", minimo: "Sugestão mínima (R$)", dolar: "Dólar (R$)", avisoDolar: "Avisar longe do dólar (%)" };
 function iniciar() {
   carregar(); carregarTempo(); try { montar(); } catch (e) { erro("O trabalho guardado não abriu: " + e.message); E.arquivos = []; montar(); }
   $("#marcador").href = "javascript:" + encodeURIComponent(`${lerCartaTexto.toString()};(${coletaPrecos.toString()})(${JSON.stringify(location.origin + "/precificador")},${ESPERA})`);

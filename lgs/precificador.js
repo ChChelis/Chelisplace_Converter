@@ -2,7 +2,7 @@
 // Regras do precificador: lê e grava o CSV da Loja Virtual da Liga e sugere o preço. Dinheiro em centavos inteiros. Navegador e Node.
 (function (raiz) {
 const CAMPO_PRECO = 14, COLUNAS = 21;
-const PADRAO = { bh: 50, bhMeio: 10, foilMedio: 80, meta: 10, metaMin: 5, estoque: 5, estoqueMin: 8, escassez: 10, escassezMax: 5, tendencia: 5, minimo: 0.49, dolar: 5.5, avisoDolar: 40, decimal: "," };
+const PADRAO = { bh: 50, bhMeio: 10, foilMedio: 80, foilPiso: 40, meta: 10, metaMin: 5, estoque: 5, estoqueMin: 8, escassez: 10, escassezMax: 5, tendencia: 5, minimo: 0.49, dolar: 5.5, avisoDolar: 40, decimal: "," };
 
 const brl = (c) => "R$ " + (c / 100).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 function centavos(t) {
@@ -114,7 +114,11 @@ function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, cf
   // com menos de 3 vendas recentes, um segundo preço só para escolher: 60% do médio dos anúncios. Não entra na conta.
   const chao = Math.max(1, Math.round(c.minimo * 100)), alt = faixa && faixa[1] && vs.length < 3 ? arredondar(faixa[1] * 0.6, chao) : null;
   if (!ancoras.length) return { preco: null, alt, fatores: f, avisos, confianca: "nenhuma", olhar: true };
-  const bruto = partida * (1 + aj / 100), preco = arredondar(bruto, chao);
+  let bruto = partida * (1 + aj / 100);
+  // foil com venda, mas anunciada bem mais caro: não sugere menos que uma parte do médio (nos 540 preços de Chelis ele subia para 40 a 50%)
+  const pisoFoil = l.foil && mv && faixa && usaConc && faixa[1] >= 2 * bruto ? (faixa[1] * c.foilPiso) / 100 : 0;
+  if (pisoFoil > bruto) { bruto = pisoFoil; f.find((x) => x.id === "conc").detalhe += `. Médio de pelo menos o dobro da conta: vale ${c.foilPiso}% do médio`; }
+  const preco = arredondar(bruto, chao);
   let olhar = false;
   if (mv && min && Math.max(mv, min) >= 200 && Math.max(mv / min, min / mv) >= 1.8) { olhar = true; avisos.push(`As vendas saem perto de ${brl(mv)}, mas o menor anúncio é ${brl(min)}. Abra a carta na Liga, veja a partir de qual preço há estoque de verdade e digite o seu preço.`); }
   else if (faixa && !mv && faixa[1] >= 200 && faixa[1] / faixa[0] >= 1.8) { olhar = true; avisos.push(`O menor anúncio (${brl(faixa[0])}) está bem longe do médio (${brl(faixa[1])}) e não há vendas para comparar. Vale olhar a lista de lojas.`); }

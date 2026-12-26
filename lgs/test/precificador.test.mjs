@@ -179,3 +179,8 @@ test("com menos de 3 vendas recentes, segundo preço de 60% do médio, sem mudar
   assert.deepEqual([0, 2, 3].map((n) => x(n).alt), [1499, 1499, null]);
   assert.equal(x(0).preco, 1999); assert.equal(P.sugerir(l, { menor: 250 }).alt, null);
 });
+test("foil com venda e médio de pelo menos o dobro da conta: nunca abaixo de 40% do médio", () => {
+  const f = (foil, medio, cfg) => P.sugerir({ ...linha, foil }, { cfg, off: { bh: 1, meta: 1, estoque: 1, oferta: 1, tendencia: 1 }, leitura: { p: { [foil ? "Foil" : "Normal"]: [1000, medio, 9000] }, ex: {}, uf: {}, r: null, q4: 0, v: [["24/12/2026", "EN", "NM", foil ? 1 : 0, 1, 1000]] } });
+  assert.deepEqual([1900, 2400, 5000].map((m) => f(true, m).bruto), [1000, 1000, 2000]); // 40% de 24,00 fica abaixo da conta: não baixa
+  assert.equal(f(false, 5000).bruto, 1000); assert.equal(f(true, 5000, { foilPiso: 0 }).bruto, 1000);
+});
