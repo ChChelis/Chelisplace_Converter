@@ -79,18 +79,18 @@ dialog{background:#10131a;color:var(--texto);border:1px solid var(--linha);borde
     <li>Abra a <a href="https://www.ligalorcana.com.br/" target="_blank" rel="noopener">LigaLorcana</a> neste mesmo navegador e entre na sua conta. Sem login, a Liga não mostra as vendas.</li>
     <li>Volte para esta página e clique em <b>Já instalei, continuar</b>. Não clique no favorito ainda: ele precisa da lista de cartas, que sai do seu arquivo.</li>
   </ol>
-  <h3>Como usar depois, a cada arquivo novo</h3>
-  <ol>
-    <li>Suba o arquivo na próxima tela e clique em <b>Abrir a Liga com o lote</b>. A Liga abre em outra aba, já com a lista de cartas.</li>
-    <li>Se a Liga pedir verificação, espere passar.</li>
-    <li>Nessa aba da Liga, clique no favorito <b>Ler preços na Liga</b>. Um quadro mostra o andamento, uma carta a cada 24 segundos.</li>
-    <li>Deixe a aba aberta até aparecer <b>Lote pronto</b> e clique em <b>Levar ao precificador</b>.</li>
-  </ol>
   <button class="acao" id="v-ok">Já instalei, continuar</button>
 </section>
 <section id="s-arquivo" hidden>
-  <h2>Escolha o arquivo</h2>
-  <p class="suave">Escolha juntos os arquivos de importação sem preço e o <b>base_precificador.json</b> (decks do meta e menor preço), soltos ou num zip. Para continuar de onde parou, escolha a cópia do trabalho. Tudo fica só neste navegador.</p>
+  <h2>Suba o CSV da coleção que você quer precificar</h2>
+  <p>O arquivo precisa estar no <b>formato de importação da Loja Virtual</b> da Liga (.csv), com a coluna de preço vazia. Escolha junto o <b>base_precificador.json</b>, que traz os decks do meta e o menor preço. Podem ir soltos ou num zip.</p>
+  <p class="suave">Para continuar de onde parou em outro navegador, escolha só a cópia do trabalho. Tudo fica guardado apenas neste navegador.</p>
+  <ol id="a-passos">
+    <li>Suba os arquivos aqui embaixo.</li>
+    <li>Clique em <b>Abrir a Liga com o lote</b>, que aparece depois de subir. A Liga abre em outra aba, já com a lista de cartas. Você precisa estar logado nela.</li>
+    <li>Se a Liga pedir verificação, espere passar. Nessa aba, clique no favorito <b>Ler preços na Liga</b>.</li>
+    <li>Deixe a aba aberta até aparecer <b>Lote pronto</b> e clique em <b>Levar ao precificador</b>.</li>
+  </ol>
   <input id="arquivos" type="file" multiple accept=".csv,.json,.zip" aria-label="Escolher arquivos">
   <div id="carregados" class="suave" style="margin-top:10px"></div>
   <div id="s-liga" hidden>
@@ -98,11 +98,6 @@ dialog{background:#10131a;color:var(--texto);border:1px solid var(--linha);borde
     <div class="barra"><div id="l-barra"></div></div>
     <p id="l-estado" class="suave"></p>
     <div id="l-ler">
-      <ol>
-        <li>Escolha o tamanho do lote e clique em <b>Abrir a Liga com o lote</b>. Você precisa estar logado na Liga.</li>
-        <li>Se ela pedir verificação, espere passar. Na aba da Liga, clique no favorito <b>Ler preços na Liga</b>.</li>
-        <li>Deixe a aba aberta até aparecer <b>Lote pronto</b> e clique em <b>Levar ao precificador</b>.</li>
-      </ol>
       <p class="suave">A Liga deixa ver as vendas de 200 cartas a cada 4 horas. Acima disso, o favorito espera e continua sozinho.</p>
       <label for="l-tam">Cartas neste lote</label>
       <select id="l-tam"><option value="10">10 (teste, 4 min)</option><option value="60" selected>60 (24 min)</option><option value="120">120 (48 min)</option><option value="9999">Todas as que faltam</option></select>

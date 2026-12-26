@@ -137,7 +137,7 @@ function ir(x) { erro(""); aviso(""); if (location.hash === "#" + x) abrirEtapa(
 
 function tudo() {
   const tem = linhas.length > 0;
-  $("#s-liga").hidden = !tem; abrirEtapa();
+  $("#s-liga").hidden = !tem; if (!tem) $("#a-passos").hidden = false; abrirEtapa();
   $("#carregados").innerHTML = E.arquivos.map((a, i) => `${esc(a.nome)}: ${plural(arqs[i].linhas.length, "linha", "linhas")} <button class="peq" data-tirar="${i}">Tirar</button>`).concat(tem ? [E.base ? `Base de ${esc(E.base.data)}` : '<span class="aviso">Falta o base_precificador.json: sem ele não há decks do meta nem bulk.</span>'] : []).join("<br>");
   if (tem) mostrar();
 }
@@ -163,7 +163,7 @@ function mostrar() {
   const f = faltamLer(), lidas = new Set(at.map((l) => l.carta).filter((k) => E.leituras[k])).size, tot = new Set(at.map((l) => l.carta)).size;
   $("#l-barra").style.width = (tot ? (100 * lidas) / tot : 0) + "%";
   $("#l-estado").textContent = `${lidas} de ${plural(tot, "carta lida", "cartas lidas")}.` + (f.length ? ` Faltam ${f.length}: cerca de ${Math.ceil((f.length * (ESPERA + 4000)) / 60000)} minutos no total.` : " Não falta nenhuma.") + (tot && !lidas ? " Este navegador não tem nenhuma leitura guardada. Se você já leu em outro Chrome, suba os arquivos naquele." : "") + (E.falhas.length ? ` ${plural(E.falhas.length, "não achada", "não achadas")} na Liga.` : "");
-  $("#l-ler").hidden = !f.length;
+  $("#l-ler").hidden = $("#a-passos").hidden = !f.length;
   const com = linhas.filter((l) => E.precos[l.chave]).length, falta = linhas.length - com;
   $("#v-prec").textContent = com ? "Continuar precificando" : "Começar a precificar"; $("#v-prec").classList.toggle("sec", f.length > 0);
   $("#p-falta").textContent = falta ? `${plural(falta, "linha sem preço", "linhas sem preço")} de ${linhas.length.toLocaleString("pt-BR")}` : "Tudo precificado";
