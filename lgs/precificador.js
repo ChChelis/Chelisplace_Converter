@@ -2,7 +2,7 @@
 // Regras do precificador: lê e grava o CSV da Loja Virtual da Liga e sugere o preço. Dinheiro em centavos inteiros. Navegador e Node.
 (function (raiz) {
 const CAMPO_PRECO = 14, COLUNAS = 21;
-const PADRAO = { bh: 50, bhMeio: 10, foilMedio: 80, meta: 10, metaMin: 5, estoque: 5, estoqueMin: 8, escassez: 10, escassezMax: 5, tendencia: 5, minimo: 0.99, dolar: 5.5, avisoDolar: 40, decimal: "," };
+const PADRAO = { bh: 50, bhMeio: 10, foilMedio: 80, meta: 10, metaMin: 5, estoque: 5, estoqueMin: 8, escassez: 10, escassezMax: 5, tendencia: 5, minimo: 0.49, dolar: 5.5, avisoDolar: 40, decimal: "," };
 
 const brl = (c) => "R$ " + (c / 100).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 function centavos(t) {
@@ -53,7 +53,7 @@ function gravar(arq, precos, decimal = ",") {
 
 // valor do meio, com cada unidade vendida contando uma vez
 function meio(vs) { const u = vs.flatMap((v) => Array(Math.min(v[4], 100)).fill(v[5])).sort((a, b) => a - b); return u.length ? u[Math.floor((u.length - 1) / 2)] : null; }
-const arredondar = (c, min = 99) => Math.max(min, Math.round((c + 1) / 50) * 50 - 1);
+const arredondar = (c, min = 49) => Math.max(min, Math.round((c + 1) / 50) * 50 - 1);
 
 // Lote: sugestão barata, de carta lida e sem aviso nenhum, que dá para aceitar de uma vez.
 const TETO_LOTE = 150, cabeLote = (s) => s.preco > 0 && s.preco <= TETO_LOTE && !s.olhar && !s.avisos.length;
