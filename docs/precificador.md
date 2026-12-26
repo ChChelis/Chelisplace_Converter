@@ -26,7 +26,7 @@ Sugere preço carta a carta para o estoque da loja virtual. Sem servidor: arquiv
 | PREC-99 | Outro | Sim |
 
 ## Conta (`sugerir`, em `lgs/precificador.js`)
-Média entre o preço do meio das vendas da mesma versão e a concorrência; depois as porcentagens de compra em BH, meta, estoque, pouca oferta e tendência; arredonda para ,49 ou ,99. O dólar só avisa. Compra em BH: `50 × 10 ÷ (10 + preço em R$)` %, porque o frete pesa muito na carta barata e pouco na cara; cai à metade com anúncio em Minas, à metade com estoque alto e a três quartos em carta comum. Foil sem venda recente (e sem preço digitado) usa 80% do preço médio dos anúncios e não soma nenhuma porcentagem: nas 53 foils sem venda que Chelis precificou até 26/12/2026, a mediana de preço aceito ÷ médio foi 0,79. Porcentagens são palpites iniciais, editáveis na página.
+Média entre o preço do meio das vendas da mesma versão e a concorrência; depois as porcentagens de compra em BH, meta, estoque, pouca oferta e tendência; arredonda para ,49 ou ,99. O dólar só avisa. Compra em BH: `50 × 10 ÷ (10 + preço em R$)` %, porque o frete pesa muito na carta barata e pouco na cara; cai à metade com anúncio em Minas, à metade com estoque alto e a três quartos em carta comum. Foil sem venda recente (e sem preço digitado) usa 80% do preço médio dos anúncios, com o menor anúncio como piso, e não soma nenhuma porcentagem: nas 53 foils sem venda que Chelis precificou até 26/12/2026, a mediana de preço aceito ÷ médio foi 0,79. Porcentagens são palpites iniciais, editáveis na página.
 
 Testes: `node --test lgs/test/precificador.test.mjs`.
 

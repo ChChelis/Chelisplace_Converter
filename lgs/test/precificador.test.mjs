@@ -113,7 +113,7 @@ test("carta só em foil e venda antiga (lidos na Liga em 24/12/2026)", () => {
   const s = P.sugerir({ ...linha, foil: true, qtd: 1 }, { leitura: x });
   assert.deepEqual(s.avisos, []); assert.equal(s.confianca, "baixa");
   assert.equal(s.fatores.find((f) => f.id === "vendas").tem, false);
-  assert.equal(s.preco, 43899);  // 80% de 549 = 439,20
+  assert.equal(s.bruto, 54900);  // 80% de 549 fica abaixo do único anúncio: vale o piso
 });
 test("comprar em BH pesa na carta barata e some na cara; estoque e raridade só reduzem", () => {
   const b = (menor, l = {}, o = {}) => P.sugerir({ ...linha, qtd: 1, raridade: "Rare", ...l }, { menor, ...o }).bruto;
@@ -136,7 +136,7 @@ test("foil sem venda recente: 80% do médio, sem porcentagens; o resto da conta 
   assert.ok(P.sugerir({ ...l, foil: false }, o).bruto > 100);
 });
 test("dinheiro e entrada não confiável", () => {
-  assert.deepEqual(["1,99", "R$ 1.234,50", "3.5", "0", "abc", "-1", ""].map(P.centavos), [199, 123450, 350, null, null, null, null]);
+  assert.deepEqual(["1,99", "R$ 1.234,50", "3.5", ",99", "R$ ,5", ".99", "0", ",00", ",", "abc", "-1", ""].map(P.centavos), [199, 123450, 350, 99, 50, 99, null, null, null, null, null, null]);
   assert.deepEqual([30, 120, 225, 358, 1000].map(P.arredondar), [49, 99, 249, 349, 999]);
   assert.throws(() => P.validarLeituras({}), /incompletos/);
   const v = P.validarLeituras({ lidas: { "LOR1|1": { t: 1798151487878, p: { "Normal": [1, 2, 3], x: ["<b>", 1, 1] }, v: [["<img>", "EN", "NM", 0, 1, 1]], uf: { SP: "9" }, ex: {} }, "<x>|1": { t: 1 } } });

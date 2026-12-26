@@ -8,7 +8,7 @@ const brl = (c) => "R$ " + (c / 100).toFixed(2).replace(".", ",").replace(/\B(?=
 function centavos(t) {
   let s = String(t ?? "").replace(/[R$\s]/g, "");
   if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
-  return /^\d+(\.\d{1,2})?$/.test(s) && +s > 0 ? Math.round(+s * 100) : null;
+  return /^\d*(\.\d{1,2})?$/.test(s) && +s > 0 ? Math.round(+s * 100) : null;
 }
 const norm = (s) => String(s).normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
 const base = (s) => String(s).replace(/ \((Epic|Enchanted|Iconic|Alternate Art|Errata Version|Store Championship[^)]*|[^)]*Promo[^)]*)\)$/, "");
@@ -75,8 +75,9 @@ function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, co
   const usaConc = usar("conc", "Concorrência", (conc ? "Preço que você digitou" : faixa ? `Menor, médio e maior: ${faixa.map(brl).join(", ")}` : menor ? "Menor preço do relatório da Liga" : "Sem oferta na Liga") + (anuncios !== null ? `; ${anuncios} anúncio${anuncios === 1 ? "" : "s"}` : ""), rc ? brl(rc) : "sem dado", !!rc);
   // foil sem venda recente: partir do menor anúncio sugeria muito baixo, então parte do preço médio dos anúncios e não soma porcentagem nenhuma
   const soMedio = l.foil && mv === null && !conc && !!faixa && usaConc;
-  if (soMedio) f[f.length - 1].valor = brl(Math.round((faixa[1] * c.foilMedio) / 100));
-  if (usaConc) ancoras.push(soMedio ? (faixa[1] * c.foilMedio) / 100 : rc);
+  const doMedio = soMedio ? (faixa[1] * c.foilMedio) / 100 : 0, piso = soMedio && doMedio < min; // nunca parte de menos que o menor anúncio
+  if (soMedio) f[f.length - 1].valor = brl(Math.round(Math.max(doMedio, min)));
+  if (usaConc) ancoras.push(soMedio ? Math.max(doMedio, min) : rc);
   const partida = ancoras.length ? ancoras.reduce((a, b) => a + b, 0) / ancoras.length : 0;
   // quem compra de fora paga carta + frete: em carta barata o frete é quase tudo, em carta cara quase nada. Estoque e raridade só reduzem.
   const freia = [[noEstado, `${noEstado} anúncio${noEstado > 1 ? "s" : ""} em Minas: metade`, 0.5], [l.qtd >= c.estoqueMin, `${l.qtd} no estoque: metade`, 0.5], [l.raridade === "Common", "comum: três quartos", 0.75]].filter((x) => x[0]);
@@ -94,7 +95,7 @@ function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, co
   const usaUsd = usar("usd", "Dólar (TCGplayer)", usd ? `US$ ${usd.toFixed(2).replace(".", ",")}; só compara` : "Sem preço em dólar", reais ? brl(reais) : "sem dado", !!reais);
 
   if (soMedio) {
-    aj = 0; f.find((x) => x.id === "conc").detalhe += `. Foil sem venda recente: ${c.foilMedio}% do médio`;
+    aj = 0; f.find((x) => x.id === "conc").detalhe += `. Foil sem venda recente: ${piso ? `${c.foilMedio}% do médio fica abaixo do menor anúncio, então vale o menor` : `${c.foilMedio}% do médio`}`;
     for (const x of f) if (["bh", "meta", "estoque", "oferta", "tendencia"].includes(x.id)) { x.valor = "não entra"; x.tem = false; }
   }
   if (!ancoras.length) return { preco: null, fatores: f, avisos, confianca: "nenhuma", olhar: true };
