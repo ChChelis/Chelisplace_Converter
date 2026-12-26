@@ -36,6 +36,11 @@ header{margin-bottom:14px}
 .preco{font-size:3.2rem;font-weight:800;line-height:1.1;color:var(--acento)}
 .bot button.acao{margin:10px 0 0}.bot .larga{width:100%}
 .par{display:flex;gap:8px}.par>*{flex:1;min-width:0}.par input{margin-top:10px}
+.selo{display:none;background:linear-gradient(100deg,#ff9ad5,#ffe58a 28%,#9dffc4 52%,#8fd3ff 76%,#d0a6ff);color:#14101c;font-weight:800;text-align:center;letter-spacing:.14em;border-radius:10px;padding:6px 12px;margin:0 0 10px;font-size:1.25rem}
+.tela.foil .selo{display:block}
+.tela.foil img{outline:5px solid #ffe58a;box-shadow:0 0 0 9px #d0a6ff,0 0 46px #8fd3ff99}
+.tela.foil .foto .selo{margin:0 0 18px}
+.tela.foil .bot{border:3px solid #d0a6ff}
 .rolagem{max-height:460px;overflow:auto}
 @media(max-width:1020px){.tela{grid-template-columns:190px minmax(0,1fr)}.bot{grid-column:1/-1}}
 @media(max-width:620px){.tela{grid-template-columns:minmax(0,1fr)}.fat>span:last-child{white-space:normal;text-align:right}.tela>.foto{max-width:180px}section{padding:14px}.abas input{margin:0;width:100%}}
@@ -74,12 +79,12 @@ header{margin-bottom:14px}
   <div class="abas" id="abas"></div>
   <div id="vazio" class="suave" hidden></div>
   <div class="tela" id="tela" hidden>
-    <div class="foto"><img id="c-img" alt=""><p class="suave" id="c-est"></p></div>
+    <div class="foto"><div class="selo">✦ FOIL ✦</div><img id="c-img" alt=""><p class="suave" id="c-est"></p></div>
     <div><h2 id="c-nome"></h2><div class="suave" id="c-sub"></div>
       <div class="vend" id="c-vend"></div><div class="suave" id="c-vendt"></div>
       <div id="c-fat"></div></div>
     <aside class="bot">
-      <div class="suave">O bot sugere</div><div class="preco" id="c-preco"></div><div class="suave" id="c-conta"></div>
+      <div class="selo">PREÇO DA FOIL</div><div class="suave" id="c-tit"></div><div class="preco" id="c-preco"></div><div class="suave" id="c-conta"></div>
       <div id="c-avisos"></div>
       <label for="c-conc">Preço em que a concorrência tem estoque de verdade</label><input id="c-conc" inputmode="decimal" class="larga" autocomplete="off">
       <button class="acao larga" id="c-ok">Aceitar (Enter)</button>

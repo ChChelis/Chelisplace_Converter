@@ -132,7 +132,8 @@ function carta(l) {
   const troca = atual?.chave !== l.chave; atual = l;
   const x = E.leituras[l.carta], s = sug(l), id = E.lorcast?.c[chaveLorcast(l)]?.[2], im = id ? `https://cards.lorcast.io/card/digital/normal/${id}.avif` : "";
   if ($("#c-img").getAttribute("src") !== im) { im ? $("#c-img").setAttribute("src", im) : $("#c-img").removeAttribute("src"); $("#arte").style.backgroundImage = im ? `url("${im}")` : ""; }
-  $("#c-img").alt = l.nome; $("#c-nome").textContent = l.nome;
+  $("#c-img").alt = l.nome + (l.foil ? " (foil)" : ""); $("#c-nome").textContent = l.nome;
+  $("#tela").classList.toggle("foil", l.foil); $("#c-tit").textContent = l.foil ? "O bot sugere para a versão foil" : "O bot sugere para a versão normal (não foil)"; $("#c-ok").textContent = l.foil ? "Aceitar preço da FOIL (Enter)" : "Aceitar (Enter)";
   $("#c-sub").textContent = `${l.ed} nº ${l.num} · ${l.raridade} · ${l.idioma} · ${l.foil ? "foil" : "não foil"} · ${l.qual} · ${pos + 1} de ${fila.length}`;
   $("#c-est").textContent = `${plural(l.qtd, "unidade", "unidades")} no nosso estoque` + (x ? `. Liga lida em ${new Date(x.t).toLocaleDateString("pt-BR")}.` : ". Ainda não lida na Liga.");
   const v = (x?.v || []).filter((r) => !!r[3] === l.foil).slice(0, 8).reverse(), mx = Math.max(...v.map((r) => r[5]), 1);
