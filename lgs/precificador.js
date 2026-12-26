@@ -2,7 +2,7 @@
 // Regras do precificador: lê e grava o CSV da Loja Virtual da Liga e sugere o preço. Dinheiro em centavos inteiros. Navegador e Node.
 (function (raiz) {
 const CAMPO_PRECO = 14, COLUNAS = 21;
-const PADRAO = { bh: 50, bhMeio: 10, meta: 10, metaMin: 5, estoque: 5, estoqueMin: 8, escassez: 10, escassezMax: 5, tendencia: 5, dolar: 5.5, avisoDolar: 40, decimal: "," };
+const PADRAO = { bh: 50, bhMeio: 10, foilMedio: 80, meta: 10, metaMin: 5, estoque: 5, estoqueMin: 8, escassez: 10, escassezMax: 5, tendencia: 5, dolar: 5.5, avisoDolar: 40, decimal: "," };
 
 const brl = (c) => "R$ " + (c / 100).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 function centavos(t) {
@@ -73,7 +73,10 @@ function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, co
   const anuncios = leitura ? (l.foil ? (leitura.ex.Foil || 0) + (l.ed === "DLPC1" ? leitura.ex.Promo || 0 : 0) : leitura.ex["Normal / Sem Extras"] || 0) : null;
   const rc = conc || min, noEstado = leitura ? leitura.uf["Minas Gerais"] || 0 : null;
   const usaConc = usar("conc", "Concorrência", (conc ? "Preço que você digitou" : faixa ? `Menor, médio e maior: ${faixa.map(brl).join(", ")}` : menor ? "Menor preço do relatório da Liga" : "Sem oferta na Liga") + (anuncios !== null ? `; ${anuncios} anúncio${anuncios === 1 ? "" : "s"}` : ""), rc ? brl(rc) : "sem dado", !!rc);
-  if (usaConc) ancoras.push(rc);
+  // foil sem venda recente: partir do menor anúncio sugeria muito baixo, então parte do preço médio dos anúncios e não soma porcentagem nenhuma
+  const soMedio = l.foil && mv === null && !conc && !!faixa && usaConc;
+  if (soMedio) f[f.length - 1].valor = brl(Math.round((faixa[1] * c.foilMedio) / 100));
+  if (usaConc) ancoras.push(soMedio ? (faixa[1] * c.foilMedio) / 100 : rc);
   const partida = ancoras.length ? ancoras.reduce((a, b) => a + b, 0) / ancoras.length : 0;
   // quem compra de fora paga carta + frete: em carta barata o frete é quase tudo, em carta cara quase nada. Estoque e raridade só reduzem.
   const freia = [[noEstado, `${noEstado} anúncio${noEstado > 1 ? "s" : ""} em Minas: metade`, 0.5], [l.qtd >= c.estoqueMin, `${l.qtd} no estoque: metade`, 0.5], [l.raridade === "Common", "comum: três quartos", 0.75]].filter((x) => x[0]);
@@ -90,6 +93,10 @@ function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, co
   const reais = usd ? Math.round(usd * c.dolar * 100) : null;
   const usaUsd = usar("usd", "Dólar (TCGplayer)", usd ? `US$ ${usd.toFixed(2).replace(".", ",")}; só compara` : "Sem preço em dólar", reais ? brl(reais) : "sem dado", !!reais);
 
+  if (soMedio) {
+    aj = 0; f.find((x) => x.id === "conc").detalhe += `. Foil sem venda recente: ${c.foilMedio}% do médio`;
+    for (const x of f) if (["bh", "meta", "estoque", "oferta", "tendencia"].includes(x.id)) { x.valor = "não entra"; x.tem = false; }
+  }
   if (!ancoras.length) return { preco: null, fatores: f, avisos, confianca: "nenhuma", olhar: true };
   const bruto = partida * (1 + aj / 100), preco = arredondar(bruto);
   let olhar = false;

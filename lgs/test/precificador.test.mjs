@@ -113,7 +113,7 @@ test("carta só em foil e venda antiga (lidos na Liga em 24/12/2026)", () => {
   const s = P.sugerir({ ...linha, foil: true, qtd: 1 }, { leitura: x });
   assert.deepEqual(s.avisos, []); assert.equal(s.confianca, "baixa");
   assert.equal(s.fatores.find((f) => f.id === "vendas").tem, false);
-  assert.equal(s.preco, 60899);  // 549 + 10% de pouca oferta + 0,89% de BH = 608,81
+  assert.equal(s.preco, 43899);  // 80% de 549 = 439,20
 });
 test("comprar em BH pesa na carta barata e some na cara; estoque e raridade só reduzem", () => {
   const b = (menor, l = {}, o = {}) => P.sugerir({ ...linha, qtd: 1, raridade: "Rare", ...l }, { menor, ...o }).bruto;
@@ -122,6 +122,18 @@ test("comprar em BH pesa na carta barata e some na cara; estoque e raridade só 
   assert.equal(b(1000, { raridade: "Common" }), 1188);
   assert.equal(b(1000, { qtd: 8 }, { off: { estoque: 1 } }), 1125);
   assert.equal(b(1000, {}, { cfg: { bh: 0 } }), 1000);
+});
+test("foil sem venda recente: 80% do médio, sem porcentagens; o resto da conta não muda", () => {
+  const x = { p: { Normal: [100, 200, 300], Foil: [1000, 2500, 4000] }, ex: { "Normal / Sem Extras": 9, Foil: 3 }, uf: {}, r: null, q4: 0, v: [] };
+  const l = { ...linha, foil: true, raridade: "Rare" }, o = { leitura: x, decks: [5, 4, 20.5] }, s = P.sugerir(l, o);
+  assert.equal(s.bruto, 2000); assert.equal(s.preco, 1999);
+  assert.ok(s.fatores.filter((f) => ["bh", "meta", "estoque", "oferta"].includes(f.id)).every((f) => f.valor === "não entra"));
+  assert.equal(P.sugerir(l, { ...o, cfg: { foilMedio: 90 } }).bruto, 2250);
+  assert.equal(P.sugerir(l, { ...o, off: { conc: 1 } }).preco, null);
+  // preço digitado, venda recente ou carta não foil seguem a conta de antes
+  assert.ok(P.sugerir(l, { ...o, conc: 1000 }).bruto > 1100);
+  assert.notEqual(P.sugerir(l, { ...o, leitura: { ...x, v: [["24/12/2026", "EN", "NM", 1, 1, 1500]] } }).bruto, 2000);
+  assert.ok(P.sugerir({ ...l, foil: false }, o).bruto > 100);
 });
 test("dinheiro e entrada não confiável", () => {
   assert.deepEqual(["1,99", "R$ 1.234,50", "3.5", "0", "abc", "-1", ""].map(P.centavos), [199, 123450, 350, null, null, null, null]);
