@@ -137,7 +137,7 @@ test("foil sem venda recente: 80% do médio, sem porcentagens; o resto da conta 
 });
 test("dinheiro e entrada não confiável", () => {
   assert.deepEqual(["1,99", "R$ 1.234,50", "3.5", ",99", "R$ ,5", ".99", "0", ",00", ",", "abc", "-1", ""].map(P.centavos), [199, 123450, 350, 99, 50, 99, null, null, null, null, null, null]);
-  assert.deepEqual([30, 120, 225, 358, 1000].map(P.arredondar), [49, 99, 249, 349, 999]);
+  assert.deepEqual([30, 120, 225, 358, 1000].map(P.arredondar), [99, 99, 249, 349, 999]);
   assert.throws(() => P.validarLeituras({}), /incompletos/);
   const v = P.validarLeituras({ lidas: { "LOR1|1": { t: 1798151487878, p: { "Normal": [1, 2, 3], x: ["<b>", 1, 1] }, v: [["<img>", "EN", "NM", 0, 1, 1]], uf: { SP: "9" }, ex: {} }, "<x>|1": { t: 1 } } });
   assert.deepEqual(Object.keys(v.lidas), ["LOR1|1"]); assert.deepEqual(v.lidas["LOR1|1"].p, { Normal: [1, 2, 3] }); assert.deepEqual(v.lidas["LOR1|1"].v, []); assert.deepEqual(v.lidas["LOR1|1"].uf, {});

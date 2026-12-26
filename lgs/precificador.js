@@ -53,7 +53,7 @@ function gravar(arq, precos, decimal = ",") {
 
 // valor do meio, com cada unidade vendida contando uma vez
 function meio(vs) { const u = vs.flatMap((v) => Array(Math.min(v[4], 100)).fill(v[5])).sort((a, b) => a - b); return u.length ? u[Math.floor((u.length - 1) / 2)] : null; }
-const arredondar = (c) => Math.max(49, Math.round((c + 1) / 50) * 50 - 1);
+const arredondar = (c) => Math.max(99, Math.round((c + 1) / 50) * 50 - 1);
 
 // Uma linha do estoque + o que se sabe da carta -> sugestão explicada. `off` são os fatores desligados.
 function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, conc = null, cfg = {}, off = {} } = {}) {
