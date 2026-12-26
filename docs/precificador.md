@@ -8,6 +8,10 @@ Sugere preço carta a carta para o estoque da loja virtual. Sem servidor: arquiv
 3. O favorito **Ler preços na Liga** (`coletaPrecos`) abre uma carta por vez num quadro da própria Liga, a cada 24 s, e devolve em `#l=`. O progresso fica no `localStorage` da Liga (`precificador_lote`).
 4. Aceitar ou trocar o preço e baixar o mesmo CSV com a coluna Preço preenchida (o resto sai igual, byte a byte).
 
+## Em lote e cronômetro
+- **Em lote** lista as pendentes já lidas com sugestão até R$ 1,50 e sem nenhum aviso (`cabeLote`). As desmarcadas continuam em "A precificar".
+- O cronômetro soma o intervalo entre dois sinais de atividade (mouse, teclado, troca de aba) quando ele é de até 2 minutos, separado em uma a uma e em lote. Fica em `precificador_tempo`, fora do `precificador_v1`, e vai em `tempo` na cópia do trabalho. Preços salvos antes dele aparecem como não medidos.
+
 ## Limites decididos
 - Só lê o que a Liga mostra em texto. Preço e quantidade de cada loja são desenhados fora do texto: não decifrar. A pessoa digita "Preço em que a concorrência tem estoque de verdade".
 - Bloqueio (HTTP 4xx) para na hora. Verificação de segurança: só espera até 40 s, nunca clica. Ritmo fixo.
@@ -26,7 +30,7 @@ Sugere preço carta a carta para o estoque da loja virtual. Sem servidor: arquiv
 | PREC-99 | Outro | Sim |
 
 ## Conta (`sugerir`, em `lgs/precificador.js`)
-Média entre o preço do meio das vendas da mesma versão e a concorrência; depois as porcentagens de compra em BH, meta, estoque, pouca oferta e tendência; arredonda para ,49 ou ,99, nunca abaixo de R$ 0,99. O dólar só avisa. Compra em BH: `50 × 10 ÷ (10 + preço em R$)` %, porque o frete pesa muito na carta barata e pouco na cara; cai à metade com anúncio em Minas, à metade com estoque alto e a três quartos em carta comum. Foil sem venda recente (e sem preço digitado) usa 80% do preço médio dos anúncios, com o menor anúncio como piso, e não soma nenhuma porcentagem: nas 53 foils sem venda que Chelis precificou até 26/12/2026, a mediana de preço aceito ÷ médio foi 0,79. Porcentagens são palpites iniciais, editáveis na página.
+Média entre o preço do meio das vendas da mesma versão e a concorrência; depois as porcentagens de compra em BH, meta, estoque, pouca oferta e tendência; arredonda para ,49 ou ,99, nunca abaixo da sugestão mínima (R$ 0,99, editável). O dólar só avisa. Compra em BH: `50 × 10 ÷ (10 + preço em R$)` %, porque o frete pesa muito na carta barata e pouco na cara; cai à metade com anúncio em Minas, à metade com estoque alto e a três quartos em carta comum. Foil sem venda recente (e sem preço digitado) usa 80% do preço médio dos anúncios, com o menor anúncio como piso, e não soma nenhuma porcentagem: nas 53 foils sem venda que Chelis precificou até 26/12/2026, a mediana de preço aceito ÷ médio foi 0,79. Porcentagens são palpites iniciais, editáveis na página.
 
 Testes: `node --test lgs/test/precificador.test.mjs`.
 

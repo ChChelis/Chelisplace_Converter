@@ -2,7 +2,7 @@
 // Regras do precificador: lê e grava o CSV da Loja Virtual da Liga e sugere o preço. Dinheiro em centavos inteiros. Navegador e Node.
 (function (raiz) {
 const CAMPO_PRECO = 14, COLUNAS = 21;
-const PADRAO = { bh: 50, bhMeio: 10, foilMedio: 80, meta: 10, metaMin: 5, estoque: 5, estoqueMin: 8, escassez: 10, escassezMax: 5, tendencia: 5, dolar: 5.5, avisoDolar: 40, decimal: "," };
+const PADRAO = { bh: 50, bhMeio: 10, foilMedio: 80, meta: 10, metaMin: 5, estoque: 5, estoqueMin: 8, escassez: 10, escassezMax: 5, tendencia: 5, minimo: 0.99, dolar: 5.5, avisoDolar: 40, decimal: "," };
 
 const brl = (c) => "R$ " + (c / 100).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 function centavos(t) {
@@ -53,7 +53,20 @@ function gravar(arq, precos, decimal = ",") {
 
 // valor do meio, com cada unidade vendida contando uma vez
 function meio(vs) { const u = vs.flatMap((v) => Array(Math.min(v[4], 100)).fill(v[5])).sort((a, b) => a - b); return u.length ? u[Math.floor((u.length - 1) / 2)] : null; }
-const arredondar = (c) => Math.max(99, Math.round((c + 1) / 50) * 50 - 1);
+const arredondar = (c, min = 99) => Math.max(min, Math.round((c + 1) / 50) * 50 - 1);
+
+// Lote: sugestão barata, de carta lida e sem aviso nenhum, que dá para aceitar de uma vez.
+const TETO_LOTE = 150, cabeLote = (s) => s.preco > 0 && s.preco <= TETO_LOTE && !s.olhar && !s.avisos.length;
+
+// Cronômetro: u e l são ms mexendo uma a uma e em lote; h guarda, por linha, quando o preço foi salvo e se foi em lote.
+const PAUSA = 120000;
+const abrirTempo = (x) => ({ u: +x?.u >= 0 ? +x.u : 0, l: +x?.l >= 0 ? +x.l : 0, h: Object.fromEntries(Object.entries(x?.h || {}).filter(([, v]) => Array.isArray(v) && v.length === 2 && v.every(Number.isFinite))) });
+const somarTempo = (T, tipo, ms) => { if (ms > 0 && ms <= PAUSA) T[tipo] += ms; };
+function resumoTempo(T, precos) {
+  const ks = Object.keys(precos), com = ks.filter((k) => T.h[k]), lote = com.filter((k) => T.h[k][1]).length, uma = com.length - lote, antes = ks.length - com.length;
+  const dur = (ms) => { const m = Math.floor(ms / 60000); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : m ? `${m} min` : `${Math.round(ms / 1000)} s`; }, med = (ms, n) => (Math.round(ms / n / 100) / 10).toLocaleString("pt-BR") + " s por linha";
+  return [`Tempo mexendo: ${dur(T.u + T.l)} para ${com.length} ${com.length === 1 ? "linha" : "linhas"}${com.length ? `, ${med(T.u + T.l, com.length)}` : ""}.`, uma && lote ? `Uma a uma: ${uma}, ${med(T.u, uma)}. Em lote: ${lote}, ${med(T.l, lote)}.` : "", "Pausa acima de 2 minutos não conta.", antes ? `${antes} ${antes === 1 ? "preço salvo" : "preços salvos"} antes do cronômetro, sem medição.` : ""].filter(Boolean).join(" ");
+}
 
 // Uma linha do estoque + o que se sabe da carta -> sugestão explicada. `off` são os fatores desligados.
 function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, conc = null, cfg = {}, off = {} } = {}) {
@@ -99,7 +112,7 @@ function sugerir(l, { leitura = null, menor = null, decks = null, usd = null, co
     for (const x of f) if (["bh", "meta", "estoque", "oferta", "tendencia"].includes(x.id)) { x.valor = "não entra"; x.tem = false; }
   }
   if (!ancoras.length) return { preco: null, fatores: f, avisos, confianca: "nenhuma", olhar: true };
-  const bruto = partida * (1 + aj / 100), preco = arredondar(bruto);
+  const bruto = partida * (1 + aj / 100), preco = arredondar(bruto, Math.max(1, Math.round(c.minimo * 100)));
   let olhar = false;
   if (mv && min && !conc && Math.max(mv, min) >= 200 && Math.max(mv / min, min / mv) >= 1.8) { olhar = true; avisos.push(`As vendas saem perto de ${brl(mv)}, mas o menor anúncio é ${brl(min)}. Abra a carta, veja a partir de qual preço há estoque de verdade e digite.`); }
   else if (faixa && !mv && !conc && faixa[1] >= 200 && faixa[1] / faixa[0] >= 1.8) { olhar = true; avisos.push(`O menor anúncio (${brl(faixa[0])}) está bem longe do médio (${brl(faixa[1])}) e não há vendas para comparar. Vale olhar a lista de lojas.`); }
@@ -148,6 +161,6 @@ async function abrirZip(arq, MAX = 20e6) {
   if (!out.length) throw nao("não achei .csv nem .json dentro do zip.");
   return out;
 }
-const api = { abrirZip, PADRAO, brl, centavos, norm, base, abrir, gravar, sugerir, arredondar, meio, validarLeituras };
+const api = { abrirZip, PADRAO, brl, centavos, norm, base, abrir, gravar, sugerir, arredondar, meio, validarLeituras, cabeLote, PAUSA, abrirTempo, somarTempo, resumoTempo };
 if (typeof module !== "undefined") module.exports = api; else raiz.Prec = api;
 })(this);

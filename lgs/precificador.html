@@ -78,6 +78,7 @@ header{margin-bottom:14px}
 <section id="s-prec" hidden>
   <h2>3. Precificar</h2>
   <div class="abas" id="abas"></div>
+  <p class="suave" id="t-estado"></p>
   <div id="vazio" class="suave" hidden></div>
   <div class="tela" id="tela" hidden>
     <div class="foto"><div class="selo">✦ FOIL ✦</div><img id="c-img" alt=""><p class="suave" id="c-est"></p></div>
@@ -94,6 +95,11 @@ header{margin-bottom:14px}
       <button class="acao sec larga" id="c-liga">Abrir na Liga</button>
       <p id="c-salvo" class="ok" role="status"></p>
     </aside>
+  </div>
+  <div id="lote" hidden>
+    <p class="suave">Sugestões até R$ 1,50, sem nenhum alerta. Desmarque as que você quer ver uma a uma: elas continuam em A precificar.</p>
+    <button class="acao" id="o-ok"></button>
+    <div class="rolagem"><table><thead><tr><th></th><th>Carta</th><th>Versão</th><th class="n">Qtd</th><th class="n">Sugestão</th></tr></thead><tbody id="o-lista"></tbody></table></div>
   </div>
   <div id="bulk" hidden>
     <p class="suave">Menor preço na Liga abaixo de R$ 2,00 e fora das listas do meta. Todas recebem o mesmo preço. Desmarque as que você quer ver uma a uma.</p>

@@ -1,15 +1,25 @@
 "use strict";
 // Página /precificador: guarda tudo no localStorage deste navegador (arquivos, leituras da Liga e preços aceitos).
-const $ = (s) => document.querySelector(s), CH = "precificador_v1", ESPERA = 20000;
+const $ = (s) => document.querySelector(s), CH = "precificador_v1", CHT = "precificador_tempo", ESPERA = 20000;
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const vazio = () => ({ arquivos: [], base: null, leituras: {}, falhas: [], precos: {}, conc: {}, off: {}, fora: [], cfg: {}, lorcast: null });
-let E = vazio(), arqs = [], linhas = [], aba = "pend", pos = 0, fila = [], atual = null, busca = "";
+let E = vazio(), arqs = [], linhas = [], aba = "pend", pos = 0, fila = [], atual = null, busca = "", T = Prec.abrirTempo(), visto = 0, gravado = 0;
+const semLote = new Set(); // desmarcadas na lista do lote
 const erro = (t) => { $("#erro").textContent = t; }, aviso = (t) => { $("#aviso").textContent = t; };
 function carregar() { try { E = { ...vazio(), ...JSON.parse(localStorage.getItem(CH)) }; } catch {} }
 function salvar() {
   try { localStorage.setItem(CH, JSON.stringify(E)); return true; }
   catch { erro("O navegador não conseguiu guardar o trabalho (sem espaço). Baixe a cópia do trabalho agora, antes de fechar a página."); return false; }
 }
+// O cronômetro grava em chave própria: contar tempo nunca regrava os preços e as leituras.
+function carregarTempo() { try { T = Prec.abrirTempo(JSON.parse(localStorage.getItem(CHT))); } catch {} }
+function gravarTempo() { gravado = Date.now(); try { localStorage.setItem(CHT, JSON.stringify(T)); } catch {} $("#t-estado").textContent = Prec.resumoTempo(T, E.precos); }
+function mexeu() {
+  if (!linhas.length) return;
+  const t = Date.now(); if (visto) Prec.somarTempo(T, aba === "lote" || aba === "bulk" ? "l" : "u", t - visto);
+  visto = t; if (t - gravado > 5000) gravarTempo();
+}
+function por(l, c, lote) { E.precos[l.chave] = c; T.h[l.chave] = [Date.now(), lote ? 1 : 0]; }
 const plural = (n, s, p) => `${n.toLocaleString("pt-BR")} ${n === 1 ? s : p}`;
 
 function montar() {
@@ -39,7 +49,7 @@ async function receber(files) {
       const t = await f.text();
       if (/\.json$/i.test(f.name)) {
         let j; try { j = JSON.parse(t); } catch { throw new Error(f.name + ": não é um JSON válido."); }
-        if (j.tipo === "copia-precificador") { E = { ...vazio(), ...j.estado }; novos.push("cópia do trabalho"); }
+        if (j.tipo === "copia-precificador") { E = { ...vazio(), ...j.estado }; if (j.tempo) T = Prec.abrirTempo(j.tempo); gravarTempo(); novos.push("cópia do trabalho"); }
         else if (j.tipo === "base-precificador" && j.decks && j.menor) { E.base = j; novos.push("base"); }
         else throw new Error(f.name + ": não é a base nem uma cópia do trabalho do precificador.");
       } else {
@@ -107,16 +117,20 @@ function tudo() {
   $("#carregados").innerHTML = E.arquivos.map((a, i) => `${esc(a.nome)}: ${plural(arqs[i].linhas.length, "linha", "linhas")} <button class="peq" data-tirar="${i}">Tirar</button>`).concat(tem ? [E.base ? `Base de ${esc(E.base.data)}` : '<span class="aviso">Falta o base_precificador.json: sem ele não há decks do meta nem bulk.</span>'] : []).join("<br>");
   if (tem) mostrar();
 }
-const ABAS = { pend: "A precificar", olhar: "Vale olhar", bulk: "Bulk", feitas: "Precificadas" };
+const ABAS = { pend: "A precificar", olhar: "Vale olhar", lote: "Em lote", bulk: "Bulk", feitas: "Precificadas" };
 function mostrar() {
   if (!linhas.length) return;
-  const at = linhas.filter((l) => !l.bulk), pend = at.filter((l) => !E.precos[l.chave]), g = { pend, olhar: pend.filter((l) => E.leituras[l.carta] && sug(l).olhar), bulk: linhas.filter((l) => l.bulk), feitas: at.filter((l) => E.precos[l.chave]) };
+  const at = linhas.filter((l) => !l.bulk), pend = at.filter((l) => !E.precos[l.chave]), g = { pend, olhar: pend.filter((l) => E.leituras[l.carta] && sug(l).olhar), lote: pend.filter((l) => E.leituras[l.carta] && Prec.cabeLote(sug(l))), bulk: linhas.filter((l) => l.bulk), feitas: at.filter((l) => E.precos[l.chave]) };
   $("#abas").innerHTML = Object.entries(ABAS).map(([k, t]) => `<button data-aba="${k}" aria-pressed="${k === aba}">${t} ${g[k].length}</button>`).join("") + `<input id="busca" type="search" placeholder="Buscar carta" aria-label="Buscar carta" value="${esc(busca)}">`;
   const q = Prec.norm(busca); fila = g[aba].filter((l) => !q || Prec.norm(l.nome).includes(q));
   if (aba !== "bulk") fila.sort((a, b) => !!E.leituras[b.carta] - !!E.leituras[a.carta] || (b.decks?.[2] || 0) - (a.decks?.[2] || 0) || a.nome.localeCompare(b.nome));
-  $("#bulk").hidden = aba !== "bulk"; $("#tela").hidden = aba === "bulk" || !fila.length; $("#vazio").hidden = !!fila.length;
+  $("#bulk").hidden = aba !== "bulk"; $("#lote").hidden = aba !== "lote" || !fila.length; $("#tela").hidden = aba === "bulk" || aba === "lote" || !fila.length; $("#vazio").hidden = !!fila.length;
   $("#vazio").textContent = busca ? "Nenhuma carta com esse nome nesta aba." : aba === "pend" ? "Tudo precificado aqui." : "Nada nesta aba.";
-  if (aba === "bulk") {
+  $("#t-estado").textContent = Prec.resumoTempo(T, E.precos);
+  if (aba === "lote") {
+    atual = null; botaoLote();
+    $("#o-lista").innerHTML = fila.map((l) => `<tr><td><input type="checkbox" data-lote="${esc(l.chave)}" aria-label="Aceitar ${esc(l.nome)}" ${semLote.has(l.chave) ? "" : "checked"}></td><td>${esc(l.nome)}</td><td>${esc([l.ed, l.num, l.idioma, l.qual].join(" "))}${l.foil ? " <b>FOIL</b>" : ""}</td><td class="n">${l.qtd}</td><td class="n">${Prec.brl(sug(l).preco)}</td></tr>`).join("");
+  } else if (aba === "bulk") {
     $("#b-ok").textContent = `Aplicar a ${plural(fila.length, "linha", "linhas")}`; $("#b-ok").disabled = !fila.length;
     $("#b-lista").innerHTML = fila.map((l) => `<tr><td><button class="peq" data-fora="${esc(l.chave)}">Tirar</button></td><td>${esc(l.nome)}</td><td>${esc([l.ed, l.num, l.idioma, l.foil ? "foil" : ""].join(" "))}</td><td class="n">${l.qtd}</td><td class="n">${Prec.brl(l.menor)}</td><td class="n">${E.precos[l.chave] ? Prec.brl(E.precos[l.chave]) : ""}</td></tr>`).join("");
   } else if (fila.length) { pos = Math.min(Math.max(pos, 0), fila.length - 1); carta(fila[pos]); } else atual = null;
@@ -128,6 +142,7 @@ function mostrar() {
   $("#d-estado").textContent = `${com.toLocaleString("pt-BR")} de ${plural(linhas.length, "linha tem", "linhas têm")} preço. As linhas sem preço vão em branco, e a loja as ignora.`;
   $("#d-baixar").disabled = !com; $("#d-dec").value = E.cfg.decimal || ",";
 }
+function botaoLote() { const n = fila.filter((l) => !semLote.has(l.chave)).length; $("#o-ok").textContent = `Aceitar ${plural(n, "preço", "preços")}`; $("#o-ok").disabled = !n; }
 function carta(l) {
   const troca = atual?.chave !== l.chave; atual = l;
   const x = E.leituras[l.carta], s = sug(l), id = E.lorcast?.c[chaveLorcast(l)]?.[2], im = id ? `https://cards.lorcast.io/card/digital/normal/${id}.avif` : "";
@@ -151,15 +166,15 @@ function carta(l) {
 }
 function definir(c) {
   const l = atual; if (!l || !c) return;
-  E.precos[l.chave] = c; if (!salvar()) return;
+  por(l, c); if (!salvar()) return; gravarTempo();
   if (aba === "feitas") pos++;
   mostrar(); $("#c-salvo").textContent = `Salvo: ${l.nome} (${l.foil ? "foil" : "não foil"}) a ${Prec.brl(c)}.`;
 }
 function baixar(nome, texto, tipo) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([texto], { type: tipo })); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 
-const CFG = { bh: "Comprar em BH: aumento máximo (%)", bhMeio: "Comprar em BH: preço em que cai à metade (R$)", foilMedio: "Foil sem venda: % do preço médio", meta: "Aumento do meta (%)", metaMin: "Meta a partir de (% das partidas)", estoque: "Desconto de estoque alto (%)", estoqueMin: "Estoque alto a partir de", escassez: "Aumento por pouca oferta (%)", escassezMax: "Pouca oferta até (anúncios)", tendencia: "Tendência (%)", dolar: "Dólar (R$)", avisoDolar: "Avisar longe do dólar (%)" };
+const CFG = { bh: "Comprar em BH: aumento máximo (%)", bhMeio: "Comprar em BH: preço em que cai à metade (R$)", foilMedio: "Foil sem venda: % do preço médio", meta: "Aumento do meta (%)", metaMin: "Meta a partir de (% das partidas)", estoque: "Desconto de estoque alto (%)", estoqueMin: "Estoque alto a partir de", escassez: "Aumento por pouca oferta (%)", escassezMax: "Pouca oferta até (anúncios)", tendencia: "Tendência (%)", minimo: "Sugestão mínima (R$)", dolar: "Dólar (R$)", avisoDolar: "Avisar longe do dólar (%)" };
 function iniciar() {
-  carregar(); try { montar(); } catch (e) { erro("O trabalho guardado não abriu: " + e.message); E.arquivos = []; montar(); }
+  carregar(); carregarTempo(); try { montar(); } catch (e) { erro("O trabalho guardado não abriu: " + e.message); E.arquivos = []; montar(); }
   $("#marcador").href = "javascript:" + encodeURIComponent(`${lerCartaTexto.toString()};(${coletaPrecos.toString()})(${JSON.stringify(location.origin + "/precificador")},${ESPERA})`);
   $("#marcador").onclick = (e) => { e.preventDefault(); aviso("Arraste o botão para a barra de favoritos. Clicar aqui não lê nada."); };
   $("#cfg").innerHTML = Object.entries(CFG).map(([k, t]) => `<label>${t}<br><input type="number" min="0" step="any" data-cfg="${k}" value="${esc(E.cfg[k] ?? Prec.PADRAO[k])}"></label>`).join("");
@@ -172,6 +187,7 @@ function iniciar() {
   });
   document.addEventListener("input", (e) => {
     const t = e.target, d = t.dataset;
+    if (d.lote) { t.checked ? semLote.delete(d.lote) : semLote.add(d.lote); botaoLote(); }
     if (t.id === "busca") { const p = t.selectionStart; busca = t.value; pos = 0; mostrar(); $("#busca").focus(); $("#busca").setSelectionRange(p, p); }
     if (d.fat) { t.checked ? delete E.off[d.fat] : (E.off[d.fat] = 1); salvar(); const k = d.fat; mostrar(); $(`[data-fat=${k}]`)?.focus(); }
     if (d.cfg) { const n = parseFloat(t.value); if (n >= 0) E.cfg[d.cfg] = n; else delete E.cfg[d.cfg]; salvar(); mostrar(); }
@@ -187,14 +203,17 @@ function iniciar() {
     if ($("#tela").hidden || /INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY/.test(e.target.tagName)) return;
     if (e.key === "Enter") $("#c-ok").click(); if (e.key === "ArrowRight") $("#c-prox").click(); if (e.key === "ArrowLeft") $("#c-ant").click();
   });
-  $("#b-ok").onclick = () => { const c = Prec.centavos($("#b-preco").value); if (!c) return erro("Digite o preço único do bulk, como 1,99."); erro(""); for (const l of fila) E.precos[l.chave] = c; if (salvar()) { mostrar(); aviso(`${plural(fila.length, "linha", "linhas")} do bulk a ${Prec.brl(c)}.`); } };
+  $("#b-ok").onclick = () => { const c = Prec.centavos($("#b-preco").value); if (!c) return erro("Digite o preço único do bulk, como 1,99."); erro(""); for (const l of fila) por(l, c, true); if (salvar()) { gravarTempo(); mostrar(); aviso(`${plural(fila.length, "linha", "linhas")} do bulk a ${Prec.brl(c)}.`); } };
+  $("#o-ok").onclick = () => { const f = fila.filter((l) => !semLote.has(l.chave)); for (const l of f) { const c = sug(l).preco; if (c) por(l, c, true); } if (salvar()) { gravarTempo(); mostrar(); aviso(`${plural(f.length, "preço aceito", "preços aceitos")} em lote. Para mudar algum, abra Precificadas.`); } };
   $("#l-abrir").onclick = async () => { const w = window.open("about:blank", "_blank"), c = await lote(); if (!w) return erro("O navegador bloqueou a aba da Liga. Permita pop-ups para este site e clique de novo."); w.opener = null; w.location.href = "https://www.ligalorcana.com.br/?view=cards/search#lote=" + c; };
   $("#l-copiar").onclick = async () => { try { await navigator.clipboard.writeText(await lote()); aviso("Lote copiado. Cole no quadro que o favorito mostra na Liga."); } catch { erro("O navegador não deixou copiar o lote."); } };
   $("#l-reler").onchange = mostrar;
   $("#d-dec").onchange = (e) => { E.cfg.decimal = e.target.value; salvar(); };
   $("#d-baixar").onclick = async () => { let n = 0; for (const a of arqs) if (a.linhas.some((l) => E.precos[l.chave])) { baixar(a.nome.replace(/(_sem_preco)?(_COM_PRECO)?\.csv$/i, "") + "_COM_PRECO.csv", Prec.gravar(a, E.precos, E.cfg.decimal || ","), "text/csv"); n++; await new Promise((r) => setTimeout(r, 600)); } aviso(plural(n, "arquivo baixado", "arquivos baixados") + ". Se o navegador perguntar, permita vários downloads."); };
-  $("#d-backup").onclick = () => baixar("copia-precificador.json", JSON.stringify({ tipo: "copia-precificador", estado: E }), "application/json");
-  window.addEventListener("storage", (e) => { if (e.key === CH) { carregar(); montar(); tudo(); aviso("Atualizado com o que chegou em outra aba."); } });
+  $("#d-backup").onclick = () => baixar("copia-precificador.json", JSON.stringify({ tipo: "copia-precificador", estado: E, tempo: T }), "application/json");
+  for (const ev of ["pointerdown", "pointermove", "keydown", "wheel", "visibilitychange"]) document.addEventListener(ev, mexeu, { capture: true, passive: true });
+  window.addEventListener("pagehide", () => { if (visto) gravarTempo(); });
+  window.addEventListener("storage", (e) => { if (e.key === CHT) carregarTempo(); if (e.key === CH) { carregar(); montar(); tudo(); aviso("Atualizado com o que chegou em outra aba."); } });
   const m = location.hash.match(/^#l=([\w-]+)$/);
   if (m) history.replaceState(null, "", location.pathname);
   (m ? receberLeituras(m[1]) : Promise.resolve()).then(() => { tudo(); lorcast(); });

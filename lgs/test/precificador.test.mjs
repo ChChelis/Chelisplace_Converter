@@ -137,7 +137,7 @@ test("foil sem venda recente: 80% do médio, sem porcentagens; o resto da conta 
 });
 test("dinheiro e entrada não confiável", () => {
   assert.deepEqual(["1,99", "R$ 1.234,50", "3.5", ",99", "R$ ,5", ".99", "0", ",00", ",", "abc", "-1", ""].map(P.centavos), [199, 123450, 350, 99, 50, 99, null, null, null, null, null, null]);
-  assert.deepEqual([30, 120, 225, 358, 1000].map(P.arredondar), [99, 99, 249, 349, 999]);
+  assert.deepEqual([30, 120, 225, 358, 1000].map((c) => P.arredondar(c)), [99, 99, 249, 349, 999]);
   assert.throws(() => P.validarLeituras({}), /incompletos/);
   const v = P.validarLeituras({ lidas: { "LOR1|1": { t: 1798151487878, p: { "Normal": [1, 2, 3], x: ["<b>", 1, 1] }, v: [["<img>", "EN", "NM", 0, 1, 1]], uf: { SP: "9" }, ex: {} }, "<x>|1": { t: 1 } } });
   assert.deepEqual(Object.keys(v.lidas), ["LOR1|1"]); assert.deepEqual(v.lidas["LOR1|1"].p, { Normal: [1, 2, 3] }); assert.deepEqual(v.lidas["LOR1|1"].v, []); assert.deepEqual(v.lidas["LOR1|1"].uf, {});
@@ -163,4 +163,14 @@ test("zip: abre csv e json, ignora o resto e avisa quando está ruim", async () 
   await assert.rejects(P.abrirZip(zip([["foto.png", "x", 0]])), /não achei/);
   await assert.rejects(P.abrirZip(zip([["a.csv", "x", 0], ["p/a.csv", "y", 0]])), /dois arquivos/);
   await assert.rejects(P.abrirZip(zip([["a.csv", "z".repeat(999), 8]]), 100), /grande demais/);
+});
+
+test("lote só leva sugestão barata sem aviso, e o cronômetro soma só o tempo mexendo", () => {
+  const s = { preco: 150, olhar: false, avisos: [] };
+  assert.deepEqual([s, { ...s, preco: 199 }, { ...s, preco: null }, { ...s, olhar: true }, { ...s, avisos: ["x"] }].map(P.cabeLote), [true, false, false, false, false]);
+  const T = P.abrirTempo({ u: "x", l: -5, h: { a: [1, 0], b: [2, 1], c: "lixo" } });
+  assert.deepEqual(T, { u: 0, l: 0, h: { a: [1, 0], b: [2, 1] } }); assert.deepEqual(P.abrirTempo(null), { u: 0, l: 0, h: {} });
+  P.somarTempo(T, "u", 60000); P.somarTempo(T, "u", P.PAUSA + 1); P.somarTempo(T, "u", -9); P.somarTempo(T, "l", 4000);
+  assert.equal(T.u, 60000); assert.equal(T.l, 4000);
+  assert.equal(P.resumoTempo(T, { a: 99, b: 99, z: 99 }), "Tempo mexendo: 1 min para 2 linhas, 32 s por linha. Uma a uma: 1, 60 s por linha. Em lote: 1, 4 s por linha. Pausa acima de 2 minutos não conta. 1 preço salvo antes do cronômetro, sem medição.");
 });
