@@ -62,8 +62,8 @@ async function descomprimir(b64) {
 }
 
 function iniciar() {
-  const site = location.origin + "/relatorioliga", marca = $("#marcador");
-  marca.href = "javascript:" + encodeURIComponent(`${lerCartas.toString()};(${coletaLiga.toString()})(${JSON.stringify(site)})`);
+  const site = siteFavorito("/relatorioliga"), marca = $("#marcador");
+  prontoFavorito("/relatorioliga", `${lerCartas.toString()};(${coletaLiga.toString()})(${JSON.stringify(site)})`);
   marca.addEventListener("click", (e) => { e.preventDefault(); $("#erro").textContent = "Arraste o botão para a barra de favoritos; clicar aqui não coleta nada."; });
   $("#baixar-relatorio").addEventListener("click", () => baixar("relatorio"));
   $("#baixar-breakdown").addEventListener("click", () => baixar("breakdown"));

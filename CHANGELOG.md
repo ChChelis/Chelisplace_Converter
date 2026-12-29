@@ -1,0 +1,17 @@
+# Novidades das ferramentas
+
+Mais novo em cima. Aparece também em https://lgstools.chelisplace.com/novidades. Como escrever: `docs/versoes.md`.
+
+## Etiquetas de envio: favorito v1.1 (29/12/2026)
+- O favorito agora mostra a versão no nome, e a página avisa quando ele está desatualizado.
+- Troque o favorito: quem pegou o da página de teste precisa arrastar o oficial.
+
+## Relatório de coleção da Liga: favorito v1.1 (29/12/2026)
+- O favorito agora mostra a versão no nome, e a página avisa quando ele está desatualizado. A coleta é a mesma desde 15/12/2026; favorito pego antes disso precisa ser trocado.
+
+## Precificador de cartas: favorito v1.1 (29/12/2026)
+- O favorito agora mostra a versão no nome, e a página avisa quando ele está desatualizado. A leitura de preços é a mesma desde 25/12/2026; favorito pego antes disso precisa ser trocado.
+
+## Etiquetas de envio: ferramenta nova (29/12/2026)
+- Um favorito lê o pedido aberto no painel da LigaLorcana ou da LigaMagic e coloca o cliente numa fila.
+- A página gera o PDF com até 4 etiquetas por folha A4, destinatários e remetentes.

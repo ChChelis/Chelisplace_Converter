@@ -33,7 +33,7 @@ function receber() {
     else { fila.push(p); salvar(); $("#aviso").textContent = `Pedido #${p.num} entrou na fila. Pode fechar esta aba e abrir o próximo.`; }
   } catch (e) { $("#erro").textContent = e instanceof SyntaxError || e instanceof URIError ? "Não consegui ler o pedido. Volte à Liga e clique no favorito de novo." : e.message; }
 }
-$("#marcador").href = "javascript:" + encodeURIComponent(`${lerPedido.toString()};(${enviarPedido.toString()})(${JSON.stringify(location.origin + "/etiquetas")})`);
+prontoFavorito("/etiquetas", `${lerPedido.toString()};(${enviarPedido.toString()})(${JSON.stringify(siteFavorito("/etiquetas"))})`);
 $("#marcador").onclick = (e) => { e.preventDefault(); $("#aviso").textContent = "Arraste o botão para a barra de favoritos. Clicar aqui não lê nada."; };
 $("#remetente").value = localStorage.getItem(CHR) || "";
 $("#remetente").oninput = () => { localStorage.setItem(CHR, $("#remetente").value); estado(); };

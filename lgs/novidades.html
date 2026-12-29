@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Novidades e versões</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%232b5fd9%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>header{margin-bottom:14px}#notas h3{margin-top:18px}</style>
+</head>
+<body>
+<header><h1>Chelisplace · novidades e versões</h1><span class="atalhos"><a href="/">LGS Tools</a></span></header>
+<main>
+<section>
+  <h2>Meu favorito está atualizado?</h2>
+  <p>Olhe o nome dele na barra de favoritos do navegador e compare com a tabela.</p>
+  <table><thead><tr><th>Favorito</th><th>Versão atual</th><th></th></tr></thead><tbody id="versoes"></tbody></table>
+  <ul>
+    <li><b>O número é igual:</b> está atualizado.</li>
+    <li><b>O número é menor, ou não tem número:</b> está desatualizado. Abra "Pegar o atual", arraste o botão para a barra e apague o antigo.</li>
+  </ul>
+  <p class="suave">Ao usar um favorito desatualizado, a página que ele abre também avisa.</p>
+</section>
+<section><h2>O que mudou</h2><div id="notas"></div></section>
+</main>
+<script src="versao.js"></script>
+<script src="novidades.js"></script>
+</body>
+</html>
