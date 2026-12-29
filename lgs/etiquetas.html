@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Etiquetas de envio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%232b5fd9%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+a.marcador{display:inline-block;padding:8px 14px;border:1px dashed var(--acento);border-radius:10px;font-weight:600;cursor:grab}
+header{margin-bottom:14px}
+#fila{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+#fila li>div{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+</style>
+</head>
+<body>
+<header><h1>Chelisplace · etiquetas de envio</h1><span class="atalhos"><a href="/">LGS Tools</a></span></header>
+<main>
+<section>
+  <h2>Pedidos na fila</h2>
+  <div id="aviso" class="ok" role="status"></div><div id="erro" class="alerta" role="alert"></div>
+  <ul id="fila"></ul>
+  <p id="estado-fila" class="suave"></p>
+  <button class="acao" id="gerar">Gerar PDF</button><button class="acao sec" id="esvaziar">Esvaziar a fila</button>
+</section>
+<section>
+  <h2>Remetente</h2>
+  <label for="remetente">Uma linha da etiqueta por linha. A primeira e a última saem em negrito.</label>
+  <textarea id="remetente" rows="4" placeholder="Nome da loja&#10;Rua, número&#10;Bairro&#10;CEP  Cidade - UF"></textarea>
+</section>
+<section>
+  <h2>Como usar</h2>
+  <ol>
+    <li>Só na primeira vez: arraste <a class="marcador" id="marcador" href="#">Etiqueta de envio</a> para a barra de favoritos e preencha o remetente.</li>
+    <li>No painel da LigaLorcana ou da LigaMagic, abra o pedido e clique no favorito. Repita em cada pedido.</li>
+    <li>Volte aqui, confira os endereços e gere o PDF.</li>
+  </ol>
+  <p class="suave">Os endereços ficam só neste navegador. Telefone, CPF e e-mail do cliente não são lidos.</p>
+</section>
+</main>
+<script src="jspdf.umd.min.js"></script>
+<script src="etiquetas.js"></script>
+<script src="etiquetas_coleta.js"></script>
+<script src="etiquetas_pag.js"></script>
+</body>
+</html>
