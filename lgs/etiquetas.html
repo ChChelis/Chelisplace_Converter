@@ -13,6 +13,8 @@ a.marcador{display:inline-block;padding:8px 14px;border:1px dashed var(--acento)
 header{margin-bottom:14px}
 #fila{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
 #fila li>div{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.r-salvos{align-items:center}.r-salvos select{flex:1 1 200px;min-width:0}.r-salvos .acao{margin:0}
+dialog{background:var(--cartao);color:var(--texto);border:1px solid var(--linha);border-radius:14px;padding:20px;width:min(480px,calc(100vw - 24px))}dialog::backdrop{background:#000a}dialog input{width:100%}
 </style>
 </head>
 <body>
@@ -27,19 +29,30 @@ header{margin-bottom:14px}
 </section>
 <section>
   <h2>Remetente</h2>
-  <label for="remetente">Uma linha da etiqueta por linha. A primeira e a última saem em negrito.</label>
+  <div id="r-aviso" class="ok" role="status"></div>
+  <label for="r-lista">Remetentes salvos</label>
+  <div class="linha r-salvos"><select id="r-lista"></select><button class="acao sec" id="r-novo">Novo remetente</button><button class="acao sec" id="r-tirar">Excluir</button></div>
+  <label for="remetente">Sai na etiqueta assim. Uma linha da etiqueta por linha. A primeira e a última saem em negrito.</label>
   <textarea id="remetente" rows="4" placeholder="Nome da loja&#10;Rua, número&#10;Bairro&#10;CEP  Cidade - UF"></textarea>
+  <button class="acao" id="r-salvar" hidden>Salvar este remetente</button>
 </section>
 <section>
   <h2>Como usar</h2>
   <ol>
-    <li>Só na primeira vez: arraste <a class="marcador" id="marcador" href="#">Etiqueta de envio</a> para a barra de favoritos e preencha o remetente.</li>
+    <li>Só na primeira vez: arraste <a class="marcador" id="marcador" href="#">Etiqueta de envio</a> para a barra de favoritos e cadastre o remetente.</li>
     <li>No painel da LigaLorcana ou da LigaMagic, abra o pedido e clique no favorito. Repita em cada pedido.</li>
     <li>Volte aqui, confira os endereços e gere o PDF.</li>
   </ol>
   <p class="suave">Os endereços ficam só neste navegador. Telefone, CPF e e-mail do cliente não são lidos.</p>
 </section>
 </main>
+<dialog id="r-modal" aria-labelledby="r-titulo"><form method="dialog" id="r-form">
+  <h2 id="r-titulo">Salvar remetente</h2>
+  <label for="r-nome">Nome para identificar</label><input id="r-nome" maxlength="60" required placeholder="Ex.: nome da loja">
+  <label for="r-texto">Remetente, uma linha da etiqueta por linha</label><textarea id="r-texto" rows="5" maxlength="600" required placeholder="Nome da loja&#10;Rua, número&#10;Bairro&#10;CEP  Cidade - UF"></textarea>
+  <p id="r-nota" class="aviso" role="status"></p>
+  <button class="acao" type="submit">Salvar</button><button class="acao sec" type="button" id="r-cancelar">Cancelar</button>
+</form></dialog>
 <script src="jspdf.umd.min.js"></script>
 <script src="versao.js"></script>
 <script src="etiquetas.js"></script>

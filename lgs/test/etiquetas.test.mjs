@@ -16,6 +16,10 @@ test("abrir: arruma nome em maiúsculas e separa o complemento", () => {
   assert.equal(E.abrir({ num: "12", nome: "Ana McTeste", end: ["Rua Um-Dois, 10", "Centro", "Cidade - UF"], cep: "00000-000" }).texto, "Ana McTeste\nRua Um-Dois, 10\nCentro\n00000-000  Cidade - UF");
   for (const ruim of [null, {}, { num: "1<b>", nome: "A", end: ["a", "b"], cep: "1" }, { num: "1", nome: "A", end: [], cep: "1" }]) assert.throws(() => E.abrir(ruim), /incompleto/);
 });
+test("abrirRemetente: exige nome e endereço, limpa linhas vazias", () => {
+  assert.deepEqual(E.abrirRemetente({ nome: "  Loja  Um ", texto: "Loja\n\n Rua A, 1 \n0  C - UF" }), { nome: "Loja Um", texto: "Loja\nRua A, 1\n0  C - UF" });
+  for (const ruim of [null, {}, { nome: "A", texto: " \n" }, { nome: "", texto: "x" }]) assert.throws(() => E.abrirRemetente(ruim), /nome e do endereço/);
+});
 test("gerar: PDF com o número certo de folhas", () => {
   assert.deepEqual([1, 2, 3, 4, 5, 8].map((n) => E.gerar(jsPDF, ped(n), "Loja\nRua B, 1\nCidade - UF").getNumberOfPages()), [1, 1, 2, 2, 3, 4]);
 });

@@ -2,6 +2,11 @@
 
 Mais novo em cima. Aparece também em https://lgstools.chelisplace.com/novidades. Como escrever: `docs/versoes.md`.
 
+## Etiquetas de envio: remetentes salvos (29/12/2026)
+- Dá para salvar vários remetentes com nome e escolher na lista. Ficam só no seu navegador.
+- Ao digitar um remetente novo, aparece o botão para salvar.
+- O favorito não mudou: não precisa trocar.
+
 ## Etiquetas de envio: favorito v1.1 (29/12/2026)
 - O favorito agora mostra a versão no nome, e a página avisa quando ele está desatualizado.
 - Troque o favorito: quem pegou o da página de teste precisa arrastar o oficial.

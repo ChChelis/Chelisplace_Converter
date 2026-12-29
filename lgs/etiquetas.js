@@ -17,6 +17,12 @@ const Etq = (() => {
     const cidade = end.pop(), rua = end[0].match(/^(.+?,[^-]*?)\s+-\s+(.+)$/); // "Rua X, 10 - Apto 2" vira duas linhas
     return { num, texto: [nomeProprio(nome), ...(rua ? [rua[1], rua[2]] : [end[0]]), ...end.slice(1), `${cep}  ${cidade}`].join("\n") };
   }
+  // Remetente salvo ou vindo de link (entrada não confiável) -> { nome, texto }.
+  function abrirRemetente(r) {
+    const nome = limpo(r?.nome).slice(0, 60), texto = linhas(String(r?.texto ?? "").slice(0, 600)).slice(0, 8).join("\n");
+    if (!nome || !texto) throw new Error("O remetente precisa de um nome e do endereço.");
+    return { nome, texto };
+  }
   const linhas = (t) => String(t).split("\n").map((s) => s.trim()).filter(Boolean);
 
   // Folhas de até 4 etiquetas. 1 ou 2 pedidos: frente e verso na mesma folha. 3 ou mais: destinatários primeiro, remetentes depois.
@@ -57,6 +63,6 @@ const Etq = (() => {
     });
     return doc;
   }
-  return { abrir, folhas, gerar, linhas };
+  return { abrir, abrirRemetente, folhas, gerar, linhas };
 })();
 if (typeof module !== "undefined") module.exports = Etq;
