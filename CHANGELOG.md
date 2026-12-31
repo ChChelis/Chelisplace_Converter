@@ -3,7 +3,7 @@
 Mais novo em cima. Aparece também em https://lgstools.chelisplace.com/novidades. Como escrever: `docs/versoes.md`.
 
 ## Conversor para a Loja Virtual: ferramenta nova (31/12/2026)
-- Você sobe o CSV do estoque de Lorcana e baixa o arquivo pronto para importar na Loja Virtual da Liga, dividido em partes de até 1000 linhas.
+- Você sobe o CSV de uma coleção de Magic ou de Lorcana e baixa o arquivo pronto para importar na Loja Virtual da Liga, dividido em partes de até 1000 linhas.
 - As cartas que ela não reconhecer aparecem numa lista com o motivo, para nenhuma sumir sem você saber.
 
 ## Etiquetas de envio: remetentes salvos (29/12/2026)

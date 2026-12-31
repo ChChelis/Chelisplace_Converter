@@ -18,8 +18,8 @@ header{margin-bottom:14px}
 <header><h1>Chelisplace · conversor para a Loja Virtual</h1><span class="atalhos"><a href="/">LGS Tools</a></span></header>
 <main>
 <section>
-  <h2>Suba o CSV do estoque de Lorcana</h2>
-  <p>Serve o CSV que a Liga exporta de uma coleção, ou outro que tenha colunas de edição, número, nome e quantidade.</p>
+  <h2>Suba o CSV de Magic ou de Lorcana</h2>
+  <p>Serve o CSV que a Liga exporta de uma coleção. Outro CSV também serve, se tiver colunas de edição, número, nome e quantidade. Em Magic, a sigla da edição precisa ser a da Liga.</p>
   <label for="arquivo">Arquivo CSV</label>
   <input type="file" id="arquivo" accept=".csv,.txt,text/csv" disabled>
   <p id="estado" class="suave" role="status">Carregando a lista de cartas…</p>
@@ -30,7 +30,7 @@ header{margin-bottom:14px}
   <p id="resumo"></p>
   <p id="supostos" class="aviso"></p>
   <div id="baixar"></div>
-  <p class="suave">A loja soma o que você sobe. Importe cada arquivo uma vez só. Para preencher os preços antes, abra os arquivos no <a href="/precificador">precificador</a>.</p>
+  <p class="suave">A loja soma o que você sobe. Importe cada arquivo uma vez só.<span id="precos"> Para preencher os preços antes, abra os arquivos no <a href="/precificador">precificador</a>.</span></p>
 </section>
 <section id="s-fora" hidden>
   <h2>Ficaram de fora</h2>
