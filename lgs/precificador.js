@@ -14,16 +14,16 @@ const norm = (s) => String(s).normalize("NFKD").replace(/\p{M}/gu, "").toLowerCa
 const base = (s) => String(s).replace(/ \((Epic|Enchanted|Iconic|Alternate Art|Errata Version|Store Championship[^)]*|[^)]*Promo[^)]*)\)$/, "");
 
 // CSV com a posição de cada campo no texto, para trocar só o preço e devolver o resto byte a byte.
-function registros(t) {
+function registros(t, sep = ",") {
   const out = []; let i = 0;
   while (i < t.length) {
     const r = [];
     for (;;) {
       const ini = i; let v = "";
       if (t[i] === '"') { i++; for (;;) { if (i >= t.length) throw new Error("O arquivo está cortado: há aspas sem fechar."); if (t[i] === '"') { if (t[i + 1] === '"') { v += '"'; i += 2; continue; } i++; break; } v += t[i++]; } }
-      while (i < t.length && t[i] !== "," && t[i] !== "\n") v += t[i++];
-      r.push({ v: v.replace(/\r$/, ""), ini, fim: t[i - 1] === "\r" && t[i] !== "," ? i - 1 : i });
-      if (t[i] === ",") { i++; continue; }
+      while (i < t.length && t[i] !== sep && t[i] !== "\n") v += t[i++];
+      r.push({ v: v.replace(/\r$/, ""), ini, fim: t[i - 1] === "\r" && t[i] !== sep ? i - 1 : i });
+      if (t[i] === sep) { i++; continue; }
       i++; break;
     }
     out.push(r);
@@ -167,6 +167,6 @@ async function abrirZip(arq, MAX = 20e6) {
   if (!out.length) throw nao("não achei .csv nem .json dentro do zip.");
   return out;
 }
-const api = { abrirZip, PADRAO, brl, centavos, norm, base, abrir, gravar, sugerir, arredondar, meio, validarLeituras, TETO_LOTE, cabeLote, PAUSA, abrirTempo, somarTempo, resumoTempo };
+const api = { registros, abrirZip, PADRAO, brl, centavos, norm, base, abrir, gravar, sugerir, arredondar, meio, validarLeituras, TETO_LOTE, cabeLote, PAUSA, abrirTempo, somarTempo, resumoTempo };
 if (typeof module !== "undefined") module.exports = api; else raiz.Prec = api;
 })(this);

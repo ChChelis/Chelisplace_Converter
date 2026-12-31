@@ -1,0 +1,3670 @@
+1|1|1|Ariel - On Human Legs
+1|10|10|Maximus - Palace Horse
+1|100|100|Vicious Betrayal
+1|101|101|Dr. Facilier's Cards
+1|102|102|Stolen Scimitar
+1|103|103|Abu - Mischievous Monkey
+1|104|104|Aladdin - Heroic Outlaw
+1|105|105|Aladdin - Street Rat
+1|106|106|Captain - Colonel's Lieutenant
+1|107|107|Captain Hook - Ruthless Pirate
+1|108|108|Donald Duck - Boisterous Fowl
+1|109|109|Elsa - Ice Surfer
+1|11|11|Maximus - Relentless Pursuer
+1|110|110|Gaston - Arrogant Hunter
+1|111|111|Goofy - Daredevil
+1|112|112|Lefou - Instigator
+1|113|113|Maleficent - Monstrous Dragon
+1|114|114|Maui - Hero to All
+1|115|115|Mickey Mouse - Brave Little Tailor
+1|116|116|Minnie Mouse - Always Classy
+1|117|117|Moana - Chosen by the Ocean
+1|118|118|Mulan - Imperial Soldier
+1|118-OS|217|Mulan - Imperial Soldier (Oversized)
+1|119|119|Peter Pan - Fearless Fighter
+1|12|12|Mickey Mouse - True Friend
+1|120|120|Pongo - Ol' Rascal
+1|121|121|Rapunzel - Letting Down Her Hair
+1|122|122|Scar - Fiery Usurper
+1|123|123|Scar - Shameless Firebrand
+1|124|124|Sergeant Tibbs - Courageous Cat
+1|125|125|Stitch - Abomination
+1|126|126|Te Ka - The Burning One
+1|127|127|Tigger - Wonderful Thing
+1|128|128|Be Prepared
+1|129|129|Cut to the Chase
+1|13|13|Minnie Mouse - Beloved Princess
+1|130|130|Dragon Fire
+1|131|131|Fan the Flames
+1|132|132|He's Got A Sword!
+1|133|133|Tangle
+1|134|134|Poisoned Apple
+1|135|135|Shield of Virtue
+1|136|136|Sword of Truth
+1|137|137|Ariel - Whoseit Collector
+1|138|138|Aurora - Briar Rose
+1|139|139|Aurora - Dreaming Guardian
+1|14|14|Moana - Of Motunui
+1|140|140|Aurora - Regal Princess
+1|141|141|Belle - Inventive Engineer
+1|142|142|Belle - Strange but Special
+1|143|143|Chief Tui - Respected Leader
+1|144|144|Donald Duck - Strutting His Stuff
+1|145|145|Flounder - Voice of Reason
+1|146|146|Gramma Tala - Storyteller
+1|147|147|Hades - Infernal Schemer
+1|148|148|Jasmine - Disguised
+1|149|149|Jasmine - Queen of Agrabah
+1|15|15|Mr. Smee - Loyal First Mate
+1|150|150|Maleficent - Sinister Visitor
+1|151|151|Maleficent - Uninvited
+1|152|152|Maurice - World-Famous Inventor
+1|153|153|Merlin - Self-Appointed Mentor
+1|154|154|Mickey Mouse - Detective
+1|155|155|Mufasa - King of the Pride Lands
+1|156|156|Philoctetes - Trainer of Heroes
+1|157|157|Robin Hood - Unrivaled Archer
+1|158|158|Scar - Mastermind
+1|159|159|Tamatoa - So Shiny!
+1|16|16|Prince Phillip - Dragonslayer
+1|160|160|Triton - The Sea King
+1|161|161|Develop Your Brain
+1|162|162|If It's Not Baroque
+1|163|163|Let It Go
+1|164|164|One Jump Ahead
+1|165|165|Work Together
+1|166|166|Coconut Basket
+1|167|167|Eye of the Fates
+1|168|168|Fishbone Quill
+1|169|169|Magic Golden Flower
+1|17|17|Pumbaa - Friendly Warthog
+1|170|170|Scepter of Arendelle
+1|171|171|Aladdin - Cornered Swordsman
+1|172|172|Beast - Hardheaded
+1|173|173|Captain Hook - Captain of the Jolly Roger
+1|174|174|Captain Hook - Forceful Duelist
+1|175|175|Captain Hook - Thinking a Happy Thought
+1|176|176|Cerberus - Three-Headed Dog
+1|177|177|Donald Duck - Musketeer
+1|178|178|Gantu - Galactic Federation Captain
+1|179|179|Goons - Maleficent's Underlings
+1|18|18|Rapunzel - Gifted with Healing
+1|180|180|Hans - Thirteenth in Line
+1|181|181|Hercules - True Hero
+1|182|182|Kristoff - Official Ice Master
+1|183|183|Kronk - Right-Hand Man
+1|184|184|Lilo - Galactic Hero
+1|185|185|Maui - Demigod
+1|186|186|Mickey Mouse - Musketeer
+1|187|187|Prince Eric - Dashing and Brave
+1|188|188|Simba - Future King
+1|189|189|Simba - Returned King
+1|19|19|Sebastian - Court Composer
+1|190|190|Simba - Rightful Heir
+1|191|191|Starkey - Hook's Henchman
+1|192|192|Te Ka - Heartless
+1|193|193|Tinker Bell - Giant Fairy
+1|194|194|Tinker Bell - Tiny Tactician
+1|195|195|A Whole New World
+1|196|196|Break
+1|197|197|Fire the Cannons!
+1|198|198|Grab Your Sword
+1|199|199|Ransack
+1|2|2|Ariel - Spectacular Singer
+1|20|20|Simba - Protective Cub
+1|200|200|Smash
+1|201|201|Beast's Mirror
+1|202|202|Frying Pan
+1|203|203|Musketeer Tabard
+1|204|204|Plasma Blaster
+1|205|205|Hades - King of Olympus (Alternate Art)
+1|206|206|Stitch - Carefree Surfer (Alternate Art)
+1|207|207|Elsa - Spirit of Winter (Alternate Art)
+1|208|208|Mickey Mouse - Wayward Sorcerer (Alternate Art)
+1|209|209|Genie - On the Job (Alternate Art)
+1|21|21|Stitch - Carefree Surfer
+1|210|210|Mickey Mouse - Artful Rogue (Alternate Art)
+1|211|211|Aladdin - Heroic Outlaw (Alternate Art)
+1|212|212|Maui - Hero to All (Alternate Art)
+1|213|213|Aurora - Dreaming Guardian (Alternate Art)
+1|214|214|Belle - Strange but Special (Alternate Art)
+1|215|215|Simba - Returned King (Alternate Art)
+1|216|216|Tinker Bell - Giant Fairy (Alternate Art)
+1|22|22|Stitch - New Dog
+1|23|23|Stitch - Rock Star
+1|24|24|Timon - Grub Rustler
+1|25|25|Be Our Guest
+1|26|26|Control Your Temper!
+1|27|27|Hakuna Matata
+1|28|28|Healing Glow
+1|29|29|Just in Time
+1|3|3|Cinderella - Gentle and Kind
+1|30|30|Part of Your World
+1|31|31|You Have Forgotten Me
+1|32|32|Dinglehopper
+1|33|33|Lantern
+1|34|34|Ursula's Shell Necklace
+1|35|35|Anna - Heir to Arendelle
+1|36|36|Archimedes - Highly Educated Owl
+1|37|37|Dr. Facilier - Agent Provocateur
+1|38|38|Dr. Facilier - Charlatan
+1|39|39|Dr. Facilier - Remarkable Gentleman
+1|4|4|Goofy - Musketeer
+1|40|40|Elsa - Queen Regent
+1|41|41|Elsa - Snow Queen
+1|42|42|Elsa - Spirit of Winter
+1|43|43|Flotsam - Ursula's Spy
+1|44|44|Jafar - Keeper of Secrets
+1|45|45|Jafar - Wicked Sorcerer
+1|46|46|Jetsam - Ursula's Spy
+1|47|47|Magic Broom - Bucket Brigade
+1|48|48|Maleficent - Biding Her Time
+1|49|49|Maleficent - Sorceress
+1|5|5|Hades - King of Olympus
+1|5-OS|218|Hades - King of Olympus (Oversized)
+1|50|50|Marshmallow - Persistent Guardian
+1|51|51|Mickey Mouse - Wayward Sorcerer
+1|52|52|Olaf - Friendly Snowman
+1|53|53|Pascal - Rapunzel's Companion
+1|54|54|Rafiki - Mysterious Sage
+1|55|55|Sven - Official Ice Deliverer
+1|56|56|The Queen - Wicked and Vain
+1|57|57|The Wardrobe - Belle's Confidant
+1|58|58|Tinker Bell - Peter Pan's Ally
+1|59|59|Ursula - Power Hungry
+1|6|6|Hades - Lord of the Underworld
+1|60|60|Yzma - Alchemist
+1|61|61|Zeus - God of Lightning
+1|62|62|Befuddle
+1|63|63|Freeze
+1|64|64|Friends on the Other Side
+1|65|65|Reflection
+1|66|66|Magic Mirror
+1|67|67|Ursula's Cauldron
+1|68|68|White Rabbit's Pocket Watch
+1|69|69|Aladdin - Prince Ali
+1|7|7|Heihei - Boat Snack
+1|70|70|Beast - Wolfsbane
+1|71|71|Cheshire Cat - Not All There
+1|72|72|Cruella de Vil - Miserable as Usual
+1|73|73|Duke of Weselton - Opportunistic Official
+1|74|74|Flynn Rider - Charming Rogue
+1|75|75|Genie - On the Job
+1|76|76|Genie - Powers Unleashed
+1|77|77|Genie - The Ever Impressive
+1|78|78|Hans - Scheming Prince
+1|79|79|Horace - No-Good Scoundrel
+1|8|8|Lefou - Bumbler
+1|80|80|Iago - Loud-Mouthed Parrot
+1|81|81|Jasper - Common Crook
+1|82|82|John Silver - Alien Pirate
+1|83|83|Jumba Jookiba - Renegade Scientist
+1|84|84|Kuzco - Temperamental Emperor
+1|85|85|Lady Tremaine - Wicked Stepmother
+1|86|86|Mad Hatter - Gracious Host
+1|87|87|Megara - Pulling the Strings
+1|88|88|Mickey Mouse - Artful Rogue
+1|89|89|Mickey Mouse - Steamboat Pilot
+1|9|9|Lilo - Making a Wish
+1|90|90|Mother Gothel - Selfish Manipulator
+1|91|91|Peter Pan - Never Landing
+1|92|92|Tamatoa - Drab Little Crab
+1|93|93|Tinker Bell - Most Helpful
+1|94|94|Do It Again!
+1|95|95|Mother Knows Best
+1|96|96|Stampede
+1|97|97|Steal From The Rich
+1|98|98|Sudden Chill
+1|99|99|The Beast is Mine!
+1|T01|220|Mickey Mouse - Brave Little Tailor Puzzle Insert (Top Left)
+1|T01-04|219|Mickey Mouse - Brave Little Tailor Puzzle Insert (Set of 4)
+1|T02|221|Mickey Mouse - Brave Little Tailor Puzzle Insert (Top Right)
+1|T03|222|Mickey Mouse - Brave Little Tailor Puzzle Insert (Bottom Left)
+1|T04|223|Mickey Mouse - Brave Little Tailor Puzzle Insert (Bottom Right)
+2|1|224|Bashful - Hopeless Romantic
+2|10|233|Grumpy - Bad-Tempered
+2|100|323|Pack Tactics
+2|101|324|Ring the Bell
+2|102|325|Ratigan's Marvelous Trap
+2|103|326|Baloo - Fun-Loving Bear
+2|104|327|Boun - Precocious Entrepreneur
+2|105|328|Card Soldiers - Full Deck
+2|106|329|Donald Duck - Not Again!
+2|107|330|Felicia - Always Hungry
+2|108|331|Fidget - Ratigan's Henchman
+2|109|332|Honest John - Not That Honest
+2|11|234|Happy - Good-Natured
+2|110|333|Lady Tremaine - Imperious Queen
+2|111|334|Lady Tremaine - Overbearing Matriarch
+2|112|335|Lumiere - Hotheaded Candelabra
+2|113|336|Minnie Mouse - Stylish Surfer
+2|114|337|Minnie Mouse - Wide-Eyed Diver
+2|115|338|Minnie Mouse - Zipping Around
+2|116|339|Mother Gothel - Withered and Wicked
+2|117|340|Mulan - Soldier in Training
+2|118|341|Namaari - Nemesis
+2|119|342|Queen of Hearts - Impulsive Ruler
+2|12|235|King Louie - Jungle VIP
+2|120|343|Queen of Hearts - Sensing Weakness
+2|121|344|Ratigan - Very Large Mouse
+2|122|345|Raya - Headstrong
+2|123|346|Raya - Leader of Heart
+2|124|347|Raya - Warrior of Kumandra
+2|125|348|Scar - Vicious Cheater
+2|126|349|Shere Khan - Menacing Predator
+2|127|350|Tigger - One of a Kind
+2|128|351|Tuk Tuk - Wrecking Ball
+2|129|352|Go the Distance
+2|13|236|Mickey Mouse - Friendly Face
+2|130|353|Teeth and Ambitions
+2|131|354|The Most Diabolical Scheme
+2|132|355|What Did You Call Me?
+2|133|356|You Can Fly!
+2|134|357|Dinner Bell
+2|135|358|Peter Pan's Dagger
+2|136|359|Sword in the Stone
+2|137|360|Alice - Growing Girl
+2|138|361|Basil - Great Mouse Detective
+2|139|362|Basil - Of Baker Street
+2|14|237|Mufasa - Betrayed Leader
+2|140|363|Basil - Perceptive Investigator
+2|141|364|Caterpillar - Calm and Collected
+2|142|365|Cogsworth - Grandfather Clock
+2|143|366|Cogsworth - Talking Clock
+2|144|367|Cruella De Vil - Fashionable Cruiser
+2|145|368|Cruella De Vil - Perfectly Wretched
+2|146|369|Duke Weaselton - Small-Time Crook
+2|147|370|Gaston - Intellectual Powerhouse
+2|148|371|Grand Pabbie - Oldest and Wisest
+2|149|372|Hiram Flaversham - Toymaker
+2|15|238|Mulan - Free Spirit
+2|150|373|James - Role Model
+2|151|374|Jasmine - Heir of Agrabah
+2|152|375|Judy Hopps - Optimistic Officer
+2|153|376|Mrs. Judson - Housekeeper
+2|154|377|Nick Wilde - Wily Fox
+2|155|378|Noi - Orphaned Thief
+2|156|379|Owl - Logical Lecturer
+2|157|380|Prince Charming - Heir to the Throne
+2|158|381|Rabbit - Reluctant Host
+2|159|382|Sisu - Divine Water Dragon
+2|16|239|Mulan - Reflecting
+2|160|383|The Nokk - Water Spirit
+2|161|384|Winnie the Pooh - Having a Think
+2|162|385|Falling Down the Rabbit Hole
+2|163|386|Four Dozen Eggs
+2|164|387|Launch
+2|165|388|Nothing to Hide
+2|166|389|Fang Crossbow
+2|167|390|Gumbo Pot
+2|168|391|Maurice's Workshop
+2|169|392|Pawpsicle
+2|17|240|Nana - Darling Family Pet
+2|170|393|Sardine Can
+2|171|394|Beast - Forbidding Recluse
+2|172|395|Beast - Selfless Protector
+2|173|396|Beast - Tragic Hero
+2|174|397|Benja - Guardian of the Dragon Gem
+2|175|398|Chief Bogo - Respected Officer
+2|176|399|Cinderella - Knight in Training
+2|177|400|Cinderella - Stouthearted
+2|178|401|Donald Duck - Deep-Sea Diver
+2|179|402|Eli La Bouff - Big Daddy
+2|18|241|Piglet - Very Small Animal
+2|180|403|Goofy - Knight for a Day
+2|181|404|Hercules - Divine Hero
+2|182|405|Hercules - Hero in Training
+2|183|406|Jafar - Dreadnought
+2|184|407|Jafar - Royal Vizier
+2|185|408|Kronk - Junior Chipmunk
+2|186|409|Lawrence - Jealous Manservant
+2|187|410|Li Shang - Archery Instructor
+2|188|411|Magic Broom - Industrial Model
+2|189|412|Namaari - Morning Mist
+2|19|242|Rapunzel - Gifted Artist
+2|190|413|Pacha - Village Leader
+2|191|414|Prince Naveen - Penniless Royal
+2|192|415|Queen of Hearts - Capricious Monarch
+2|193|416|Robin Hood - Capable Fighter
+2|194|417|The Huntsman - Reluctant Enforcer
+2|195|418|The Prince - Never Gives Up
+2|196|419|Tiana - Celebrating Princess
+2|197|420|Tiana - Diligent Waitress
+2|198|421|Charge!
+2|199|422|Let the Storm Rage On
+2|2|225|Christopher Robin - Adventurer
+2|20|243|Rapunzel - Sunshine
+2|200|423|Pick a Fight
+2|201|424|Strength of a Raging Fire
+2|202|425|Last Cannon
+2|203|426|Mouse Armor
+2|204|427|Weight Set
+2|205|428|Cinderella - Ballroom Sensation (Alternate Art)
+2|206|429|Snow White - Well Wisher (Alternate Art)
+2|207|430|Arthur - Wizard's Apprentice (Alternate Art)
+2|208|431|Madam Mim - Purple Dragon (Alternate Art)
+2|209|432|Pete - Bad Guy (Alternate Art)
+2|21|244|Sleepy - Nodding Off
+2|210|433|Beast - Relentless (Alternate Art)
+2|211|434|Lady Tremaine - Imperious Queen (Alternate Art)
+2|212|435|Shere Khan - Menacing Predator (Alternate Art)
+2|213|436|Alice - Growing Girl (Alternate Art)
+2|214|437|Sisu - Divine Water Dragon (Alternate Art)
+2|215|438|Hercules - Divine Hero (Alternate Art)
+2|216|439|Namaari - Morning Mist (Alternate Art)
+2|22|245|Sneezy - Very Allergic
+2|23|246|Snow White - Lost in the Forest
+2|24|247|Snow White - Unexpected Houseguest
+2|25|248|Snow White - Well Wisher
+2|26|249|The Queen - Commanding Presence
+2|27|250|The Queen - Regal Monarch
+2|28|251|Hold Still
+2|29|252|Last Stand
+2|3|226|Cinderella - Ballroom Sensation
+2|30|253|Painting the Roses Red
+2|31|254|World's Greatest Criminal Mind
+2|32|255|Zero To Hero
+2|33|256|Dragon Gem
+2|34|257|Sleepy's Flute
+2|35|258|Arthur - Wizard's Apprentice
+2|36|259|Blue Fairy - Rewarding Good Deeds
+2|37|260|Chip the Teacup - Gentle Soul
+2|38|261|Dr. Facilier - Savvy Opportunist
+2|39|262|Elsa - Gloves Off
+2|39b|3114|Elsa - Gloves Off (Errata Version)
+2|4|227|Cobra Bubbles - Just a Social Worker
+2|40|263|Fairy Godmother - Here to Help
+2|41|264|Fairy Godmother - Mystic Armorer
+2|42|265|Fairy Godmother - Pure Heart
+2|43|266|HeiHei - Persistent Presence
+2|44|267|Jiminy Cricket - Pinocchio's Conscience
+2|45|268|Kuzco - Wanted Llama
+2|46|269|Madam Mim - Fox
+2|47|270|Madam Mim - Purple Dragon
+2|48|271|Madam Mim - Rival of Merlin
+2|49|272|Madam Mim - Snake
+2|5|228|Doc - Leader of the Seven Dwarfs
+2|50|273|Merlin - Crab
+2|51|274|Merlin - Goat
+2|52|275|Merlin - Rabbit
+2|53|276|Merlin - Shapeshifter
+2|54|277|Merlin - Squirrel
+2|55|278|Peter Pan's Shadow - Not Sewn On
+2|56|279|Pinocchio - Star Attraction
+2|57|280|Pinocchio - On the Run
+2|58|281|Pinocchio - Talkative Puppet
+2|59|282|Winnie the Pooh - Hunny Wizard
+2|6|229|Dopey - Always Playful
+2|60|283|Yzma - Scary Beyond All Reason
+2|61|284|Yzma - Without Beauty Sleep
+2|62|285|Gruesome and Grim
+2|63|286|I'm Stuck!
+2|64|287|Legend of the Sword in the Stone
+2|65|288|Binding Contract
+2|66|289|Croquet Mallet
+2|67|290|Perplexing Signposts
+2|68|291|The Sorcerer's Spellbook
+2|69|292|Arthur - Trained Swordsman
+2|7|230|Eudora - Accomplished Seamstress
+2|70|293|Beast - Relentless
+2|71|294|Belle - Bookworm
+2|72|295|Belle - Hidden Archer
+2|73|296|Bucky - Squirrel Squeak Tutor
+2|73b|3113|Bucky - Squirrel Squeak Tutor (Errata Version)
+2|74|297|Cheshire Cat - Always Grinning
+2|75|298|Cheshire Cat - From the Shadows
+2|76|299|Daisy Duck - Secret Agent
+2|77|300|Donald Duck - Perfect Gentleman
+2|78|301|Donald Duck - Sleepwalker
+2|79|302|Dr. Facilier - Fortune Teller
+2|8|231|Gaston - Baritone Bully
+2|80|303|Enchantress - Unexpected Judge
+2|81|304|Flynn Rider - Confident Vagabond
+2|82|305|Flynn Rider - His Own Biggest Fan
+2|83|306|Gaston - Scheming Suitor
+2|84|307|Little John - Loyal Friend
+2|85|308|Lucifer - Cunning Cat
+2|86|309|Pain - Underworld Imp
+2|87|310|Panic - Underworld Imp
+2|88|311|Pete - Bad Guy
+2|89|312|Prince John - Greediest of All
+2|9|232|Grand Duke - Advisor to the King
+2|90|313|Queen of Hearts - Quick-Tempered
+2|91|314|Ratigan - Criminal Mastermind
+2|92|315|Ray - Easygoing Firefly
+2|93|316|The Queen - Disguised Peddler
+2|94|317|Tiana - True Princess
+2|95|318|Virana - Fang Chief
+2|96|319|Bibbidi Bobbidi Boo
+2|97|320|Bounce
+2|98|321|Hypnotize
+2|99|322|Improvise
+2|T01|441|Minnie Mouse - Wide-Eyed Diver Puzzle Insert (Top Left)
+2|T01-04|440|Minnie Mouse - Wide-Eyed Diver Puzzle Insert (Set of 4)
+2|T02|442|Minnie Mouse - Wide-Eyed Diver Puzzle Insert (Top Right)
+2|T03|443|Minnie Mouse - Wide-Eyed Diver Puzzle Insert (Bottom Left)
+2|T04|444|Minnie Mouse - Wide-Eyed Diver Puzzle Insert (Bottom Right)
+3|1|445|Baloo - von Bruinwald XIII
+3|10|453|Miss Bianca - Rescue Aid Society Agent
+3|100|544|De Vil Manor - Cruella's Estate
+3|101|545|Fang - River City
+3|102|546|Kuzco's Palace - Home of the Emperor
+3|103|547|Ariel - Adventurous Collector
+3|104|548|Billy Bones - Keeper of the Map
+3|105|549|Captain Hook - Master Swordsman
+3|106|550|Della Duck - Unstoppable Mom
+3|107|551|HeiHei - Accidental Explorer
+3|108|552|Hydra - Deadly Serpent
+3|109|553|Jim Hawkins - Space Traveler
+3|11|454|Mr. Snoops - Inept Businessman
+3|110|554|Jim Hawkins - Thrill Seeker
+3|111|555|Kakamora - Menacing Sailor
+3|112|556|Madame Medusa - The Boss
+3|113|557|Maui - Soaring Demigod
+3|114|558|Maui - Whale
+3|115|559|Milo Thatch - Spirited Scholar
+3|116|560|Moana - Born Leader
+3|117|561|Moana - Undeterred Voyager
+3|118|562|Nutsy - Vulture Henchman
+3|119|563|Peter Pan - Never Land Hero
+3|12|455|Nani - Protective Sister
+3|120|564|Peter Pan - Pirate's Bane
+3|121|565|Prince Eric - Expert Helmsman
+3|122|566|Scroop - Backstabber
+3|123|567|Simba - Scrappy Cub
+3|124|568|Slightly - Lost Boy
+3|125|569|Stitch - Little Rocket
+3|126|570|Trigger - Not-So-Sharp Shooter
+3|127|571|Webby Vanderquack - Enthusiastic Duck
+3|128|572|Divebomb
+3|129|573|I've Got a Dream
+3|13|456|Orville - Ace Pilot
+3|130|574|On Your Feet! Now!
+3|131|575|Voyage
+3|132|576|Maui's Fish Hook
+3|133|577|Sumerian Talisman
+3|134|578|Agrabah - Marketplace
+3|135|579|Jolly Roger - Hook's Ship
+3|136|580|RLS Legacy - Solar Galleon
+3|137|581|Audrey Ramirez - The Engineer
+3|138|582|Captain Amelia - First in Command
+3|139|583|Dewey - Showy Nephew
+3|14|457|Patch - Intimidating Pup
+3|140|584|Flintheart Glomgold - Lone Cheater
+3|141|585|Genie - Cramped in the Lamp
+3|142|586|Gramma Tala - Keeper of Ancient Stories
+3|143|587|Gramma Tala - Spirit of the Ocean
+3|144|588|Gyro Gearloose - Gadget Whiz
+3|145|589|Huey - Savvy Nephew
+3|146|590|King Louie - Bandleader
+3|147|591|Kit Cloudkicker - Navigator
+3|148|592|Kit Cloudkicker - Spunky Bear Cub
+3|149|593|Louie - Chill Nephew
+3|15|458|Perdita - Devoted Mother
+3|150|594|Maid Marian - Delightful Dreamer
+3|151|595|Mama Odie - Mystical Maven
+3|152|596|Pluto - Mickey's Clever Friend
+3|153|597|Rufus - Orphanage Cat
+3|154|598|Scrooge McDuck - Richest Duck in the World
+3|155|599|Scrooge McDuck - Uncle Moneybags
+3|156|600|The Queen - Mirror Seeker
+3|157|601|Tinker Bell - Very Clever Fairy
+3|157-OS|602|Tinker Bell - Very Clever Fairy (Oversized)
+3|158|603|Wendy Darling - Authority on Peter Pan
+3|159|604|Distract
+3|16|459|Piglet - Pooh Pirate Captain
+3|160|605|Friend Like Me
+3|161|606|How Far I'll Go
+3|162|607|Repair
+3|163|608|Aurelian Gyrosensor
+3|164|609|Heart of Te Fiti
+3|165|610|Lucky Dime
+3|166|611|Scrooge's Top Hat
+3|167|612|Vault Door
+3|168|613|Belle's House - Maurice's Workshop
+3|169|614|McDuck Manor - Scrooge's Mansion
+3|17|460|Pluto - Determined Defender
+3|170|615|Motunui - Island Paradise
+3|171|616|Chief Tui - Proud of Motunui
+3|172|617|Eeyore - Overstuffed Donkey
+3|173|618|Gustav the Giant - Terror of the Kingdom
+3|174|619|Hades - Hotheaded Ruler
+3|175|620|Helga Sinclair - Right-Hand Woman
+3|176|621|John Silver - Greedy Treasure Seeker
+3|177|622|Kida - Royal Warrior
+3|178|623|Little John - Resourceful Outlaw
+3|179|624|Little John - Robin's Pal
+3|18|461|Pluto - Friendly Pooch
+3|180|625|Lythos - Rock Titan
+3|181|626|Mickey Mouse - Stalwart Explorer
+3|182|627|Mickey Mouse - Trumpeter
+3|183|628|Minnie Mouse - Funky Spelunker
+3|184|629|Mr. Smee - Bumbling Mate
+3|185|630|Mufasa - Champion of the Pride Lands
+3|186|631|Nala - Fierce Friend
+3|187|632|Pyros - Lava Titan
+3|188|633|Razoul - Palace Guard
+3|189|634|Robin Hood - Beloved Outlaw
+3|19|462|Pongo - Determined Father
+3|190|635|Robin Hood - Champion of Sherwood
+3|191|636|Sheriff of Nottingham - Corrupt Official
+3|192|637|Simba - Fighting Prince
+3|193|638|Simba - Rightful King
+3|194|639|Thaddeus E. Klang - Metallic Leader
+3|195|640|And Then Along Came Zeus
+3|196|641|Ba-Boom!
+3|197|642|Olympus Would Be That Way
+3|198|643|Rise of the Titans
+3|199|644|Captain Hook's Rapier
+3|2|446|Bernard - Brand-New Agent
+3|20|463|Queen of Hearts - Wonderland Empress
+3|200|645|Gizmosuit
+3|201|646|Map of Treasure Planet
+3|202|647|Maui's Place of Exile - Hidden Island
+3|203|648|Nottingham - Prince John's Castle
+3|204|649|The Bayou - Mysterious Swamp
+3|205|650|Chernabog - Evildoer (Alternate Art)
+3|206|651|Kida - Protector of Atlantis (Alternate Art)
+3|207|652|Pride Lands - Pride Rock (Alternate Art)
+3|208|653|Jafar - Striking Illusionist (Alternate Art)
+3|209|654|Maleficent - Mistress of All Evil (Alternate Art)
+3|21|464|Rolly - Hungry Pup
+3|210|655|The Sorcerer's Hat (Alternate Art)
+3|211|656|Morph - Space Goo (Alternate Art)
+3|212|657|Ursula - Deceiver of All (Alternate Art)
+3|213|658|Kuzco's Palace - Home of the Emperor (Alternate Art)
+3|214|659|Captain Hook - Master Swordsman (Alternate Art)
+3|215|660|Peter Pan - Pirate's Bane (Alternate Art)
+3|216|661|RLS Legacy - Solar Galleon (Alternate Art)
+3|217|662|Gramma Tala - Spirit of the Ocean (Alternate Art)
+3|218|663|Scrooge McDuck - Richest Duck in the World (Alternate Art)
+3|219|664|Belle's House - Maurice's Workshop (Alternate Art)
+3|22|465|Tinker Bell - Generous Fairy
+3|220|665|Mickey Mouse - Trumpeter (Alternate Art)
+3|221|666|Robin Hood - Champion of Sherwood (Alternate Art)
+3|222|667|And Then Along Came Zeus (Alternate Art)
+3|23|466|Wendy Darling - Talented Sailor
+3|24|467|99 Puppies
+3|25|468|Boss's Orders
+3|26|469|Heal What Has Been Hurt
+3|27|470|Quick Patch
+3|28|471|The Bare Necessities
+3|29|472|Cleansing Rainwater
+3|3|447|Chernabog - Evildoer
+3|30|473|Heart of Atlantis
+3|31|474|Wildcat's Wrench
+3|32|475|Never Land - Mermaid Lagoon
+3|33|476|Pride Lands - Pride Rock
+3|34|477|Tiana's Palace - Jazz Restaurant
+3|35|478|Alice - Tea Alchemist
+3|36|479|Chernabog's Followers - Creatures of Evil
+3|37|480|Diablo - Faithful Pet
+3|38|481|Genie - Supportive Friend
+3|39|482|Hydros - Ice Titan
+3|40|483|Iago - Pretty Polly
+3|41|484|Jafar - Lamp Thief
+3|42|485|Jafar - Striking Illusionist
+3|43|486|Lena Sabrewing - Rebellious Teenager
+3|44|487|Magic Broom - Dancing Duster
+3|45|488|Magic Broom - Swift Cleaner
+3|46|489|Magic Broom - The Big Sweeper
+3|47|490|Magic Carpet - Flying Rug
+3|48|491|Magica De Spell - Ambitious Witch
+3|49|492|Magica De Spell - The Midas Touch
+3|4a|668|Dalmatian Puppy - Tail Wagger (4a-204)
+3|4b|669|Dalmatian Puppy - Tail Wagger (4b-204)
+3|4c|670|Dalmatian Puppy - Tail Wagger (4c-204)
+3|4d|671|Dalmatian Puppy - Tail Wagger (4d-204)
+3|4e|672|Dalmatian Puppy - Tail Wagger (4e-204)
+3|5|448|Joshua Sweet - The Doctor
+3|50|493|Magica De Spell - Thieving Sorceress
+3|51|494|Maleficent - Mistress of All Evil
+3|52|495|Mama Odie - Voice of Wisdom
+3|53|496|Pua - Potbellied Buddy
+3|54|497|Rafiki - Mystical Fighter
+3|55|498|Stratos - Tornado Titan
+3|56|499|The Firebird - Force of Destruction
+3|57|500|The Queen - Hateful Rival
+3|58|501|Treasure Guardian - Protector of the Cave
+3|59|502|Ursula - Sea Witch
+3|6|449|Kida - Atlantean
+3|60|503|Bestow a Gift
+3|61|504|It Calls Me
+3|62|505|Last-Ditch Effort
+3|63|506|The Boss is on a Roll
+3|64|507|The Lamp
+3|65|508|The Sorcerer's Hat
+3|66|509|Forbidden Mountain - Maleficent's Castle
+3|67|510|The Queen's Castle - Mirror Chamber
+3|68|511|The Sorcerer's Tower - Wondrous Workspace
+3|69|512|Cubby - Mighty Lost Boy
+3|7|450|Kida - Protector of Atlantis
+3|70|513|Cursed Merfolk - Ursula's Handiwork
+3|71|514|Don Karnage - Prince of Pirates
+3|72|515|Flotsam - Riffraff
+3|73|516|Friar Tuck - Priest of Nottingham
+3|74|517|Helga Sinclair - Femme Fatale
+3|75|518|Helga Sinclair - Vengeful Partner
+3|76|519|Jetsam - Riffraff
+3|77|520|Kit Cloudkicker - Tough Guy
+3|78|521|Lyle Tiberius Rourke - Cunning Mercenary
+3|79|522|Milo Thatch - Clever Cartographer
+3|8|451|Lucky - The 15th Puppy
+3|80|523|Milo Thatch - King of Atlantis
+3|81|524|Morph - Space Goo
+3|82|525|Peter Pan - Lost Boy Leader
+3|83|526|Prince John - Phony King
+3|84|527|Robin Hood - Daydreamer
+3|85|528|Shenzi - Hyena Pack Leader
+3|86|529|Sir Hiss - Aggravating Asp
+3|87|530|Skippy - Energetic Rabbit
+3|88|531|Starkey - Devious Pirate
+3|89|532|Stitch - Covert Agent
+3|89-OS|533|Stitch - Covert Agent (Oversized)
+3|9|452|Minnie Mouse - Musical Artist
+3|90|534|Ursula - Deceiver
+3|91|535|Ursula - Deceiver of All
+3|92|536|Wildcat - Mechanic
+3|93|537|Zazu - Steward of the Pride Lands
+3|94|538|Has Set My Heaaaaaaart . . .
+3|95|539|I Will Find My Way
+3|96|540|Strike a Good Match
+3|97|541|Airfoil
+3|98|542|Robin's Bow
+3|99|543|Starlight Vial
+5|1|784|Agustin Madrigal - Clumsy Dad
+5|10|818|Gaston - Despicable Dealer
+5|100|719|Vision Slab
+5|101|822|Hidden Cove - Tranquil Haven
+5|102|720|Ursula's Garden - Full of the Unfortunate
+5|103|805|Beast - Wounded
+5|104|806|Benja - Bold Uniter
+5|105|885|Fa Zhou - Mulan's Father
+5|106|816|Flynn Rider - Frenemy
+5|107|721|Goofy - Super Goof
+5|108|722|Hercules - Clumsy Kid
+5|109|821|Hercules - Daring Demigod
+5|11|787|Golden Harp - Enchanter of the Land
+5|110|723|Khan - Beloved Steed
+5|111|825|Li Shang - General's Son
+5|112|724|Li Shang - Valorous General
+5|113|769|Lumiere - Fiery Friend
+5|114|725|Mulan - Elite Archer
+5|115|726|Mulan - Enemy of Entanglement
+5|116|833|Mulan - Injured Soldier
+5|117|770|Namaari - Heir of Fang
+5|118|834|Nessus - River Guardian
+5|119|835|Noi - Acrobatic Baby
+5|12|676|Goofy - Musketeer Swordsman
+5|120|886|Pegasus - Flying Steed
+5|121|887|Raya - Fierce Protector
+5|122|888|Raya - Guardian of the Dragon Gem
+5|123|848|Sisu - Daring Visitor
+5|124|727|Sisu - Emboldened Warrior
+5|125|889|Sisu - Empowered Sibling
+5|126|857|Tong - Survivor
+5|127|797|Tuk Tuk - Lively Partner
+5|128|728|A Pirate's Life
+5|129|729|Be King Undisputed
+5|13|677|Julieta Madrigal - Excellent Cook
+5|130|730|Brawl
+5|131|731|Imperial Proclamation
+5|132|732|Medallion Weights
+5|133|853|The Plank
+5|134|733|Vitalisphere
+5|135|734|Snuggly Duckling - Disreputable Pub
+5|136|858|Training Grounds - Impossible Pillar
+5|137|735|Anna - Braving the Storm
+5|138|799|Anna - True-Hearted
+5|139|736|Ariel - Treasure Collector
+5|14|829|Max - Loyal Sheepdog
+5|140|890|Aurora - Lore Guardian
+5|141|803|Aurora - Tranquil Princess
+5|142|737|Dang Hu - Talon Chief
+5|143|771|Fa Li - Mulan's Mother
+5|144|738|Flounder - Collector's Companion
+5|145|891|Hades - Meticulous Plotter
+5|146|739|Hans - Noble Scoundrel
+5|147|824|Iduna - Caring Mother
+5|148|892|John Silver - Terror of the Realm
+5|149|740|Olaf - Carrot Enthusiast
+5|15|762|Mickey Mouse - Leader of the Band
+5|150|836|Olaf - Trusting Companion
+5|151|839|Pascal - Inquisitive Pet
+5|152|772|Prince Phillip - Gallant Defender
+5|153|741|Rapunzel - Appreciative Artist
+5|154|742|Scuttle - Expert on Humans
+5|155|849|Sisu - Wise Friend
+5|156|893|The Queen - Diviner
+5|157|859|Transformed Chef - Castle Stove
+5|158|860|Triton - Champion of Atlantica
+5|159|796|Triton - Discerning King
+5|16|763|Mickey Mouse - Musketeer Captain
+5|160|861|Triton - Young Prince
+5|161|863|Tuk Tuk - Curious Partner
+5|162|743|Dig a Little Deeper
+5|163|894|Glean
+5|164|744|Seldom All They Seem
+5|165|745|Treasures Untold
+5|166|746|Field of Ice
+5|167|747|Great Stone Dragon
+5|168|823|Ice Block
+5|169|748|Ariel’s Grotto - A Secret Place
+5|17|678|Minnie Mouse - Musketeer Champion
+5|170|869|Winter Camp - Medical Tent
+5|171|749|Aladdin - Brave Rescuer
+5|172|798|Aladdin - Resolute Swordsman
+5|173|773|Arges - The Cyclops
+5|174|801|Ariel - Determined Mermaid
+5|175|750|Ariel - Sonic Warrior
+5|176|785|Beast - Thick-Skinned
+5|177|751|Chi-Fu - Imperial Advisor
+5|178|752|Chien-Po - Imperial Soldier
+5|179|774|Donald Duck - Buccaneer
+5|18|679|Mirabel Madrigal - Gift of the Family
+5|180|820|Hercules - Beloved Hero
+5|181|775|LeFou - Opportunistic Flunky
+5|182|826|Li Shang - Imperial Captain
+5|183|753|Ling - Imperial Soldier
+5|184|754|Luisa Madrigal - Rock of the Family
+5|185|755|Magic Broom - Aerial Cleaner
+5|186|895|Magic Broom - Brigade Commander
+5|187|756|Mickey Mouse - Playful Sorcerer
+5|188|830|Mickey Mouse - Standard Bearer
+5|189|832|Mulan - Armored Fighter
+5|19|680|Mirabel Madrigal - Prophecy Finder
+5|190|776|Philoctetes - No-Nonsense Instructor
+5|191|842|Piglet - Sturdy Swordsman
+5|192|757|Rajah - Royal Protector
+5|193|846|Raya - Unstoppable Force
+5|194|870|Yao - Imperial Soldier
+5|195|804|Avalanche
+5|196|896|I Find 'Em, I Flatten 'Em
+5|197|795|One Last Hope
+5|198|758|The Mob Song
+5|199|862|Triton's Decree
+5|2|877|Alma Madrigal - Family Matriarch
+5|20|878|Pluto - Rescue Dog
+5|200|817|Fortisphere
+5|201|790|Imperial Bow
+5|202|759|RLS Legacy's Cannon
+5|203|760|The Wall - Border Fortress
+5|204|761|Thebes - The Big Olive
+5|205|808|Cinderella - Melody Weaver (Enchanted)
+5|206|831|Minnie Mouse - Musketeer Champion (Enchanted)
+5|207|873|Look at This Family (Enchanted)
+5|208|897|Ursula - Sea Witch Queen (Enchanted)
+5|209|871|Yen Sid - Powerful Sorcerer (Enchanted)
+5|21|844|Prince Eric - Seafaring Prince
+5|210|898|Second Star to the Right (Enchanted)
+5|211|811|Diablo - Devoted Herald (Enchanted)
+5|212|899|Jasmine - Desert Warrior (Enchanted)
+5|213|868|We Don't Talk About Bruno (Enchanted)
+5|214|819|Goofy - Super Goof (Enchanted)
+5|215|900|Sisu - Empowered Sibling (Enchanted)
+5|216|901|Snuggly Duckling - Disreputable Pub (Enchanted)
+5|217|874|Anna - True-Hearted (Enchanted)
+5|218|854|The Queen - Diviner (Enchanted)
+5|219|875|Ariel’s Grotto - A Secret Place (Enchanted)
+5|22|845|Prince Eric - Ursula's Groom
+5|220|802|Ariel - Sonic Warrior (Enchanted)
+5|221|876|Piglet - Sturdy Swordsman (Enchanted)
+5|222|856|The Wall - Border Fortress (Enchanted)
+5|224-E|903|Mulan - Elite Archer (Alternate Art)-E
+5|225-E|904|Mickey Mouse - Playful Sorcerer (Alternate Art)-E
+5|23|850|Stitch - Alien Dancer
+5|24|681|Ursula - Eric's Bride
+5|25|764|Ursula - Vanessa
+5|26|682|Bruno's Return
+5|27|815|First Aid
+5|28|683|Look at this Family
+5|29|684|Lost in the Woods
+5|3|673|Ariel - Singing Mermaid
+5|30|685|Sign the Scroll
+5|31|686|Miracle Candle
+5|32|687|Record Player
+5|33|688|Atlantica - Concert Hall
+5|34|855|The Underworld - River Styx
+5|35|800|Antonio Madrigal - Animal Expert
+5|36|689|Belle - Accomplished Mystic
+5|37|879|Belle - Untrained Mystic
+5|38|690|Bruno Madrigal - Out of the Shadows
+5|39|807|Bruno Madrigal - Undetected Uncle
+5|4|786|Cinderella - Melody Weaver
+5|40|691|Camilo Madrigal - Prankster
+5|41|692|Dolores Madrigal - Easy Listener
+5|42|693|Elsa - Storm Chaser
+5|43|765|Flotsam - Ursula's "Baby"
+5|44|694|Flotsam & Jetsam - Entangling Eels
+5|45|695|Isabela Madrigal - Golden Child
+5|46|766|Jetsam - Ursula's "Baby"
+5|47|696|Luisa Madrigal - Magically Strong One
+5|48|791|Magic Broom - Illuminary Keeper
+5|49|880|Magic Broom - Lively Sweeper
+5|5|809|Cogsworth - Majordomo
+5|50|827|Magical Maid - Feather Duster
+5|51|697|Marshmallow - Terrifying Snowman
+5|52|794|Mrs. Potts - Enchanted Teapot
+5|53|698|Pepa Madrigal - Weather Maker
+5|54|767|Peter Pan - Shadow Finder
+5|55|841|Pico - Helpful Toucan
+5|56|699|Tick-Tock - Ever-Present Pursuer
+5|57|864|Ursula - Mad Sea Witch
+5|58|865|Ursula - Sea Witch Queen
+5|59|700|Yen Sid - Powerful Sorcerer
+5|6|674|Daisy Duck - Lovely Lady
+5|60|843|Poor Unfortunate Souls
+5|61|701|Second Star to the Right
+5|62|851|Swing into Action
+5|63|866|Ursula's Plan
+5|64|702|Mystical Rose
+5|65|847|Rose Lantern
+5|66|703|Triton's Trident
+5|67|704|Casa Madrigal - Casita
+5|68|705|Ursula's Lair - Eye of the Storm
+5|69|706|Cri-Kee - Lucky Cricket
+5|7|810|Daisy Duck - Musketeer Spy
+5|70|707|Diablo - Devoted Herald
+5|71|812|Diablo - Maleficent's Spy
+5|72|708|Gunther - Interior Designer
+5|73|788|Gus - Champion of Cheese
+5|74|881|Hades - Double Dealer
+5|75|882|Heihei - Bumbling Rooster
+5|76|789|Hera - Queen of the Gods
+5|77|709|Jaq - Connoisseur of Climbing
+5|78|883|Jasmine - Desert Warrior
+5|79|792|Megara - Captivating Cynic
+5|8|814|Donald Duck - Musketeer Soldier
+5|80|793|Megara - Liberated One
+5|81|837|Pain - Immortal Sidekick
+5|82|838|Panic - Immortal Sidekick
+5|83|710|Pegasus - Cloud Racer
+5|84|711|Pegasus - Gift for Hercules
+5|85|840|Pete - Born to Cheat
+5|86|768|Pete - Rotten Guy
+5|87|884|Prince Phillip - Vanquisher of Foes
+5|88|712|Prince Phillip - Warden of the Woods
+5|89|852|The Fates - Only One Eye
+5|9|675|Felix Madrigal - Fun-Loving Family Man
+5|90|713|The Muses - Proclaimers of Heroes
+5|91|714|Tor - Florist
+5|92|872|Zeus - Mr. Lightning Bolts
+5|93|813|Dodge!
+5|94|828|Make the Potion
+5|95|715|Under the Sea
+5|96|867|Ursula's Trickery
+5|97|716|We Don't Talk About Bruno
+5|98|717|Hidden Inkcaster
+5|99|718|Signed Contract
+5|T01|1386|Ursula - Sea Witch Queen Puzzle Insert (1)
+5|T01-09|1395|Ursula - Sea Witch Queen Puzzle Insert (1-9)
+5|T02|1387|Ursula - Sea Witch Queen Puzzle Insert (2)
+5|T03|1388|Ursula - Sea Witch Queen Puzzle Insert (3)
+5|T04|1389|Ursula - Sea Witch Queen Puzzle Insert (4)
+5|T05|1390|Ursula - Sea Witch Queen Puzzle Insert (5)
+5|T06|1391|Ursula - Sea Witch Queen Puzzle Insert (6)
+5|T07|1392|Ursula - Sea Witch Queen Puzzle Insert (7)
+5|T08|1393|Ursula - Sea Witch Queen Puzzle Insert (8)
+5|T09|1394|Ursula - Sea Witch Queen Puzzle Insert (9)
+7|1-C1|130|Dragon Fire
+7|1-C2|711|Pegasus - Gift for Hercules
+7|1-C3|95|Mother Knows Best
+7|1-CC1|2|Ariel - Spectacular Singer
+7|1-CC2|25|Be Our Guest
+7|1-DIS|741|Rapunzel - Appreciative Artist
+7|1-P2|1068|Prince John - Gold Lover
+7|1-P3|1892|Dumbo - The Flying Elephant
+7|1-P4|3205|Donald Duck - Taxi Driver
+7|1-P5|1900|Mickey Mouse - Brave Little Prince
+7|1-PD1|3430|Beast - Snowfield Troublemaker (1/PD1)
+7|1-RAV|2281|Scrooge McDuck - Reformed Ebenezer
+7|1-RPH|3180|Everyone Knows Juanita
+7|10-C1|195|A Whole New World
+7|10-C2|2295|Let It Go (Disney Lorcana Challenge)
+7|10-DIS|1251|Moana - Kakamora Leader
+7|10-P1|60|Yzma - Alchemist
+7|10-P2|1169|Rescue Rangers Away!
+7|10-P3|2300|Mickey Mouse - True Friend (Disney Cruise Promo)
+7|10-P4|2862|Meilin Lee - Lead Vocalist
+7|10-PD1|3176|Merlin - Ink Drop Tinkerer
+7|11-C2|3148|Stand Out (Foil)
+7|11-C3|2668|Syndrome - Out for Revenge
+7|11-DIS|1619|Maui - Stubborn Trickster
+7|11-P1|186|Mickey Mouse - Musketeer
+7|11-P2|1175|Honey Lemon - Chemical Genius
+7|11-P3|193|Tinker Bell - Giant Fairy
+7|11-P4|2863|Randall Boggs - Scary Smart
+7|11-PD1|3196|Above the Crowd
+7|12-C2|3150|Down in New Orleans (Foil)
+7|12-DIS|3035|Lilo - Patient Weaver
+7|12-P1|4|Goofy - Musketeer
+7|12-P2|1327|Minnie Mouse - Pirate Lookout
+7|12-P3|600|The Queen - Mirror Seeker
+7|12-P4|2864|Tigger - Hunny Barbarian
+7|12-PD1|3202|Goofy - Dancing Superstar
+7|13-C3|3123|Mother Knows Best (Foil)
+7|13-DIS|1279|Stitch - Little Trickster
+7|13-P1|177|Donald Duck - Musketeer
+7|13-P2|1181|Wasabi - Methodical Engineer
+7|13-P3|2298|Mickey Mouse - Pirate Captain (Disney Cruise Promo)
+7|13-P4|2907|Belle - Always Reading
+7|13-PD1|3225|Judy Hopps - Day Camp Instructor
+7|14-C2|3151|Tinker Bell - Insistent Fairy (Foil)
+7|14-C3|3433|Ursula - Deceiver (Foil)
+7|14-P1|399|Cinderella - Knight in Training
+7|14-P2|2306|Scar - Heartless Hunter (Store Championship)
+7|14-P3|2290|Goofy - Expert Shipwright (Disney Cruise Promo)
+7|14-P4|2919|If I Didn't Have You
+7|14-PD1|3240|Berlioz - Tiny Rascal
+7|15-C2|1897|Stand Out
+7|15-C3|3434|Be Prepared (Foil)
+7|15-P1|296|Bucky - Squirrel Squeak Tutor
+7|15-P2|12|Mickey Mouse - True Friend
+7|15-P3|2288|Donald Duck - Buccaneer (Disney Cruise Promo)
+7|15-P4|2886|Rapunzel - Escaping the Tower (Participation Card)
+7|15-PD1|2730|Pegasus - Searching High and Low
+7|16-C2|1783|Down in New Orleans
+7|16-C3|3432|Gaston - Superior Archer (Foil)
+7|16-P1|337|Minnie Mouse - Wide-Eyed Diver
+7|16-P2|40|Elsa - Queen Regent
+7|16-P3|2287|Daisy Duck - Pirate Captain (Disney Cruise Promo)
+7|16-P4|2885|Rapunzel - Escaping the Tower (Top 8)
+7|17-C2|2149|The Headless Horseman - Cursed Rider
+7|17-C3|3431|Madam Mim - Resourceful Trickster (Foil)
+7|17-P1|416|Robin Hood - Capable Fighter
+7|17-P2|735|Anna - Braving the Storm
+7|17-P3|2303|Minnie Mouse - Pirate Lookout (Disney Cruise Promo)
+7|17-P4|3424|Minnie Mouse - Urban Visionary (JP Exclusive)
+7|18-C2|1744|Tinker Bell - Insistent Fairy
+7|18-P2|1318|Mickey Mouse - Pirate Captain
+7|18-P3|2041|Zeus - Missing His Spark
+7|18-PD1|2903|Sulley - Protective Monster
+7|19-P2|1467|Anna - Ice Breaker
+7|19-P3|1992|The Great Illuminary - Abandoned Laboratory
+7|19-PD1|3023|Violet Parr - Super Resilient
+7|2-C1|163|Let It Go
+7|2-C2|2289|Elsa - Ice Maker (Foil)
+7|2-C3|534|Ursula - Deceiver
+7|2-CC1|1450|Elsa - Trusted Sister
+7|2-CC2|794|Mrs. Potts - Enchanted Teapot
+7|2-DIS|984|Donald Duck - Pie Slinger
+7|2-P2|915|Kristoff - Reindeer Keeper
+7|2-P3|1959|Alice - Accidentally Adrift
+7|2-PD1|2455|Rapunzel - Ethereal Protector
+7|2-RPH|3212|Tramp - Quick on His Feet
+7|20-C2|2116|Minnie Mouse - Amethyst Champion
+7|20-P2|1458|Kronk - Laid Back
+7|20-P3|2158|The Horseman Strikes!
+7|21-P2|1397|Perdita - Playful Mother
+7|21-P3|2019|Scar - Eerily Prepared
+7|22-P2|1528|Li Shang - Newly Promoted
+7|22-P3|1984|Elsa - Exploring the Unknown
+7|23-C3|3435|Syndrome - Out for Revenge (Foil)
+7|23-P2|1428|Snow White - Fairest in the Land
+7|23-P3|2285|Daisy Duck - Paranormal Investigator (Store Championship Participant)
+7|24-P1|110|Gaston - Arrogant Hunter
+7|24-P2|2292|Hiro Hamada - Armor Designer (Store Championship)
+7|24-P2b|2291|Hiro Hamada - Armor Designer (Store Championship Participant)
+7|24-P3|2286|Daisy Duck - Paranormal Investigator (Store Championship)
+7|25-P1|2299|Mickey Mouse - True Friend (CS Exclusive)
+7|25-P1b|2301|Mickey Mouse - True Friend (JP Exclusive)
+7|25-P2|1267|Lilo - Escape Artist
+7|25-P3|2002|Goofy - Emerald Champion
+7|26-P1|520|Kit Cloudkicker - Tough Guy
+7|26-P2|1551|Moana - Adventurer of Land and Sea
+7|26-P3|2017|Jasmine - Soothing Princess
+7|27-P1|579|Jolly Roger - Hook's Ship
+7|27-P2|1646|Pluto - Tried and True
+7|27-P3|2043|Putting It All Together
+7|28-C3T|3425|Hades - Dark Usurper (Serial Numbered) (Disney Lorcana Challenge Top 8)
+7|28-C3W|3426|Hades - Dark Usurper (Serial Numbered) (Disney Lorcana Challenge Winner)
+7|28-P1|606|How Far I'll Go
+7|28-P2|1651|Lady - Decisive Dog
+7|28-P3|2346|Gramma Tala - Connected to Nature
+7|29-C3|3427|Hades - Dark Usurper (Serial Numbered) (Disney Lorcana Challenge World Championship Top 8)
+7|29-P1|621|John Silver - Greedy Treasure Seeker
+7|29-P2|1777|Aladdin - Vigilant Guard
+7|29-P3|2338|White Rabbit - Late Again
+7|3-C1|400|Cinderella - Stouthearted
+7|3-C2|2305|Mulan - Charging Ahead (Foil)
+7|3-C3|128|Be Prepared
+7|3-CC1|1206|Jasmine - Royal Seafarer
+7|3-CC2|295|Belle - Hidden Archer
+7|3-DIS|23|Stitch - Rock Star
+7|3-P2|1052|Nala - Mischievous Cub
+7|3-P3|1958|The Queen - Conceited Ruler
+7|3-PD1|2855|Pocahontas - Guiding the Tribe
+7|3-RPH|3239|Arthur - Novice Blacksmith
+7|30-P1|783|Stitch - Rock Star (Store Championship)
+7|30-P2|1644|Patch - Playful Pup
+7|30-P3|2341|Elisa Maza - Transformed Gargoyle
+7|31-P1|242|Rapunzel - Gifted Artist
+7|31-P2|1694|Pull the Lever!
+7|31-P3|2343|Beast - Snowfield Troublemaker
+7|32-P1|281|Pinocchio - Talkative Puppet
+7|32-P2|2293|Jafar - High Sultan of Lorcana (Store Champion Participant)
+7|32-P3|2327|Timon - Snowball Swiper
+7|33-P1|386|Four Dozen Eggs
+7|33-P2|2294|Jafar - High Sultan of Lorcana (Store Championship)
+7|33-P3|2583|Tinker Bell - Snowflake Collector (Store Championship Participant)
+7|34-P1|762|Mickey Mouse - Leader of the Band
+7|34-P2|1724|Archimedes - Resourceful Owl
+7|34-P3|2584|Tinker Bell - Snowflake Collector (Store Championship)
+7|35-P1|705|Ursula's Lair - Eye of the Storm
+7|35-P2|1625|Minnie Mouse - Daring Defender
+7|35-P3|2349|Stitch - High Badness Level
+7|36-P1|717|Hidden Inkcaster
+7|36-P2|2302|Mickey Mouse - True Friend (Puzzle Promo)
+7|36-P3|2081|Scrooge McDuck - S.H.U.S.H. Agent
+7|37-P1|726|Mulan - Enemy of Entanglement
+7|37-P3|1554|Belle - Apprentice Inventor
+7|38-P1|906|Ursula - Sea Witch Queen (Store Championship)
+7|38-P3|1588|Mulan - Disguised Soldier
+7|39-P1|599|Scrooge McDuck - Uncle Moneybags
+7|39-P3|1895|Goofy - Set for Adventure
+7|4-C1|18|Rapunzel - Gifted with Healing
+7|4-C2|1276|Simba - Pride Protector
+7|4-C3|3036|Gaston - Superior Archer
+7|4-CC1|725|Mulan - Elite Archer
+7|4-CC2|769|Lumiere - Fiery Friend
+7|4-DIS|2857|Maleficent - Exultant Spellcaster
+7|4-P2|1084|Finders Keepers
+7|4-P3|2296|Maleficent - Monstrous Dragon (Store Championship Participant)
+7|4-PD1|2856|Vixey - Expert Fisher
+7|4-RPH|3226|Minnie Mouse - Urban Visionary
+7|40-P1|694|Flotsam & Jetsam - Entangling Eels
+7|40-P3|1930|Beast - Gracious Prince
+7|41-P1|2307|Snow White - Unexpected Houseguest (JP Exclusive)
+7|41-P3|689|Belle - Accomplished Mystic
+7|42-P3|2275|Stitch - Carefree Snowboarder
+7|43-P3|2590|Ariel - Curious Traveler
+7|44-P3|2597|Maleficent - Imperious Traveler
+7|45-P3|2600|Cruella De Vil - Judgmental Traveler
+7|46-P3|2601|Queen of Hearts - Impatient Traveler
+7|47-P3|2602|Cinderella - Resourceful Traveler
+7|48-P3|2603|Pocahontas - Steadfast Traveler
+7|49-P3|2640|Lenny - Toy Binoculars
+7|5-C1|905|Mickey Mouse - Brave Little Tailor (Serial Numbered)
+7|5-C2|2560|Pegasus - Gift for Hercules (5)
+7|5-C3|3145|Madam Mim - Resourceful Trickster
+7|5-CC1|1764|Anna - Trusting Sister
+7|5-CC2|370|Gaston - Intellectual Powerhouse
+7|5-DIS|3191|Baymax - Lab Assistant
+7|5-P2|1010|Chicha - Dedicated Mother
+7|5-P3|2297|Maleficent - Monstrous Dragon (Store Championship)
+7|5-PD1|2858|Buzz Lightyear - Providing Cover
+7|5-RPH|3161|Nick Wilde - Providing Backup
+7|50-P3|2661|Zipper - Tiny Helper
+7|51-P3|2629|Will O' the Wisp - Forest Spirit
+7|52-P3|2630|Dash Parr - Lava Runner
+7|53-P3|2836|Woody - Jungle Guide (Store Championship Participant)
+7|54-P3|2837|Woody - Jungle Guide (Store Championship)
+7|55-P3|2595|Violet Parr - Learning New Powers
+7|56-P3|2539|Buzz Lightyear - On the Way
+7|57-P3|2639|Buzz Lightyear - Space Ranger
+7|58-P3|2849|Sulley - The New Boss
+7|6-C1|1078|Invited to the Ball
+7|6-C2|1464|Elsa - Ice Maker
+7|6-CC1|3111|Tinker Bell - Giant Fairy (CC1)
+7|6-CC2|396|Beast - Tragic Hero
+7|6-DIS|2115|Mickey Mouse - Amber Champion
+7|6-P2|1025|Stitch - Team Underdog
+7|6-P3|941|Elsa - The Fifth Spirit
+7|6-PD1|2852|Boo - Energetic Child
+7|6-RPH|3412|Honey Lemon - Testing the Limits (Store Championship Participant)
+7|60-P3|2887|Woody - Helping a Friend
+7|63-P3|3149|Buzz Lightyear - Space Ranger (JP Exclusive)
+7|7-C1|954|Elsa's Ice Palace - Place of Solitude
+7|7-C2|1749|Mulan - Charging Ahead
+7|7-DIS|3143|Elsa - The Fifth Spirit (Magical Places Promo)
+7|7-P2|2304|Mirabel Madrigal - Family Gatherer (Store Championship)
+7|7-P3|513|Cursed Merfolk - Ursula's Handiwork
+7|7-PD1|2859|Merlin - Envisioning the Future
+7|7-RPH|3413|Honey Lemon - Testing the Limits (Store Championship)
+7|8-C1|84|Kuzco - Temperamental Emperor
+7|8-C2|1276|Simba - Pride Protector
+7|8-D23|1798|Iago - Out of Reach
+7|8-DIS|3142|Buzz Lightyear - Providing Cover (Magical Places Promo)
+7|8-P1|154|Mickey Mouse - Detective
+7|8-P2|2308|Stitch - Alien Buccaneer (Stitch Collector's Gift Set Promo)
+7|8-P3|424|Strength of a Raging Fire
+7|8-PD1|2860|Maximus - Relentless Stallion
+7|9-C1|1184|Baymax - Armored Companion
+7|9-C2|130|Dragon Fire
+7|9-DIS|159|Tamatoa - So Shiny!
+7|9-P1|7|Heihei - Boat Snack
+7|9-P2|1228|Aladdin - Intrepid Commander
+7|9-P3|848|Sisu - Daring Visitor
+7|9-P4|2861|Morph - Little Imitator
+7|9-PD1|3154|Nick Wilde - Inquisitive Harbormaster
+7|JA-14|3429|Ink Drop (JP Exclusive)
+7|JA-14-B|3428|Ink Drop (Blue) (JP Exclusive)
+8|1|907|Koda - Talkative Cub
+8|10|913|Fix-It Felix, Jr. - Trusty Builder
+8|100|979|Emerald Chromicon
+8|101|1091|Sherwood Forest - Outlaw Hideaway
+8|102|980|Tropical Rainforest - Jaguar Lair
+8|103|981|Taffyta Muttonfudge - Ruthless Rival
+8|104|982|Wreck-It Ralph - Demolition Dude
+8|105|1092|Maximus - Team Champion
+8|106|983|Turbo - Royal Hack
+8|107|984|Donald Duck - Pie Slinger
+8|108|985|Rancis Fluggerbutter - Chocolate Charger
+8|109|1093|Scar - Betrayer
+8|11|1075|Gazelle - Pop Star
+8|110|986|Snowanna Rainbeau - Cool Competitor
+8|111|987|Daisy Duck - Spotless Food-Fighter
+8|112|988|Mickey Mouse - Enthusiastic Dancer
+8|113|1062|Ratigan - Raging Rat
+8|114|989|Taffyta Muttonfudge - Crowd Favorite
+8|115|990|Denahi - Avenging Brother
+8|116|1094|Pete - Steamboat Rival
+8|117|991|Taffyta Muttonfudge - Sour Speedster
+8|118|1063|Robin Hood - Sharpshooter
+8|119|992|Gaston - Pure Paragon
+8|12|914|Fix-It Felix, Jr. - Niceland Steward
+8|120|1064|Pete - Pastry Chomper
+8|121|993|Arthur - Novice Sparrow
+8|122|994|Donald Duck - Daisy's Date
+8|123|995|Ratigan - Party Crasher
+8|124|996|Vanellope von Schweetz - Random Roster Racer
+8|125|997|Simba - Adventurous Successor
+8|126|998|Minnie Mouse - Dazzling Dancer
+8|127|999|Break Free
+8|128|1095|Evil Comes Prepared
+8|129|1000|Don't Let the Frostbite Bite
+8|13|915|Kristoff - Reindeer Keeper
+8|130|1001|Glimmer vs Glimmer
+8|131|1002|Who's With Me?
+8|132|1096|Potion of Might
+8|133|1003|The Sword Released
+8|134|1004|Ruby Chromicon
+8|135|1005|Sugar Rush Speedway - Starting Line
+8|136|1006|Ratigan's Party - Seedy Back Room
+8|137|1007|King Candy - Sovereign of Sugar
+8|138|1008|Chaca - Impressive Daughter
+8|139|1065|The Queen - Cruelest of All
+8|14|916|Mirabel Madrigal - Family Gatherer
+8|140|1066|Scrooge McDuck - Afficionado of Antiquities
+8|141|1067|Prince John - Opportunistic Briber
+8|142|1097|Merlin - Back from Bermuda
+8|143|1009|Pacha - Emperor's Guide
+8|144|1098|The Queen - Fairest of All
+8|145|1099|Sheriff of Nottingham - Bushel Britches
+8|146|1010|Chicha - Dedicated Mother
+8|147|1068|Prince John - Gold Lover
+8|148|1100|The Queen - Crown of the Council
+8|149|1011|Kuzco - Selfish Emperor
+8|15|1054|Minnie Mouse - Drum Major
+8|150|1012|Mufasa - Ruler of Pride Rock
+8|151|1013|Ludwig Von Drake - Self-Proclaimed Genius
+8|152|1069|Minnie Mouse - Quick-Thinking Inventor
+8|153|1014|Basil - Practiced Detective
+8|154|1015|King Candy - Sweet Abomination
+8|155|1070|Donald Duck - Focused Flatfoot
+8|156|1016|Tanana - Wise Woman
+8|157|1017|Tipo - Growing Son
+8|158|1071|Belle - Of the Ball
+8|159|1018|Merlin - Intellectual Visionary
+8|16|917|Daisy Duck - Donald's Date
+8|160|1072|Vision of the Future
+8|161|1019|Royal Tantrum
+8|162|1101|Ever as Before
+8|163|1073|Hide Away
+8|164|1102|All Funned Out
+8|165|1020|Medal of Heroes
+8|166|1021|Basil's Magnifying Glass
+8|167|1022|Merlin's Carpetbag
+8|168|1023|Sapphire Chromicon
+8|169|1024|The Great Illuminary - Radiant Ballroom
+8|17|918|Fix-It Felix, Jr. - Delighted Sightseer
+8|170|1103|Merlin's Cottage - The Wizard's Home
+8|171|1025|Stitch - Team Underdog
+8|172|1026|Jafar - Tyrannical Hypnotist
+8|173|1027|Simba - Lost Prince
+8|174|1028|Rudy - Groove Disrupter
+8|175|1029|Royal Guard - Bovine Protector
+8|176|1104|Mickey Mouse - Food Fight Defender
+8|177|1030|Sleepy - Sluggish Knight
+8|178|1031|Kronk - Unlicensed Investigator
+8|179|1032|HeiHei - Protective Rooster
+8|18|1055|Moana - Determined Explorer
+8|180|1033|Sneezy - Noisy Knight
+8|181|1034|Dopey - Knight Apprentice
+8|182|1105|Namaari - Resolute Daughter
+8|183|1035|Snow White - Fair-Hearted
+8|184|1036|Yzma - Unjustly Treated
+8|185|1037|Kronk - Head of Security
+8|186|1038|Grumpy - Skeptical Knight
+8|187|1039|Pete - Wrestling Champ
+8|188|1106|Sir Ector - Castle Lord
+8|189|1040|Bashful - Adoring Knight
+8|19|919|Vanellope von Schweetz - Sugar Rush Princess
+8|190|1041|Arthur - Wart
+8|191|1042|Happy - Lively Knight
+8|192|1107|Simba - Son of Mufasa
+8|193|1043|Doc - Bold Knight
+8|194|1044|Arthur - King Victorious
+8|195|1108|Pete - Games Referee
+8|196|1045|Tug-of-War
+8|197|1046|When Will My Life Begin?
+8|198|1109|Duck for Cover!
+8|199|1047|Food Fight!
+8|2|1052|Nala - Mischievous Cub
+8|20|920|Alan-A-Dale - Rockin' Rooster
+8|200|1110|Shield of Arendelle
+8|201|1048|Plate Armor
+8|202|1049|Steel Chromicon
+8|203|1050|Bad-Anon - Villain Support Center
+8|204|1111|Seven Dwarfs' Mine - Secure Fortress
+8|205|1112|Prince Naveen - Ukulele Player (Enchanted)
+8|206|1113|Vanellope von Schweetz - Sugar Rush Princess (Enchanted)
+8|207|1114|Revive (Enchanted)
+8|208|1115|Archimedes - Electrified Owl (Enchanted)
+8|209|1116|Olaf - Happy Passenger (Enchanted)
+8|21|921|Wreck-It Ralph - Admiral Underpants
+8|210|1117|Finders Keepers (Enchanted)
+8|211|1118|Clarabelle - Light on Her Hooves (Enchanted)
+8|212|1119|Scar - Vengeful Lion (Enchanted)
+8|213|1120|You're Welcome (Enchanted)
+8|214|1051|Donald Duck - Pie Slinger (Enchanted)
+8|215|1121|Robin Hood - Sharpshooter (Enchanted)
+8|216|1126|Ratigan's Party - Seedy Back Room (Enchanted)
+8|217|1127|Mufasa - Ruler of Pride Rock (Enchanted)
+8|218|1122|King Candy - Sweet Abomination (Enchanted)
+8|219|1123|Royal Tantrum (Enchanted)
+8|22|1076|Maid Marian - Lady of the Lists
+8|220|1128|Snow White - Fair-Hearted (Enchanted)
+8|221|1124|Arthur - King Victorious (Enchanted)
+8|222|1125|Bad-Anon - Villain Support Center (Enchanted)
+8|23|922|Sven - Reindeer Steed
+8|24|1077|Minnie Mouse - Compassionate Friend
+8|25|923|Try Everything
+8|26|924|Healing Touch
+8|27|925|Revive
+8|28|926|Blast From Your Past
+8|29|1078|Invited to the Ball
+8|3|908|Prince Naveen - Ukulele Player
+8|30|927|Healing Decanter
+8|31|928|Queen's Sensor Core
+8|32|929|Amber Chromicon
+8|33|930|Rapunzel's Tower - Secluded Prison
+8|34|931|Pride Lands - Jungle Oasis
+8|35|1079|Maleficent - Formidable Queen
+8|36|932|The Nokk - Mythical Spirit
+8|37|1056|Cogsworth - Illuminary Watchman
+8|38|1080|Merlin - Turtle
+8|39|933|Archimedes - Exasperated Owl
+8|4|909|Rutt - Northern Moose
+8|40|934|Bruni - Fire Salamander
+8|41|935|Earth Giant - Living Mountain
+8|42|936|Gale - Wind Spirit
+8|43|937|White Rabbit - Royal Herald
+8|44|938|Madam Mim - Elephant
+8|45|939|Luisa Madrigal - Entertaining Muscle
+8|46|1081|Anna - Mystical Majesty
+8|47|940|Archimedes - Electrified Owl
+8|48|941|Elsa - The Fifth Spirit
+8|49|1082|Genie - Main Attraction
+8|5|910|Kenai - Big Brother
+8|50|942|Olaf - Happy Passenger
+8|51|1057|Maleficent - Vexed Partygoer
+8|52|943|Monstro - Whale of a Whale
+8|53|944|Magica De Spell - Cruel Sorceress
+8|54|945|Maleficent - Vengeful Sorceress
+8|55|946|Rafiki - Shaman Duelist
+8|56|1083|Anna - Eager Acolyte
+8|57|947|King of Hearts - Monarch of Wonderland
+8|58|948|Camilo Madrigal - Family Copycat
+8|59|949|Hypnotic Strength
+8|6|911|Vanellope von Schweetz - Sugar Rush Champ
+8|60|1084|Finders Keepers
+8|61|950|We Know the Way
+8|62|1058|Gathering Knowledge and Wisdom
+8|63|1059|Magical Aid
+8|64|951|Retrosphere
+8|65|952|Half Hexwell Crown
+8|66|953|Amethyst Chromicon
+8|67|954|Elsa's Ice Palace - Place of Solitude
+8|68|955|The Library - A Gift for Belle
+8|69|956|Robin Hood - Timely Contestant
+8|7|912|Tuke - Northern Moose
+8|70|1085|Shenzi - Scar's Accomplice
+8|71|957|Little John - Camp Cook
+8|72|958|Zazu - Advisor to Mufasa
+8|73|959|Ulf - Mime
+8|74|960|Ed - Laughing Hyena
+8|75|961|Flora - Good Fairy
+8|76|962|Merryweather - Good Fairy
+8|77|1086|Robin Hood - Archery Contestant
+8|78|963|Fauna - Good Fairy
+8|79|964|Iago - Fake Flamingo
+8|8|1053|Lilo - Junior Cake Decorator
+8|80|1087|Banzai - Gluttonous Predator
+8|81|965|Ed - Hysterical Partygoer
+8|82|966|Scroop - Odious Mutineer
+8|83|1088|Prince Phillip - Swordsman of the Realm
+8|84|1089|Clarabelle - Light on Her Hooves
+8|85|967|Anna - Diplomatic Queen
+8|86|1090|Clarabelle - Clumsy Guest
+8|87|968|Banzai - Taunting Hyena
+8|88|969|Robin Hood - Sneaky Sleuth
+8|89|1060|Mother Gothel - Conceited Manipulator
+8|9|1074|Vanellope von Schweetz - Candy Mechanic
+8|90|970|Clarabelle - Contented Wallflower
+8|91|971|Shenzi - Head Hyena
+8|92|1061|Mother Gothel - Unwavering Schemer
+8|93|972|Scar - Vengeful Lion
+8|94|973|Hypnotic Deduction
+8|95|974|Night Howler Rage
+8|96|975|You're Welcome
+8|97|976|Remember Who You Are
+8|98|977|Prince John's Mirror
+8|99|978|Obscurosphere
+9|1|3252|Fru Fru - VIP Guest
+9|10|3153|Miguel Rivera - Promising Musician
+9|100|3338|Belle's City Guide
+9|101|3199|Leaning Tower of Cheese-a
+9|102|3339|The Beanstalk - Onward and Upward
+9|103|3200|Heihei - At the Crosswalk
+9|104|3201|Abby Park - Intense Fan
+9|105|3202|Goofy - Dancing Superstar
+9|106|3203|Héctor Rivera - Worldwide Sensation
+9|107|3204|Yama - Notorious Criminal
+9|108|3340|Abigail Callaghan - Seasoned Test Pilot
+9|109|3132|Pepita - Sweet Kitty
+9|11|3154|Nick Wilde - Inquisitive Harbormaster
+9|110|3205|Donald Duck - Taxi Driver
+9|111|3262|Goofy - Enthusiastic Tourist
+9|112|3263|Tadashi Hamada - Making Waves
+9|113|3206|Cruella De Vil - Dodging Traffic
+9|114|3207|Jasper - Dodgy Boater
+9|115|3208|Peg - Late-Night Vocalist
+9|116|3209|Stacey - Powerline Superfan
+9|117|3133|Hector Rivera - Street Musician
+9|118|3210|Ernesto de la Cruz - Idol of Millions
+9|119|3134|Pepita - Imelda's Right Hand
+9|12|3155|P.J. Pete - Devoted Fan
+9|120|3211|Ernesto de la Cruz - Ruthless Musician
+9|121|3305|Hector Rivera - Gone to Pieces
+9|122|3212|Tramp - Quick on His Feet
+9|123|3286|Meilin Lee - Ecstatic Fan
+9|124|3264|Roxanne - Concert Lover
+9|125|3213|Wasabi - Called into Battle
+9|126|3287|Lady Tremaine - Scornful Snob
+9|127|3288|Mulan - Martial Arts Master
+9|128|3289|Intimidation Tactics
+9|129|3290|Pushing Boundaries
+9|13|3318|Mr. Manchas - Service with a Smile
+9|130|3265|If She Doesn't Scare You
+9|131|3214|Though I Have to Say Goodbye
+9|132|3341|Rivera Family Photo
+9|133|3342|The Torn Corner
+9|134|3215|Jukebox
+9|135|3135|Land of the Dead - Marigold Bridge
+9|136|3136|Khan Stadium - State of the Art
+9|137|3266|Carl Fredricksen - Wilderness Guide
+9|138|3216|Cinderella - Homespun Dressmaker
+9|139|3217|Wasabi - Future Thinker
+9|14|3319|Nick Wilde - Toy Drive Officer
+9|140|3267|Baymax - Qualified Physician
+9|141|3268|King Louie - Ice Cream Virtuoso
+9|142|3218|Lafayette - All Ears
+9|143|3219|Abigail & Amelia - Gossiping Geese
+9|144|3291|Honey Lemon - Ingenious Researcher
+9|145|3343|Go Go Tomago - Working Late
+9|146|3220|Madam Mim - Nosy Neighbor
+9|147|3221|Lionheart - Cleaning Up the City
+9|148|3344|Priscilla - Efficient Clerk
+9|149|3222|Daisy Duck - Savvy Investor
+9|15|3320|Clawhauser - Safety Officer
+9|150|3269|Hiro Hamada - Pioneering Inventor
+9|151|3292|Honey Lemon - Endlessly Curious
+9|152|3223|Thomas O'Malley - Savvy Vagabond
+9|153|3224|Duchess - Cosmopolitan Cat
+9|154|3225|Judy Hopps - Day Camp Instructor
+9|155|3226|Minnie Mouse - Urban Visionary
+9|156|3293|Ariel - Collector of Oddities
+9|157|3227|Cinderella - Unintentional Icon
+9|158|3228|Baymax - Amped Up
+9|159|3345|Bellwether - Highly Qualified
+9|16|3156|Elisa Maza - Hardworking Detective
+9|160|3346|Clarabelle - Out for a Stroll
+9|161|3229|Doug - Lying in Wait
+9|162|3230|A Dark Age No More
+9|163|3294|Everything Else Is Obsolete
+9|164|3231|Intense Research
+9|165|3232|Scram!
+9|166|3295|Blinding Chem Ball
+9|167|3296|Prototype Chem Ball
+9|168|3297|Spyglass Hat
+9|169|3233|Upgraded Chem Purse
+9|17|3157|Powerline - Megastar
+9|170|3137|Institute of Technology - Honey Lemon's Lab
+9|171|3347|Flash - Efficient Clerk
+9|172|3234|Arthur - Merlin's Assistant
+9|173|3348|Edgar Balthazar - Long-Suffering Butler
+9|174|3235|Kit Cloudkicker - Unpredictable Courier
+9|175|3236|Tick-Tock - Canal Croc
+9|176|3349|Tiana - Restauranteur
+9|177|3298|Raya - Determined Explorer
+9|178|3299|Woolter & Jesse - Bellwether's Henchmen
+9|179|3300|Napoleon - Patient Watchdog
+9|18|3158|Lionheart - Incumbent Mayor
+9|180|3350|Wildcat - Unconventional Mechanic
+9|181|3270|Sir Kay - Determined to Win
+9|182|3237|Toulouse - Rough and Tumble
+9|183|3238|Chief Bogo - Police Commissioner
+9|184|3271|Sir Pellinore - Tougher Than He Looks
+9|185|3239|Arthur - Novice Blacksmith
+9|186|3240|Berlioz - Tiny Rascal
+9|187|3241|Marie - Caught in the Act
+9|188|3351|Baloo - Delivery Pilot
+9|189|3272|Koslov - Imposing Enforcer
+9|19|3159|Aurora - Delightful Musician
+9|190|3352|Sir Ector - Blustery Knight
+9|191|3242|Baloo - Freight Pilot
+9|192|3301|Kit Cloudkicker - Sure Shot
+9|193|3273|Arthur - Jousting Knight
+9|194|3243|Mr. Big - Distribution Magnate
+9|195|3244|Shere Khan - Khan Industries CEO
+9|196|3245|Tiana - Party Hostess
+9|197|3246|Jousting Match
+9|198|3247|Ink Explosion
+9|199|3302|Khan Transport Delivery
+9|2|3315|Abuelita - Loving Grandmother
+9|20|3160|Russell - Finding Adventure
+9|200|3303|People Gonna Come Here
+9|201|3248|Hyperia City Express
+9|202|3304|Pirate Plane
+9|203|3353|Central Station - Transportation Hub
+9|204|3138|Khan Industries - Greenway Landmark
+9|205|3354|Nick Wilde - Providing Backup (Epic)
+9|206|3355|Judy Hopps - Always Vigilant (Epic)
+9|207|3383|Ancestral Guitar (Epic)
+9|208|3356|Dante - Enthusiastic Stray (Epic)
+9|209|3384|Tinker Bell - Curious Fairy (Epic)
+9|21|3128|Miguel Rivera - Street Musician
+9|210|3357|Archimedes - Messenger Owl (Epic)
+9|211|3358|Go Go Tomago - Extreme Tester (Epic)
+9|212|3359|Belle - Reflective Writer (Epic)
+9|213|3360|Baymax - Lab Assistant (Epic)
+9|214|3361|Meilin Lee - Ecstatic Fan (Epic)
+9|215|3362|Hector Rivera - Street Musician (Epic)
+9|216|3363|Though I Have to Say Goodbye (Epic)
+9|217|3385|Daisy Duck - Savvy Investor (Epic)
+9|218|3364|Wasabi - Future Thinker (Epic)
+9|219|3365|Priscilla - Efficient Clerk (Epic)
+9|22|3321|Goofy - Knows the Band
+9|220|3386|Tiana - Restauranteur (Epic)
+9|221|3387|Toulouse - Rough and Tumble (Epic)
+9|222|3366|Flash - Efficient Clerk (Epic)
+9|223|3249|Aurora - Delightful Musician (Enchanted)
+9|224|3139|Miguel Rivera - Street Musician (Enchanted)
+9|225|3388|Remember Me (Enchanted)
+9|226|3389|Rapunzel - Outgoing Artist (Enchanted)
+9|227|3390|Merlin - Profoundly Curious (Enchanted)
+9|228|3367|Un Poco Loco (Enchanted)
+9|229|3368|Max Goof - Karaoke Star (Enchanted)
+9|23|3129|Mickey Mouse - Best in Town
+9|230|3369|Belle - Exceptional Writer (Enchanted)
+9|231|3391|Shere Khan - Ruthless Entrepreneur (Enchanted)
+9|232|3392|Héctor Rivera - Worldwide Sensation (Enchanted)
+9|233|3140|Pepita - Imelda's Right Hand (Enchanted)
+9|234|3370|Mulan - Martial Arts Master (Enchanted)
+9|235|3274|Thomas O'Malley - Savvy Vagabond (Enchanted)
+9|236|3371|Ariel - Collector of Oddities (Enchanted)
+9|237|3372|Baymax - Amped Up (Enchanted)
+9|238|3250|Marie - Caught in the Act (Enchanted)
+9|239|3373|Tiana - Party Hostess (Enchanted)
+9|24|3277|Judy Hopps - Always Vigilant
+9|240|3374|Raya - Determined Explorer (Enchanted)
+9|241|3141|Mickey Mouse - Best in Town (Iconic)
+9|242|3251|Cinderella - Unintentional Icon (Iconic)
+9|25|3161|Nick Wilde - Providing Backup
+9|26|3162|Miguel Rivera - Accomplished Musician
+9|27|3322|Shed Your Weary Load
+9|28|3278|Never Too Far Apart
+9|29|3163|Remember Me
+9|3|3316|Max Goof - Music Lover
+9|30|3164|Never Gonna Let You Cry
+9|31|3323|Ancestral Guitar
+9|32|3255|Speaker Stack
+9|33|3165|Mama Imelda's Blessing
+9|34|3144|Port Authority - Center Hub
+9|35|3166|Owen Burnett - Xanatos's Assistant
+9|36|3167|Scuttle - Directing Traffic
+9|37|3168|David Xanatos - Arcane Industrialist
+9|38|3169|Lexington - Fearless Flier
+9|39|3170|Merlin - Bauble Expert
+9|4|3317|Gazelle - Pop Diva
+9|40|3324|Pepita - Watchful Alebrije
+9|41|3256|Archimedes - Has Had Enough
+9|42|3325|Tía Victoria - Disapproving Ancestor
+9|43|3171|Dante - Enthusiastic Stray
+9|44|3172|Mamá Coco - Visiting the Park
+9|45|3279|Tinker Bell - Curious Fairy
+9|46|3280|Madam Mim - Bauble Chaser
+9|47|3257|Peter Pan's Shadow - Elusive Prankster
+9|48|3173|Dante - Strange and Endearing
+9|49|3174|Fox Xanatos - Charismatic Outlaw
+9|5|3253|Pete - Suave Showoff
+9|50|3175|Brooklyn - Full Throttle
+9|51|3326|Mamá Imelda - No-Nonsense Ancestor
+9|52|3176|Merlin - Ink Drop Tinkerer
+9|53|3281|Goliath - Transformed Warrior
+9|54|3327|Dante - Loyal Alebrije
+9|55|3177|Rapunzel - Outgoing Artist
+9|56|3282|Demona - Imperious Spellcaster
+9|57|3178|Merlin - Profoundly Curious
+9|58|3179|Archimedes - Messenger Owl
+9|59|3145|Madam Mim - Resourceful Trickster
+9|6|3275|Miriam Mendelsohn - Front-Row Fan
+9|60|3180|Everyone Knows Juanita
+9|61|3328|Mim's Malice
+9|62|3146|Higitus Figitus
+9|63|3130|Un Poco Loco
+9|64|3181|Magnificent, Marvelous
+9|65|3258|Creative Inspiration
+9|66|3329|Merlin's Wand
+9|67|3182|Inkcaster Skates
+9|68|3131|Merlin's Shop and Smithy - Magical Market
+9|69|3259|Trusty - Along for the Ride
+9|7|3152|Priya Mangal - Immovable Fan
+9|70|3330|Don Karnage - Khan's Courier
+9|71|3283|Hiro Hamada - Versatile Inventor
+9|72|3183|Go Go Tomago - Extreme Tester
+9|73|3184|Molly Cunningham - Remembers to Share
+9|74|3260|Kit Cloudkicker - Irrepressible Bear
+9|75|3185|Belle - Reflective Writer
+9|76|3331|Fred - Assembling the Team
+9|77|3332|Captain Hook - Concerned Captain
+9|78|3186|Jock - Enjoying the Sights
+9|79|3333|Lady - Relaxed and Rested
+9|8|3254|Yax - Concert Goer
+9|80|3261|Rebecca Cunningham - Savvy Manager
+9|81|3187|Shere Khan - Opportunistic Tycoon
+9|82|3188|Horace - Clumsy Clod
+9|83|3189|Shere Khan - Ruthless Entrepreneur
+9|84|3190|Bobby Zimuruski - Soundboard Whiz
+9|85|3191|Baymax - Lab Assistant
+9|86|3284|Fred - Awesome Boss
+9|87|3334|Lester the Possum - Park Mascot
+9|88|3335|Don Karnage - Debonair Pirate
+9|89|3192|Max Goof - Karaoke Star
+9|9|3276|Judy Hopps - Helpful Officer
+9|90|3193|Belle - Exceptional Writer
+9|91|3194|Fred - Big Stomper
+9|92|3336|Minnie Mouse - Busy Go-Getter
+9|93|3147|Honey Lemon - Testing the Limits
+9|94|3195|Air Drop
+9|95|3196|Above the Crowd
+9|96|3197|Another Tale to Spin
+9|97|3198|This Is Business
+9|98|3285|Flippant Taunt
+9|99|3337|Chemical Reaction
+9|ID01|3410|Ink Drop
+9|ID02|3411|Ink Drop (Blue)
+9|T01|3423|Hyperia City Puzzle Insert (Top Right)
+9|T01-09|3420|Hyperia City Puzzle Insert (Set of 9)
+9|T02|3419|Hyperia City Puzzle Insert (Middle Right)
+9|T03|3416|Hyperia City Puzzle Insert (Bottom Right)
+9|T04|3422|Hyperia City Puzzle Insert (Top Middle)
+9|T05|3417|Hyperia City Puzzle Insert (Middle Center)
+9|T06|3415|Hyperia City Puzzle Insert (Bottom Middle)
+9|T07|3421|Hyperia City Puzzle Insert (Top Left)
+9|T08|3418|Hyperia City Puzzle Insert (Middle Left)
+9|T09|3414|Hyperia City Puzzle Insert (Bottom Left)
+11|1|1237|Owl - Pirate Lookout
+11|10|1272|Prince Naveen - Carefree Explorer
+11|100|1315|Transport Pod
+11|101|1316|Perilous Maze - Watery Labyrinth
+11|102|1317|Owl Island - Secluded Entrance
+11|103|1318|Mickey Mouse - Pirate Captain
+11|104|1177|Kakamora - Boarding Party
+11|105|1249|Kakamora - Pirate Pitcher
+11|106|1235|Jasmine - Rebellious Princess
+11|107|1250|Raya - Kumandran Rider
+11|108|1193|Wendy Darling - Courageous Captain
+11|109|1319|John Silver - Ferocious Friend
+11|11|1273|Chief Bogo - Gazelle Fan
+11|110|1320|Vanellope von Schweetz - Gutsy Go-Getter
+11|111|1321|Michael Darling - Playful Swordsman
+11|112|1322|Aladdin - Fearless Navigator
+11|113|1323|Markowski - Space Trooper
+11|114|1324|Abu - Bold Helmsman
+11|115|1207|Mickey Mouse - Courageous Sailor
+11|116|1194|Adorabeezle Winterpop - Ice Rocket Racer
+11|117|1325|Moana - Self-Taught Sailor
+11|118|1326|John Darling - Sophisticated Swordsman
+11|119|1228|Aladdin - Intrepid Commander
+11|12|1166|Chip - Ranger Leader
+11|120|1327|Minnie Mouse - Pirate Lookout
+11|121|1251|Moana - Kakamora Leader
+11|122|1328|Pete - Freebooter
+11|123|1329|Goofy - Flying Goof
+11|124|1252|Maui - Half-Shark
+11|125|1232|Hades - Strong Arm
+11|126|1178|Tigger - In the Crow's Nest
+11|127|1330|Scar - Heartless Hunter
+11|128|1239|Thievery
+11|129|1331|Lead the Way
+11|13|1274|Monterey Jack - Good-Hearted Ranger
+11|130|1332|The Islands I Pulled From The Sea
+11|131|1333|Energy Blast
+11|132|1334|Longboat
+11|133|1335|Gold Coin
+11|134|1253|Card Soldier's Spear
+11|135|1254|Flotilla - Coconut Armada
+11|136|1336|Skull Rock - Isolated Fortress
+11|137|1337|B.E.N. - Eccentric Robot
+11|138|1338|Aunt Cass - Biggest Fan
+11|139|1255|Gadget Hackwrench - Creative Thinker
+11|14|1187|Chip 'n' Dale - Recovery Rangers
+11|140|1179|Gadget Hackwrench - Brilliant Bosun
+11|141|1256|Zipper - Astute Decoy
+11|142|1195|Oswald - The Lucky Rabbit
+11|143|1196|Yokai - Enigmatic Inventor
+11|144|1257|Pleakley - Scientific Expert
+11|145|1180|Hiro Hamada - Robotics Prodigy
+11|146|1258|HeiHei - Not-So-Tricky Chicken
+11|147|1339|Sour Bill - Surly Henchman
+11|148|1197|Nick Wilde - Soggy Fox
+11|149|1181|Wasabi - Methodical Engineer
+11|15|1188|Judy Hopps - Resourceful Rabbit
+11|150|1340|Nick Wilde - Sly Fox
+11|151|1203|Gadget Hackwrench - Perceptive Mouse
+11|152|1341|Dr. Delbert Doppler - Fussy Astronomer
+11|153|1259|Tadashi Hamada - Baymax Inventor
+11|154|1182|Hiro Hamada - Team Leader
+11|155|1260|Tadashi Hamada - Gifted Roboticist
+11|156|1183|Baymax - Personal Healthcare Companion
+11|157|1184|Baymax - Armored Companion
+11|158|1227|Yokai - Professor Callaghan
+11|159|1342|Hiram Flaversham - Intrigued Inventor
+11|16|1241|Tiana - Restaurant Owner
+11|160|1261|Yokai - Scientific Supervillain
+11|161|1343|Alice - Savvy Sailor
+11|162|1198|We Could Be Immortals
+11|163|1344|Sail the Azurite Sea
+11|164|1205|Helping Hand
+11|165|1221|Prepare Your Bot
+11|166|1216|Baymax's Healthcare Chip
+11|167|1262|Microbots
+11|168|1345|Jumbo Pop
+11|169|1212|Rescue Rangers Submarine - Mobile Headquarters
+11|17|1217|Grand Councilwoman - Federation Leader
+11|170|1346|Institute of Technology - Prestigious University
+11|171|1263|Kakamora - Long-Range Specialist
+11|172|1347|Kakamora - Pirate Chief
+11|173|1348|Jim Hawkins - Stubborn Cabin Boy
+11|174|1349|Mr. Big - Shrewd Tycoon
+11|175|1199|Mr. Smee - Steadfast Mate
+11|176|1350|Mr. Smee - Captain of the Jolly Roger
+11|177|1351|Mullins - Seasoned Shipmate
+11|178|1352|Kohut - Trusted Marine
+11|179|1353|King Hubert - Phillip's Father
+11|18|1167|Dale - Mischievous Ranger
+11|180|1354|Hercules - Unwavering Demigod
+11|181|1355|John Silver - Ship's Cook
+11|182|1220|Mr. Arrow - Legacy's First Mate
+11|183|1356|Jim Hawkins - Rigging Specialist
+11|184|1357|Tuk Tuk - Big Buddy
+11|185|1201|Billy Bones - Space Sailor
+11|186|1358|Pluto - Guard Dog
+11|187|1359|Mickey Mouse - Night Watch
+11|188|1360|Cobra Bubbles - Former CIA
+11|189|1361|Gantu - Captain Crankyhead
+11|19|1275|Nani - Caring Sister
+11|190|1362|Wreck-It Ralph - Ham Hands
+11|191|1363|Calhoun - Marine Sergeant
+11|192|1229|Captain Amelia - Commander of the Legacy
+11|193|1364|Jafar - Power-Hungry Vizier
+11|194|1264|John Silver - Stern Captain
+11|195|1185|Hot Potato
+11|196|1265|I'm Still Here
+11|197|1365|Twin Fire
+11|198|1215|Ambush!
+11|199|1226|Unfortunate Situation
+11|2|1267|Lilo - Escape Artist
+11|20|1276|Simba - Pride Protector
+11|200|1366|King's Sensor Core
+11|201|1266|Training Dummy
+11|202|1224|Sunglasses
+11|203|1367|Treasure Mountain - Azurite Sea Island
+11|204|1186|Galactic Council Chamber - Courtroom
+11|205|1368|Chip 'n' Dale - Recovery Rangers (Enchanted)
+11|206|1369|Tiana - Restaurant Owner (Enchanted)
+11|207|1370|Sugar Rush Speedway - Finish Line (Enchanted)
+11|208|1371|Rafiki - Ethereal Guide (Enchanted)
+11|209|1372|Yzma - Conniving Chemist (Enchanted)
+11|21|1277|Kanga - Nurturing Mother
+11|210|1373|Maleficent's Staff (Enchanted)
+11|211|1374|Daisy Duck - Pirate Captain (Enchanted)
+11|212|1375|Basil - Disguised Detective (Enchanted)
+11|213|1376|You Came Back (Enchanted)
+11|214|1377|Raya - Kumandran Rider (Enchanted)
+11|215|1378|Tigger - In the Crow's Nest (Enchanted)
+11|216|1379|The Islands I Pulled From The Sea (Enchanted)
+11|217|1380|Gadget Hackwrench - Brilliant Bosun (Enchanted)
+11|218|1381|Baymax - Personal Healthcare Companion (Enchanted)
+11|219|1382|We Could Be Immortals (Enchanted)
+11|22|1210|Rabbit - Indignant Pirate
+11|220|1383|Wreck-It Ralph - Ham Hands (Enchanted)
+11|221|1384|Captain Amelia - Commander of the Legacy (Enchanted)
+11|222|1385|Treasure Mountain - Azurite Sea Island (Enchanted)
+11|23|1223|Roo - Littlest Pirate
+11|24|1278|Mr. Litwak - Arcade Owner
+11|25|1168|Jim Hawkins - Honorable Pirate
+11|26|1279|Stitch - Little Trickster
+11|27|1280|Good Job!
+11|28|1234|I Won't Give In
+11|29|1169|Rescue Rangers Away!
+11|3|1268|Winnie the Pooh - Hunny Pirate
+11|30|1281|Safe and Sound
+11|31|1282|Naveen's Ukulele
+11|32|1209|Pooh Pirate Ship
+11|33|1283|Scrump
+11|34|1284|Hundred Acre Island - Pooh's Home
+11|35|1285|Sugar Rush Speedway - Finish Line
+11|36|1286|Hades - Lord of the Dead
+11|37|1287|Madam Mim - Tiny Adversary
+11|38|1288|Genie - Excited Shipbuilder
+11|39|1170|Sisu - In Her Element
+11|4|1269|Gopher - Ship's Carpenter
+11|40|1289|The White Rose - Jewel of the Garden
+11|41|1242|Juju - Mama Odie's Companion
+11|42|1211|Rafiki - Shaman of the Savanna
+11|43|1290|Tinker Bell - Fast Flier
+11|44|1225|The Carpenter - Dinner Companion
+11|45|1291|Iago - Reappearing Parrot
+11|46|1238|The Walrus - Greedy Gourmand
+11|47|1243|Scar - Tempestuous Lion
+11|48|1214|Tinker Bell - Queen of the Azurite Fairies
+11|49|1244|Diablo - Obedient Raven
+11|5|1213|Simba - Happy-Go-Lucky
+11|50|1236|March Hare - Absurd Host
+11|51|1292|Magic Carpet - Amazing Flier
+11|52|1189|Rafiki - Ethereal Guide
+11|53|1293|Genie - Wish Fulfilled
+11|54|1294|Sisu - Uniting Dragon
+11|55|1219|Madam Mim - Truly Marvelous
+11|56|1171|Yzma - Conniving Chemist
+11|57|1295|Mama Odie - Solitary Sage
+11|58|1296|Peter Pan - Shadow Catcher
+11|59|1297|Mad Hatter - Eccentric Host
+11|6|1164|Chip - Friend Indeed
+11|60|1298|A Very Merry Unbirthday
+11|61|1231|Genie - Wonderful Trickster
+11|62|1299|Making Magic
+11|63|1218|Lose the Way
+11|64|1300|Seeking the Half Crown
+11|65|1245|Maleficent's Staff
+11|66|1172|Mad Hatter's Teapot
+11|67|1190|Pixie Dust
+11|68|1202|Fairy Ship - Royal Vessel
+11|69|1208|Mystical Tree - Mama Odie's Home
+11|7|1165|Dale - Friend in Need
+11|70|1206|Jasmine - Royal Seafarer
+11|71|1191|Captain Hook - Underhanded
+11|72|1173|Stitch - Alien Buccaneer
+11|73|1174|Go Go Tomago - Darting Dynamo
+11|74|1175|Honey Lemon - Chemical Genius
+11|75|1176|Fred - Mascot by Day
+11|76|1240|Tootles - Lost Boy
+11|77|1301|Dawson - Basil's Assistant
+11|78|1302|Heathcliff - Stoic Butler
+11|79|1200|Basil - Hypnotized Mouse
+11|8|1270|David - Impressive Surfer
+11|80|1303|Donald Duck - First Mate
+11|81|1304|Daisy Duck - Pirate Captain
+11|82|1246|Mertle Edmonds - Lilo's Rival
+11|83|1305|Prince Phillip - Royal Explorer
+11|84|1306|Jasmine - Royal Commodore
+11|85|1192|Peter Pan - Never Land Prankster
+11|86|1233|Hercules - Baby Demigod
+11|87|1247|Alistair Krei - Ambitious Entrepreneur
+11|88|1307|Gazelle - Angel with Horns
+11|89|1308|Goofy - Expert Shipwright
+11|9|1271|Prince Naveen - Vigilant First Mate
+11|90|1309|Bellwether - Assistant Mayor
+11|91|1310|Basil - Disguised Detective
+11|92|1311|Olivia Flaversham - The Toymaker's Daughter
+11|93|1312|Bend to My Will
+11|94|1222|Prepare to Board!
+11|95|1204|Heffalumps and Woozles
+11|96|1313|Mosquito Bite
+11|97|1314|You Came Back
+11|98|1248|Megabot
+11|99|1230|Galactic Communicator
+11|T01|1879|Azurite Sea Puzzle Insert (1)
+11|T01-09|1888|Azurite Sea Puzzle Insert (1-9)
+11|T02|1880|Azurite Sea Puzzle Insert (2)
+11|T03|1881|Azurite Sea Puzzle Insert (3)
+11|T04|1882|Azurite Sea Puzzle Insert (4)
+11|T05|1883|Azurite Sea Puzzle Insert (5)
+11|T06|1884|Azurite Sea Puzzle Insert (6)
+11|T07|1885|Azurite Sea Puzzle Insert (7)
+11|T08|1886|Azurite Sea Puzzle Insert (8)
+11|T09|1887|Azurite Sea Puzzle Insert (9)
+12|1|1396|Rhino - Motivational Speaker
+12|10|1405|Tramp - Street-Smart Dog
+12|100|1495|Lady - Elegant Spaniel
+12|101|1496|Yzma - Exasperated Schemer
+12|102|1497|Pacha - Trekmate
+12|103|1498|Tweedle Dee & Tweedle Dum - Strange Storytellers
+12|104|1499|Baymax - Giant Robot
+12|105|1500|Gizmoduck - Suited Up
+12|106|1501|Fidget - Sneaky Bat
+12|107|1502|Mr. Smee - Efficient Captain
+12|108|1503|Daisy Duck - Multitalented Pirate
+12|109|1504|John Silver - Vengeful Pirate
+12|11|1406|The Troubadour - Musical Narrator
+12|110|1505|Tramp - Enterprising Dog
+12|111|1506|King of Hearts - Picky Ruler
+12|112|1507|Duchess - Elegant Feline
+12|113|1508|Anastasia - Bossy Stepsister
+12|114|1509|Pete - Space Pirate
+12|115|1510|Lady Tremaine - Bitterly Jealous
+12|116|1511|Wake Up, Alice!
+12|117|1512|He's a Tramp
+12|118|1513|The Return of Hercules
+12|119|1514|Ink Geyser
+12|12|1407|Wendy Darling - Pirate Queen
+12|120|1515|Emerald Coil
+12|121|1516|Grandmother Fa - Spirited Elder
+12|122|1517|Queen of Hearts - Losing Her Temper
+12|123|1518|The Matchmaker - Unforgiving Expert
+12|124|1519|Denahi - Impatient Hunter
+12|125|1520|Stabbington Brother - Without a Patch
+12|126|1521|Belle - Mechanic Extraordinaire
+12|127|1522|Cy-Bug - Invasive Enemy
+12|128|1523|Stabbington Brother - With a Patch
+12|129|1524|Card Soldiers - Royal Troops
+12|13|1408|Mirabel Madrigal - Hopeful Dreamer
+12|130|1525|Cogsworth - Climbing Clock
+12|131|1526|Toby - Dogged Companion
+12|132|1527|Beagle Boys - Small-Time Crooks
+12|133|1528|Li Shang - Newly Promoted
+12|134|1529|Moana - Island Explorer
+12|135|1530|The Phantom Blot - Shadowy Figure
+12|136|1531|Beast - Frustrated Designer
+12|137|1532|Mushu - Majestic Dragon
+12|138|1533|Maurice - Unconventional Inventor
+12|139|1534|Goofy - Extreme Athlete
+12|14|1409|Aurora - Waking Beauty
+12|140|1535|Lyle Tiberius Rourke - Crystallized Mercenary
+12|141|1536|Mulan - Imperial General
+12|142|1537|Baloo - Ol' Iron Paws
+12|143|1538|Ratigan - Nefarious Criminal
+12|144|1539|Sir Kay - Unruly Knight
+12|145|1540|Milo Thatch - Undaunted Scholar
+12|146|1541|Edgar Balthazar - Ambitious Butler
+12|147|1542|We've Got Company!
+12|148|1543|Out of Order
+12|149|1544|Ruby Coil
+12|15|1410|Cinderella - The Right One
+12|150|1545|Unconventional Tool
+12|151|1546|Maurice's Machine
+12|152|1547|Devil's Eye Diamond
+12|153|1548|Clarabelle - News Reporter
+12|154|1549|Scrooge McDuck - Resourceful Miser
+12|155|1550|Mattias - Arendelle General
+12|156|1551|Moana - Adventurer of Land and Sea
+12|157|1552|Monsieur D'Arque - Despicable Proprietor
+12|158|1553|Gaetan Moliere - The Mole
+12|159|1554|Belle - Apprentice Inventor
+12|16|1411|Mariano Guzman - Handsome Suitor
+12|160|1555|Lucky - Runt of the Litter
+12|161|1556|Dawson - Puzzling Sleuth
+12|162|1557|Tamatoa - Happy as a Clam
+12|163|1558|Heihei - Expanded Consciousness
+12|164|1559|Kida - Creative Thinker
+12|165|1560|Toulouse - Artistic Kitten
+12|166|1561|Marie - Favored Kitten
+12|167|1562|Pepper - Quick-Thinking Puppy
+12|168|1563|Freckles - Good Boy
+12|169|1564|Honey Lemon - Chemistry Whiz
+12|17|1412|Candlehead - Dedicated Racer
+12|170|1565|Robin Hood - Eye for Detail
+12|171|1566|Penny the Orphan - Clever Child
+12|172|1567|Lady Kluck - Protective Confidant
+12|173|1568|Jasmine - Inspired Researcher
+12|174|1569|Jebidiah Farnsworth - Expedition Cook
+12|175|1570|Baymax - Upgraded Robot
+12|176|1571|Maid Marian - Badminton Ace
+12|177|1572|Water Has Memory
+12|178|1573|All Is Found
+12|179|1574|Sapphire Coil
+12|18|1413|Bolt - Dependable Friend
+12|180|1575|Baymax's Charging Station
+12|181|1576|Dr. Calico - Green-Eyed Man
+12|182|1577|Akela - Wolf Pack Elder
+12|183|1578|Helga Sinclair - Tough as Nails
+12|184|1579|Bolt - Headstrong Dog
+12|185|1580|Heihei - Rambling Rooster
+12|186|1581|Raya - Guidance Seeker
+12|187|1582|Tuk Tuk - Disarmingly Cute
+12|188|1583|Fa Zhou - War Hero
+12|189|1584|Razoul - Menacing Guard
+12|19|1414|Pascal - Garden Chameleon
+12|190|1585|Jafar - Aspiring Ruler
+12|191|1586|Tick-Tock - Relentless Crocodile
+12|192|1587|Kakamora - Band of Pirates
+12|193|1588|Mulan - Disguised Soldier
+12|194|1589|Orville - Albatross Air
+12|195|1590|Miss Bianca - Unwavering Agent
+12|196|1591|Mufasa - Respected King
+12|197|1592|Aladdin - Research Assistant
+12|198|1593|Bagheera - Guardian Jaguar
+12|199|1594|Gantu - Experienced Enforcer
+12|2|1397|Perdita - Playful Mother
+12|20|1415|King Candy - Royal Racer
+12|200|1595|Mickey Mouse - Inspirational Warrior
+12|201|1596|Restoring Atlantis
+12|202|1597|Double Trouble
+12|203|1598|Steel Coil
+12|204|1599|Training Staff
+12|205|1600|Aurora - Waking Beauty (Enchanted)
+12|206|1601|Mirabel Madrigal - Musically Talented (Enchanted)
+12|207|1602|Bolt - Superdog (Enchanted)
+12|208|1603|The Glass Slipper (Enchanted)
+12|209|1604|Donald Duck - Flustered Sorcerer (Enchanted)
+12|21|1416|Penny - Bolt's Person
+12|210|1605|Jafar - Newly Crowned (Enchanted)
+12|211|1606|Show Me More! (Enchanted)
+12|212|1607|Tramp - Enterprising Dog (Enchanted)
+12|213|1608|Mad Hatter - Unruly Eccentric (Enchanted)
+12|214|1609|Hiro Hamada - Armor Designer (Enchanted)
+12|215|1610|The Return of Hercules (Enchanted)
+12|216|1611|Ratigan - Nefarious Criminal (Enchanted)
+12|217|1612|Belle - Mechanic Extraordinaire (Enchanted)
+12|218|1613|Devil's Eye Diamond (Enchanted)
+12|219|1614|Tamatoa - Happy as a Clam (Enchanted)
+12|22|1417|Fix-It Felix, Jr. - Pint-Sized Hero
+12|220|1615|All Is Found (Enchanted)
+12|221|1616|Mickey Mouse - Inspirational Warrior (Enchanted)
+12|222|1617|Restoring Atlantis (Enchanted)
+12|23|1418|Thunderbolt - Wonder Dog
+12|24|1419|The Prince - Vigilant Suitor
+12|25|1420|Isabela Madrigal - In the Moment
+12|26|1421|Calhoun - Courageous Rescuer
+12|27|1422|Wreck-It Ralph - Hero's Duty
+12|28|1423|Lady - Miss Park Avenue
+12|29|1424|Pongo - Dear Old Dad
+12|3|1398|King Stefan - New Father
+12|30|1425|Kenai - Protective Brother
+12|31|1426|Minnie Mouse - Storyteller
+12|32|1427|Perla - Nimble Seamstress
+12|33|1428|Snow White - Fairest in the Land
+12|34|1429|Koda - Smallish Bear
+12|35|1430|Mirabel Madrigal - Musically Talented
+12|36|1431|Calhoun - Battle-Tested
+12|37|1432|Pepa Madrigal - Sensitive Sister
+12|38|1433|So Much to Give
+12|39|1434|Restoring the Heart
+12|4|1399|Bolt - Superdog
+12|40|1435|The Family Madrigal
+12|41|1436|Amber Coil
+12|42|1437|Spaghetti Dinner
+12|43|1438|Kanine Krunchies
+12|44|1439|The Glass Slipper
+12|45|1440|Kuzco - Temporary Whale
+12|46|1441|Tanana - Tribal Elder
+12|47|1442|Treasure Guardian - Foreboding Sentry
+12|48|1443|Honeymaren - Northuldra Guide
+12|49|1444|Iago - Giant Spectral Parrot
+12|5|1400|Roger Radcliffe - Dog Lover
+12|50|1445|Chernabog - Creature of the Night
+12|51|1446|Jafar - Newly Crowned
+12|52|1447|Hades - Fast Talker
+12|53|1448|Madame Medusa - Diamond Lover
+12|54|1449|Te Ka - Elemental Terror
+12|55|1450|Elsa - Trusted Sister
+12|56|1451|Madam Mim - Cheating Spellcaster
+12|57|1452|Giant Cobra - Ghostly Serpent
+12|58|1453|Te Ka - Lava Monster
+12|59|1454|Yzma - Transformed Kitten
+12|6|1401|Trusty - Loyal Bloodhound
+12|60|1455|Bucky - Nutty Rascal
+12|61|1456|Pain - Impudent Imp
+12|62|1457|Rajah - Ghostly Tiger
+12|63|1458|Kronk - Laid Back
+12|64|1459|Mother Gothel - Vain Sorceress
+12|65|1460|Sven - Keen-Eyed Reindeer
+12|66|1461|Diablo - Spiteful Raven
+12|67|1462|Merlin - Clever Clairvoyant
+12|68|1463|Yzma - Above It All
+12|69|1464|Elsa - Ice Maker
+12|7|1402|Peg - Natural Performer
+12|70|1465|Kenai - Magical Bear
+12|71|1466|Kuzco - Panicked Llama
+12|72|1467|Anna - Ice Breaker
+12|73|1468|Donald Duck - Flustered Sorcerer
+12|74|1469|The Queen - Jealous Beauty
+12|75|1470|Panic - High-Strung Imp
+12|76|1471|Archimedes - Exceptional Owl
+12|77|1472|Kashekim - Ancient Ruler
+12|78|1473|Dolores Madrigal - Within Earshot
+12|79|1474|Mufasa - Among the Stars
+12|8|1403|Suzy - Master Seamstress
+12|80|1475|Magical Maneuvers
+12|81|1476|This Is My Family
+12|82|1477|Show Me More!
+12|83|1478|Restoring the Crown
+12|84|1479|Amethyst Coil
+12|85|1480|Drizella - Spoiled Stepsister
+12|86|1481|Grewnge - Cannon Expert
+12|87|1482|Baymax - Low Battery
+12|88|1483|Thomas O'Malley - Feline Charmer
+12|89|1484|Pete - Pirate Scoundrel
+12|9|1404|Mittens - Sassy Street Cat
+12|90|1485|Hiro Hamada - Future Champion
+12|91|1486|Cheshire Cat - Perplexing Feline
+12|92|1487|Shere Khan - Infamous Tiger
+12|93|1488|Basil - Secret Informer
+12|94|1489|Mad Hatter - Unruly Eccentric
+12|95|1490|Queen of Hearts - Unpredictable Bully
+12|96|1491|Hiro Hamada - Armor Designer
+12|97|1492|Yokai - Intellectual Schemer
+12|98|1493|Donald Duck - Lively Pirate
+12|99|1494|Berlioz - Mischievous Kitten
+12|T01|2253|Archazia's Island Puzzle Insert (1)
+12|T02|2254|Archazia's Island Puzzle Insert (2)
+12|T02-10|2273|Archazia's Island Puzzle Insert (2-10)
+12|T03|2255|Archazia's Island Puzzle Insert (3)
+12|T04|2256|Archazia's Island Puzzle Insert (4)
+12|T05|2257|archazia's Island Puzzle Insert (5)
+12|T06|2258|Archazia's Island Puzzle Insert (6)
+12|T07|2259|Archazia's Island Puzzle Insert (7)
+12|T08|2260|Archazia's Island Puzzle Insert (8)
+12|T09|2261|Archazia's Island Puzzle Insert (9)
+12|T10|2262|Archazia's Island Puzzle Insert (10)
+12|T11|2263|Archazia's Island Puzzle Insert (11)
+12|T11-19|2274|Archazia's Island Puzzle Insert (11-19)
+12|T12|2264|Archazia's Island Puzzle Insert (12)
+12|T13|2265|Archazia's Island Puzzle Insert (13)
+12|T14|2266|Archazia's Island Puzzle Insert (14)
+12|T15|2267|Archazia's Island Puzzle Insert (15)
+12|T16|2268|Archazia's Island Puzzle Insert (16)
+12|T17|2269|Archazia's Island Puzzle Insert (17)
+12|T18|2270|Archazia's Island Puzzle Insert (18)
+12|T19|2271|Archazia's Island Puzzle Insert (19)
+12|T20|2272|Archazia's Island Puzzle Insert (20)
+13|1|1621|Louie - One Cool Duck
+13|10|1629|Mirabel Madrigal - Curious Child
+13|100|1712|Raya - Infiltration Expert
+13|101|1713|Rapunzel - High Climber
+13|102|1714|Flynn Rider - Breaking and Entering
+13|103|1715|Dormouse - Easily Agitated
+13|104|1716|Alice - Clumsy as Can Be
+13|105|1717|Queen of Hearts - Haughty Monarch
+13|106|1718|Hiro Hamada - Intuitive Thinker
+13|107|1719|Go Go Tomago - Cutting Edge
+13|108|1720|Don Karnage - Air Pirate Leader
+13|109|1721|Captain Hook - The Pirate King
+13|11|1630|Lady - Family Dog
+13|110|1619|Maui - Stubborn Trickster
+13|111|1722|Honey Lemon - Costumed Catalyst
+13|112|1723|Jock - Attentive Uncle
+13|113|1724|Archimedes - Resourceful Owl
+13|114|1725|He Who Steals And Runs Away
+13|115|1726|Stopped Chaos in Its tracks
+13|116|1727|Wrong Lever!
+13|117|1728|Undermine
+13|118|1729|Walk the Plank
+13|119|1730|Chem Purse
+13|12|1631|Jim Dear - Beloved Husband
+13|120|1731|Jeweled Collar
+13|121|1732|Gloyd Orangeboar - Fierce Competitor
+13|122|1824|Honest John - Shameless Schemer
+13|123|1733|Gyro Gearloose - Eccentric Inventor
+13|124|1734|Vanellope Von Schweetz - Spunky Speedster
+13|125|1735|Brutus - Fearsome Crocodile
+13|125b|1878|Brutus - Fearsome Crocodile (Foil)
+13|126|1736|The Dodo - Outlandish Storyteller
+13|127|1737|Alice - Courageous Keyholder
+13|128|1738|Lumiere - Nimble Candelabra
+13|129|1825|Gaston - Arrogant Showoff
+13|13|1632|Gene - Niceland Resident
+13|130|1739|Mushu - Fast-Talking Dragon
+13|131|1740|Cri-Kee - Part of the Team
+13|132|1741|Lafayette - Sleepy Basset Hound
+13|133|1826|Figaro - Tuxedo Cat
+13|134|1742|Thumper - Young Bunny
+13|135|1743|Wreck-It Ralph - Back Seat Driver
+13|136|1744|Tinker Bell - Insistent Fairy
+13|137|1745|Lilo - Causing an Uproar
+13|138|1746|LeFou - Cake Thief
+13|139|1747|Lumiere - Fired Up
+13|14|1633|Perdita - On the Lookout
+13|140|1748|The Coachman - Greedy Deceiver
+13|141|1749|Mulan - Charging Ahead
+13|142|1750|Mushu - Your Worst Nightmare
+13|143|1751|Mr. Snoops - Betrayed Partner
+13|144|1752|Friend Owl - Cantankerous Neighbor
+13|145|1753|Faline - Playful Fawn
+13|146|1754|Prince John - Fraidy-Cat
+13|147|1755|Nothing We Won't Do
+13|148|1756|Get Out!
+13|149|1757|Light the Fuse
+13|15|1634|Rhino - One-Sixteenth Wolf
+13|150|1758|Twitterpated
+13|151|1759|Most Everyone's Mad Here
+13|152|1760|The Sword of Shan Yu
+13|153|1761|The Mouse Queen - Ruler of Mousedom
+13|154|1762|Sir Pellinore - Seasoned Knight
+13|155|1827|Anita Radcliffe - Dog Lover
+13|156|1763|Olaf - Recapping the Story
+13|157|1764|Anna - Trusting Sister
+13|158|1765|Wasabi - Always Prepared
+13|159|1766|Go Go Tomago - Mechanical Engineer
+13|16|1635|Darling Dear - Beloved Wife
+13|160|1767|The Wardrobe - Perceptive Friend
+13|161|1768|Mrs. Potts - Head Housekeeper
+13|162|1769|Jasmine - Resourceful Infiltrator
+13|163|1770|Little Sister - Responsible Rabbit
+13|164|1771|Adelaide Bonfamille - Patron of the Arts
+13|165|1772|Nani - Heist Mastermind
+13|166|1773|Stitch - Experiment 626
+13|167|1774|Ratigan - Greedy Genius
+13|168|1775|Arthur - Determined Squire
+13|169|1776|Bernard - Over-Prepared
+13|17|1636|The Colonel - Old Sheepdog
+13|170|1777|Aladdin - Vigilant Guard
+13|171|1778|Jasmine - Steady Strategist
+13|172|1779|Roquefort - Lock Expert
+13|173|1780|Jumba Jookiba - Critical Scientist
+13|174|1828|Geppetto - Skilled Craftsman
+13|175|1781|Heads Held High
+13|176|1782|Pouncing Practice
+13|177|1783|Down in New Orleans
+13|178|1784|Television Set
+13|179|1785|Belle's Favorite Book
+13|18|1637|Chief Bogo - Commanding Officer
+13|180|1786|Atlantean Crystal
+13|181|1829|Atitaya - Fang General
+13|182|1787|Bobby - Purple Pigeon
+13|183|1788|Magic Carpet - Phantom Rug
+13|184|1789|Prince Achmed - Rival Suitor
+13|185|1790|Dumptruck - Karnage's Second Mate
+13|186|174|Captain Hook - Forceful Duelist
+13|187|1791|General Li - Head of the Imperial Army
+13|188|1792|Monterey Jack - Defiant Protector
+13|189|1830|Genie - Satisfied Dragon
+13|19|1638|Pua - Protective Pig
+13|190|1793|Toby Turtle - Wary Friend
+13|191|1794|Arianna - Queen of Corona
+13|192|1795|Zipper - Flying Ranger
+13|193|1796|Khan - War Horse
+13|194|1797|Vinnie - Green Pigeon
+13|195|1798|Iago - Out of Reach
+13|196|1799|Nathaniel Flint - Notorious Pirate
+13|197|1800|Vincenzo Santorini - The Explosives Expert
+13|198|1801|Namaari - Single-Minded Rival
+13|199|1802|Mickey Mouse - Giant Mouse
+13|1b|1874|Louie - One Cool Duck (Foil)
+13|2|1622|Dewey - Lovable Showoff
+13|20|1639|Bruno Madrigal - Singing Seer
+13|200|1803|Stitch - Alien Troublemaker
+13|201|1804|Desperate Plan
+13|202|1805|Beyond the Horizon
+13|203|1806|Quick Shot
+13|204|1807|Hamster Ball
+13|205|1831|Lady - Decisive Dog (Enchanted)
+13|206|1813|Wreck-It Ralph - Big Lug (Enchanted)
+13|207|1832|Perdita - Determined Mother (Enchanted)
+13|208|1808|It Means No Worries (Enchanted)
+13|209|1833|Bambi - Little Prince (Enchanted)
+13|21|1640|Kaa - Hypnotizing Python
+13|210|1814|Kuzco - Impulsive Llama (Enchanted)
+13|211|1815|Mother Gothel - Knows What's Best (Enchanted)
+13|212|1809|Fantastical and Magical (Enchanted)
+13|213|1837|Into the Unknown (Enchanted)
+13|214|1834|Rapunzel - High Climber (Enchanted)
+13|215|1816|Captain Hook - The Pirate King (Enchanted)
+13|216|1810|Wrong Lever! (Enchanted)
+13|217|1838|Lilo - Causing an Uproar (Enchanted)
+13|218|1817|Mushu - Your Worst Nightmare (Enchanted)
+13|219|1811|The Sword of Shan Yu (Enchanted)
+13|22|1641|Tramp - Dapper Rascal
+13|220|1835|Stitch - Experiment 626 (Enchanted)
+13|221|1836|Jasmine - Steady Strategist (Enchanted)
+13|222|1812|Desperate Plan (Enchanted)
+13|23|1642|King Candy - Sugar Rush Nightmare
+13|24|1643|Wreck-It Ralph - Big Lug
+13|25|1644|Patch - Playful Pup
+13|26|1645|Rolly - Chubby Puppy
+13|27|1620|Perdita - Determined Mother
+13|28|1646|Pluto - Tried and True
+13|29|1647|Bolt - Down but Not Out
+13|2b|1875|Dewey - Lovable Showoff (Foil)
+13|3|1623|Huey - Reliable Leader
+13|30|1648|Rhino - Power Hamster
+13|31|1649|Antonio's Jaguar - Faithful Companion
+13|32|1650|Calhoun - Hard-Nosed Leader
+13|33|1651|Lady - Decisive Dog
+13|34|1652|Alma Madrigal - Accepting Grandmother
+13|35|1653|Clawhauser - Front Desk Officer
+13|36|1654|Joey - Blue Pigeon
+13|37|1655|Donald Duck - Coin Collector
+13|38|1656|Dalmatian Puppy - Tail Wagger
+13|39|1657|Candy Drift
+13|3b|1876|Huey - Reliable Leader (Foil)
+13|4|1818|Goofy - Groundbreaking Chef
+13|40|1658|She's Your Person
+13|41|1659|Only So Much Room
+13|42|1660|It Means No Worries
+13|43|1661|Trials and Tribulations
+13|44|1662|The Nephews' Piggy Bank
+13|45|1663|Palace Guard - Spectral Sentry
+13|46|1819|Druun - Ravenous Plague
+13|47|1664|Madame Medusa - Deceiving Partner
+13|48|1618|Hades - Ruthless Tyrant
+13|49|1665|Lena Sabrewing - Pure Energy
+13|5|1624|Antonio Madrigal - Friend to All
+13|50|1666|Abu - Illusory Pachyderm
+13|51|1667|Bruno Madrigal - Single-Minded
+13|52|1668|Royal Guard - Octopus Soldier
+13|53|1669|Kuzco - Bored Royal
+13|54|1670|Megara - Part of the Plan
+13|55|1671|Yelana - Northuldra Leader
+13|56|1672|Ryder - Fleet-Footed Infiltrator
+13|57|1673|Bambi - Prince of the Forest
+13|58|1674|Poe De Spell - Magica's Brother
+13|59|1675|Madam Mim - Up to No Good
+13|6|1625|Minnie Mouse - Daring Defender
+13|60|1676|Elsa - Fierce Protector
+13|61|1677|Pinocchio - Strings Attached
+13|62|1678|Jiminy Cricket - Level-Headed and Wise
+13|63|1679|Bambi - Little Prince
+13|64|1680|Monstro - Infamous Whale
+13|65|1681|Nero - Fearsome Crocodile
+13|65b|1877|Nero - Fearsome Crocodile (Foil)
+13|66|1820|Magica De Spell - Shadow Form
+13|67|1682|Kuzco - Impulsive Llama
+13|68|1683|Yzma - On Edge
+13|69|1684|Madam Mim - Rhino
+13|7|1626|Ludwig Von Drake - All-Around Expert
+13|70|1685|Mother Gothel - Knows What's Best
+13|71|1686|Blue Fairy - Guiding Light
+13|72|1687|Anna - Magical Mission
+13|73|1821|The Sultan - Royal Apparition
+13|74|1688|Jafar - High Sultan of Lorcana
+13|75|1689|Camilo Madrigal - Center Stage
+13|76|1690|Flower - Shy Skunk
+13|77|1691|Forest Duel
+13|78|1692|They Never Come Back
+13|79|1693|Fantastical and Magical
+13|8|1627|Charlotte La Bouff - Mardi Gras Princess
+13|80|1694|Pull the Lever!
+13|81|1695|Into the Unknown
+13|82|1696|Everybody's Got A Weakness
+13|83|1697|Scarab
+13|84|1698|Ice Spikes
+13|85|1699|Wilhelmina Packard - The Radio Operator
+13|86|1700|Basil - Undercover Detective
+13|87|1701|Tramp - Observant Guardian
+13|88|1702|Chaca - Junior Chipmunk
+13|89|1822|Tipo - Junior Chipmunk
+13|9|1628|Tiana - Natural Talent
+13|90|1703|Bill the Lizard - Chimney Sweep
+13|91|1704|March Hare - Hare-Brained Eccentric
+13|92|1705|Fred - Major Science Enthusiast
+13|93|1706|Mad Dog - Karnage's First Mate
+13|94|1707|Dale - Bumbler
+13|95|1708|Louis - Endearing Alligator
+13|96|1709|Napoleon - Clever Bloodhound
+13|97|1710|Chip - Quick Thinker
+13|98|1823|Fred - Giant-Sized
+13|99|1711|Gadget Hackwrench - Quirky Scientist
+13|HO01|2201|Reign of Jafar - Hourglass Puzzle Insert (1)
+13|HO02|2202|Reign of Jafar - Hourglass Puzzle Insert (2)
+13|HO03|2203|Reign of Jafar - Hourglass Puzzle Insert (3)
+13|JA01|2204|Reign of Jafar - Jafar Puzzle Insert (1)
+13|JA01-09|2241|Reign of Jafar - Jafar Puzzle Insert (1-9)
+13|JA02|2205|Reign of Jafar - Jafar Puzzle Insert (2)
+13|JA03|2206|Reign of Jafar - Jafar Puzzle Insert (3)
+13|JA04|2207|Reign of Jafar - Jafar Puzzle Insert (4)
+13|JA05|2208|Reign of Jafar - Jafar Puzzle Insert (5)
+13|JA06|2209|Reign of Jafar - Jafar Puzzle Insert (6)
+13|JA07|2210|Reign of Jafar - Jafar Puzzle Insert (7)
+13|JA08|2211|Reign of Jafar - Jafar Puzzle Insert (8)
+13|JA09|2212|Reign of Jafar - Jafar Puzzle Insert (9)
+13|LS01|2213|Reign of Jafar - Lore Story Puzzle Insert (1)
+13|LS02|2214|Reign of Jafar - Lore Story Puzzle Insert (2)
+13|LS03|2215|Reign of Jafar - Lore Story Puzzle Insert (3)
+13|LS04|2216|Reign of Jafar - Lore Story Puzzle Insert (4)
+13|LS05|2217|Reign of Jafar - Lore Story Puzzle Insert (5)
+13|LS06|2218|Reign of Jafar - Lore Story Puzzle Insert (6)
+13|LS07|2219|Reign of Jafar - Lore Story Puzzle Insert (7)
+13|LS08|2220|Reign of Jafar - Lore Story Puzzle Insert (8)
+13|LS09|2221|Reign of Jafar - Lore Story Puzzle Insert (9)
+13|LS10|2222|Reign of Jafar - Lore Story Puzzle Insert (10)
+13|LS11|2223|Reign of Jafar - Lore Story Puzzle Insert (11)
+13|LS12|2224|Reign of Jafar - Lore Story Puzzle Insert (12)
+13|LS13|2225|Reign of Jafar - Lore Story Puzzle Insert (13)
+13|LS14|2226|Reign of Jafar - Lore Story Puzzle Insert (14)
+13|LS15|2227|Reign of Jafar - Lore Story Puzzle Insert (15)
+13|LS16|2228|Reign of Jafar - Lore Story Puzzle Insert (16)
+13|LS17|2229|Reign of Jafar - Lore Story Puzzle Insert (17)
+13|LS18|2230|Reign of Jafar - Lore Story Puzzle Insert (18)
+13|LS19|2231|Reign of Jafar - Lore Story Puzzle Insert (19)
+13|RJ01|2232|Reign of Jafar Puzzle Insert (1)
+13|RJ01-09|2242|Reign of Jafar Puzzle Insert (1-9)
+13|RJ02|2233|Reign of Jafar Puzzle Insert (2)
+13|RJ03|2234|Reign of Jafar Puzzle Insert (3)
+13|RJ04|2235|Reign of Jafar Puzzle Insert (4)
+13|RJ05|2236|Reign of Jafar Puzzle Insert (5)
+13|RJ06|2237|Reign of Jafar Puzzle Insert (6)
+13|RJ07|2238|Reign of Jafar Puzzle Insert (7)
+13|RJ08|2239|Reign of Jafar Puzzle Insert (8)
+13|RJ09|2240|Reign of Jafar Puzzle Insert (9)
+15|ZERO|807|Bruno Madrigal - Undetected Uncle
+15|1|1958|The Queen - Conceited Ruler
+15|10|238|Mulan - Free Spirit
+15|100|1926|Family Fishing Pole
+15|101|718|Signed Contract
+15|102|822|Hidden Cove - Tranquil Haven
+15|103|112|Lefou - Instigator
+15|104|349|Shere Khan - Menacing Predator
+15|105|567|Simba - Scrappy Cub
+15|106|558|Maui - Whale
+15|107|547|Ariel - Adventurous Collector
+15|108|113|Maleficent - Monstrous Dragon
+15|109|1898|Powerline - Taking the Stage
+15|11|810|Daisy Duck - Musketeer Spy
+15|110|1899|Powerline - World's Greatest Rock Star
+15|111|1900|Mickey Mouse - Brave Little Prince
+15|112|1927|Max Goof - Rockin' Teen
+15|113|1949|Roxanne - Powerline Fan
+15|114|1928|P.J. Pete - Caught Up in the Music
+15|115|110|Gaston - Arrogant Hunter
+15|116|561|Moana - Undeterred Voyager
+15|117|1929|Powerline - Musical Superstar
+15|118|727|Sisu - Emboldened Warrior
+15|119|848|Sisu - Daring Visitor
+15|12|465|Tinker Bell - Generous Fairy
+15|120|343|Queen of Hearts - Sensing Weakness
+15|121|769|Lumiere - Fiery Friend
+15|122|328|Card Soldiers - Full Deck
+15|123|342|Queen of Hearts - Impulsive Ruler
+15|124|121|Rapunzel - Letting Down Her Hair
+15|125|833|Mulan - Injured Soldier
+15|126|725|Mulan - Elite Archer
+15|127|345|Raya - Headstrong
+15|128|124|Sergeant Tibbs - Courageous Cat
+15|129|797|Tuk Tuk - Lively Partner
+15|13|12|Mickey Mouse - True Friend
+15|130|1901|I2I
+15|131|356|You Can Fly!
+15|132|728|A Pirate's Life
+15|133|729|Be King Undisputed
+15|134|732|Medallion Weights
+15|135|357|Dinner Bell
+15|136|578|Agrabah - Marketplace
+15|137|799|Anna - True-Hearted
+15|138|589|Huey - Savvy Nephew
+15|139|583|Dewey - Showy Nephew
+15|14|460|Pluto - Determined Defender
+15|140|593|Louie - Chill Nephew
+15|141|1959|Alice - Accidentally Adrift
+15|142|1902|Mulan - Considerate Diplomat
+15|143|1903|Cruella De Vil - Style Icon
+15|144|155|Mufasa - King of the Pride Lands
+15|145|367|Cruella De Vil - Fashionable Cruiser
+15|146|735|Anna - Braving the Storm
+15|147|145|Flounder - Voice of Reason
+15|148|739|Hans - Noble Scoundrel
+15|149|600|The Queen - Mirror Seeker
+15|15|673|Ariel - Singing Mermaid
+15|150|371|Grand Pabbie - Oldest and Wisest
+15|151|147|Hades - Infernal Schemer
+15|152|595|Mama Odie - Mystical Maven
+15|153|139|Aurora - Dreaming Guardian
+15|154|803|Aurora - Tranquil Princess
+15|155|374|Jasmine - Heir of Agrabah
+15|156|141|Belle - Inventive Engineer
+15|157|375|Judy Hopps - Optimistic Officer
+15|158|594|Maid Marian - Delightful Dreamer
+15|159|384|Winnie the Pooh - Having a Think
+15|16|878|Pluto - Rescue Dog
+15|160|360|Alice - Growing Girl
+15|161|140|Aurora - Regal Princess
+15|162|157|Robin Hood - Unrivaled Archer
+15|163|161|Develop Your Brain
+15|164|386|Four Dozen Eggs
+15|165|164|One Jump Ahead
+15|166|743|Dig a Little Deeper
+15|167|608|Aurelian Gyrosensor
+15|168|609|Heart of Te Fiti
+15|169|166|Coconut Basket
+15|17|455|Nani - Protective Sister
+15|170|615|Motunui - Island Paradise
+15|171|776|Philoctetes - No-Nonsense Instructor
+15|172|627|Mickey Mouse - Trumpeter
+15|173|1933|Nala - Undaunted Lioness
+15|174|1904|Lilo - Best Explorer Ever
+15|175|1950|Scar - Finally King
+15|176|1905|Little John - Sir Reginald
+15|177|635|Robin Hood - Champion of Sherwood
+15|178|1906|Jasmine - Fearless Princess
+15|179|420|Tiana - Diligent Waitress
+15|18|677|Julieta Madrigal - Excellent Cook
+15|180|397|Benja - Guardian of the Dragon Gem
+15|181|407|Jafar - Royal Vizier
+15|182|414|Prince Naveen - Penniless Royal
+15|183|617|Eeyore - Overstuffed Donkey
+15|184|416|Robin Hood - Capable Fighter
+15|185|830|Mickey Mouse - Standard Bearer
+15|186|820|Hercules - Beloved Hero
+15|187|409|Lawrence - Jealous Manservant
+15|188|193|Tinker Bell - Giant Fairy
+15|189|194|Tinker Bell - Tiny Tactician
+15|19|3|Cinderella - Gentle and Kind
+15|190|173|Captain Hook - Captain of the Jolly Roger
+15|191|181|Hercules - True Hero
+15|192|621|John Silver - Greedy Treasure Seeker
+15|193|826|Li Shang - Imperial Captain
+15|194|187|Prince Eric - Dashing and Brave
+15|195|750|Ariel - Sonic Warrior
+15|196|801|Ariel - Determined Mermaid
+15|197|795|One Last Hope
+15|198|200|Smash
+15|199|1951|I Find ’Em, I Flatten ’Em
+15|2|462|Pongo - Determined Father
+15|20|14|Moana - Of Motunui
+15|200|197|Fire the Cannons!
+15|201|424|Strength of a Raging Fire
+15|202|758|The Mob Song
+15|203|201|Beast's Mirror
+15|204|647|Maui's Place of Exile - Hidden Island
+15|205|1907|The Queen - Conceited Ruler (Epic)
+15|206|1934|Aurora - Holding Court (Epic)
+15|207|1935|Stitch - Alien Dancer (Epic)
+15|208|1952|Ursula - Sea Witch (Epic)
+15|209|1908|Kuzco - Wanted Llama (Epic)
+15|21|461|Pluto - Friendly Pooch
+15|210|1909|Elsa - Snow Queen (Epic)
+15|211|1936|Goofy - Set for Adventure (Epic)
+15|212|1937|Pegasus - Gift for Hercules (Epic)
+15|213|1910|Stand Out (Epic)
+15|214|1938|Max Goof - Rockin' Teen (Epic)
+15|215|1939|Powerline - Musical Superstar (Epic)
+15|216|1940|Be King Undisputed (Epic)
+15|217|1911|Alice - Accidentally Adrift (Epic)
+15|218|1953|Anna - Braving the Storm (Epic)
+15|219|1941|The Queen - Mirror Seeker (Epic)
+15|22|764|Ursula - Vanessa
+15|220|1942|Robin Hood - Capable Fighter (Epic)
+15|221|1954|Mickey Mouse - Standard Bearer (Epic)
+15|222|1955|One Last Hope (Epic)
+15|223|1943|Pongo - Determined Father (Enchanted)
+15|224|1956|Beast - Gracious Prince (Enchanted)
+15|225|1944|Circle of Life (Enchanted)
+15|226|1960|Belle - Accomplished Mystic (Enchanted)
+15|227|1912|Winnie the Pooh - Hunny Wizard (Enchanted)
+15|228|1913|Dumbo - Ninth Wonder of the Universe (Enchanted)
+15|229|1945|Genie - Of the Lamp (Enchanted)
+15|23|463|Queen of Hearts - Wonderland Empress
+15|230|1946|Max Goof - Chart Topper (Enchanted)
+15|231|1957|Mickey Mouse - Steamboat Pilot (Enchanted)
+15|232|1914|Ariel - Adventurous Collector (Enchanted)
+15|233|1915|Powerline - World's Greatest Rock Star (Enchanted)
+15|234|1916|I2I (Enchanted)
+15|235|1917|Mulan - Considerate Diplomat (Enchanted)
+15|236|1918|Cruella De Vil - Style Icon (Enchanted)
+15|237|1919|Hades - Infernal Schemer (Enchanted)
+15|238|1920|Lilo - Best Explorer Ever (Enchanted)
+15|239|1947|Scar - Finally King (Enchanted)
+15|24|21|Stitch - Carefree Surfer
+15|240|1948|Jasmine - Fearless Princess (Enchanted)
+15|241|1921|Minnie Mouse - Sweetheart Princess (Iconic)
+15|242|1922|Mickey Mouse - Brave Little Prince (Iconic)
+15|25|683|Look at this Family
+15|26|1923|Circle of Life
+15|27|469|Heal What Has Been Hurt
+15|28|684|Lost in the Woods
+15|29|682|Bruno's Return
+15|3|23|Stitch - Rock Star
+15|30|254|World's Greatest Criminal Mind
+15|31|25|Be Our Guest
+15|32|33|Lantern
+15|33|34|Ursula's Shell Necklace
+15|34|688|Atlantica - Concert Hall
+15|35|56|The Queen - Wicked and Vain
+15|36|497|Rafiki - Mystical Fighter
+15|37|502|Ursula - Sea Witch
+15|38|44|Jafar - Keeper of Secrets
+15|39|879|Belle - Untrained Mystic
+15|4|1930|Beast - Gracious Prince
+15|40|689|Belle - Accomplished Mystic
+15|41|282|Winnie the Pooh - Hunny Wizard
+15|42|278|Peter Pan's Shadow - Not Sewn On
+15|43|42|Elsa - Spirit of Winter
+15|44|1890|Ursula - Voice Stealer
+15|45|1891|Dumbo - Ninth Wonder of the Universe
+15|46|1892|Dumbo - The Flying Elephant
+15|47|1893|Timothy Q. Mouse - Flight Instructor
+15|48|262|Elsa - Gloves Off
+15|49|268|Kuzco - Wanted Llama
+15|5|1889|Minnie Mouse - Sweetheart Princess
+15|50|699|Tick-Tock - Ever-Present Pursuer
+15|51|692|Dolores Madrigal - Easy Listener
+15|52|691|Camilo Madrigal - Prankster
+15|53|41|Elsa - Snow Queen
+15|54|481|Genie - Supportive Friend
+15|55|52|Olaf - Friendly Snowman
+15|56|55|Sven - Official Ice Deliverer
+15|57|495|Mama Odie - Voice of Wisdom
+15|58|696|Luisa Madrigal - Magically Strong One
+15|59|484|Jafar - Lamp Thief
+15|6|1931|Aurora - Holding Court
+15|60|701|Second Star to the Right
+15|61|843|Poor Unfortunate Souls
+15|62|505|Last-Ditch Effort
+15|63|286|I'm Stuck!
+15|64|1894|The Magic Feather
+15|65|66|Magic Mirror
+15|66|68|White Rabbit's Pocket Watch
+15|67|847|Rose Lantern
+15|68|704|Casa Madrigal - Casita
+15|69|84|Kuzco - Temperamental Emperor
+15|7|250|The Queen - Regal Monarch
+15|70|527|Robin Hood - Daydreamer
+15|71|513|Cursed Merfolk - Ursula's Handiwork
+15|72|712|Prince Phillip - Warden of the Woods
+15|73|884|Prince Phillip - Vanquisher of Foes
+15|74|1895|Goofy - Set for Adventure
+15|75|1896|Max Goof - Rebellious Teen
+15|76|1924|Genie - Of the Lamp
+15|77|1932|Max Goof - Chart Topper
+15|78|1925|Bobby Zimuruski - Spray Cheese Kid
+15|79|87|Megara - Pulling the Strings
+15|8|243|Rapunzel - Sunshine
+15|80|89|Mickey Mouse - Steamboat Pilot
+15|81|303|Enchantress - Unexpected Judge
+15|82|318|Virana - Fang Chief
+15|83|301|Donald Duck - Sleepwalker
+15|84|711|Pegasus - Gift for Hercules
+15|85|300|Donald Duck - Perfect Gentleman
+15|86|882|Heihei - Bumbling Rooster
+15|87|528|Shenzi - Hyena Pack Leader
+15|88|93|Tinker Bell - Most Helpful
+15|89|82|John Silver - Alien Pirate
+15|9|850|Stitch - Alien Dancer
+15|90|534|Ursula - Deceiver
+15|91|536|Wildcat - Mechanic
+15|92|69|Aladdin - Prince Ali
+15|93|299|Daisy Duck - Secret Agent
+15|94|1897|Stand Out
+15|95|98|Sudden Chill
+15|96|322|Improvise
+15|97|715|Under the Sea
+15|98|828|Make the Potion
+15|99|95|Mother Knows Best
+15|PL01|2243|Fabled - Powerline Puzzle Insert (1)
+15|PL01-09|2252|Fabled - Powerline Puzzle Insert (1-9)
+15|PL02|2244|Fabled - Powerline Puzzle Insert (2)
+15|PL03|2245|Fabled - Powerline Puzzle Insert (3)
+15|PL04|2246|Fabled - Powerline Puzzle Insert (4)
+15|PL05|2247|Fabled - Powerline Puzzle Insert (5)
+15|PL06|2248|Fabled - Powerline Puzzle Insert (6)
+15|PL07|2249|Fabled - Powerline Puzzle Insert (7)
+15|PL08|2250|Fabled - Powerline Puzzle Insert (8)
+15|PL09|2251|Fabled - Powerline Puzzle Insert (9)
+16|1|1961|Baloo - Friend and Guardian
+16|10|1963|Gurgi - Apple Lover
+16|100|2087|Enigmatic Inkcaster
+16|101|2120|Blessed Bagpipes
+16|102|2162|White Agony Plains - Golden Lagoon
+16|103|2007|Diablo - Watchful Raven
+16|104|2182|Ares - God of War
+16|105|2088|Peter Pan - High Flyer
+16|106|2089|Tinker Bell - Fancy Footwork
+16|107|2121|Raksha - Fearless Mother
+16|108|2122|Shere Khan - Keen-Eyed Hunter
+16|109|2123|Rama - Vigilant Father
+16|11|1964|Mrs. Beakley - Former S.H.U.S.H. Agent
+16|110|2057|Mother Gothel - Underhanded Schemer
+16|111|2140|Katrina Van Tassel - Rosy-Cheeked Lass
+16|112|2008|Hermes - Harried Messenger
+16|113|2009|Beast - Aggressive Lord
+16|114|2010|Bronx - Ferocious Beast
+16|115|2090|Tinker Bell - Temperamental Fairy
+16|116|2124|David Xanatos - Charismatic Leader
+16|117|2125|Hans - Brazen Manipulator
+16|118|2126|Hercules - Mighty Leader
+16|119|2011|Goliath - Guardian of Castle Wyvern
+16|12|2064|Bagheera - Cautious Explorer
+16|120|2091|Brooklyn - Second in Command
+16|121|2127|Donald Duck - Ruby Champion
+16|122|2012|Elisa Maza - Intrepid Investigator
+16|123|2092|Aladdin - Barreling Through
+16|124|2013|Lady Tremaine - Sinister Socialite
+16|125|2141|The Headless Horseman - Terror of Sleepy Hollow
+16|126|2128|Mulan - Standing Her Ground
+16|127|2142|Brom Bones - Burly Bully
+16|128|2093|Shere Khan - Fierce and Furious
+16|129|2014|Next Stop, Olympus
+16|13|2065|Shanti - Village Girl
+16|130|2163|Get to Safety!
+16|131|2143|Time to Go!
+16|132|2144|Ghostly Tale
+16|133|130|Dragon Fire
+16|134|2094|Mushu's Rocket
+16|135|2015|The Bitterwood - Underground Forest
+16|136|2145|Sleepy Hollow - The Bridge
+16|137|2129|Judy Hopps - On the Case
+16|138|2016|Hen Wen - Prophetic Pig
+16|139|2095|Anna - Making Snow Plans
+16|14|2066|Flash - Records Specialist
+16|140|2096|Chef Louis - In Over His Head
+16|141|2130|Daisy Duck - Ghost Finder
+16|142|2097|Cri-Kee - Good Luck Charm
+16|143|2111|Rapunzel - Creative Captor
+16|144|2131|Fergus McDuck - Scrooge's Father
+16|145|2146|Li Shang - Seasoned Strategist
+16|146|2058|Genie - Investigative Mind
+16|147|2059|Scuttle - Birdbrained
+16|148|2147|Ichabod Crane - Bookish Schoolmaster
+16|149|2017|Jasmine - Soothing Princess
+16|15|1965|Taran - Pig Keeper
+16|150|2018|Judy Hopps - Lead Detective
+16|151|2098|The Sultan - Playful Monarch
+16|152|2164|Ichabod Crane - Scared Out of His Mind
+16|153|2019|Scar - Eerily Prepared
+16|154|2020|Daisy Duck - Paranormal Investigator
+16|155|2021|Cinderella - Dream Come True
+16|156|2022|Judy Hopps - Uncovering Clues
+16|157|2023|Pluto - Clever Cluefinder
+16|158|2132|Daisy Duck - Sapphire Champion
+16|159|2060|Kristoff - Mining the Ruins
+16|16|2113|Sebastian - Loyal Crab
+16|160|154|Mickey Mouse - Detective
+16|161|2024|Hen Wen's Visions
+16|162|2025|Promising Lead
+16|163|2026|Might Solve a Mystery
+16|164|2165|Sudden Scare
+16|165|2148|Spooky Sight
+16|166|2183|Detective's Badge
+16|167|2027|Ink Amplifier
+16|168|2028|Fairy Godmother's Wand
+16|169|2029|Inkrunner
+16|17|1966|Ariel - Ethereal Voice
+16|170|2133|Castle of the Horned King - Bastion of Evil
+16|171|2030|Robin Hood - Ephemeral Archer
+16|172|2061|Donald Duck - Ghost Hunter
+16|173|2031|Goliath - Clan Leader
+16|174|2149|The Headless Horseman - Cursed Rider
+16|175|2166|Clawhauser - Donut Detective
+16|176|2099|Francine - Eyeing the Evidence
+16|177|2100|Inspector Tezuka - Resolute Officer
+16|178|2184|Nick Wilde - Sly Fox Sleuth
+16|179|2032|Basil - Tenacious Mouse
+16|18|1967|Scrooge McDuck - Cavern Prospector
+16|180|2033|Hudson - Determined Reader
+16|181|2034|Minnie Mouse - Ghost Hunter
+16|182|2101|Black Heron - Real Bad Egg
+16|183|2035|Lexington - Small in Stature
+16|184|2036|David Xanatos - Steel Clan Leader
+16|185|2185|Chief Bogo - Calling the Shots
+16|186|2037|The Twins - Lost Boys
+16|187|2038|Nick Wilde - Persistent Investigator
+16|188|2102|Mayor Winddancer - Actor-Turned-Politician
+16|189|2039|Prince Charming - Protector of the Realm
+16|19|2114|Mowgli - Man Cub
+16|190|2040|Broadway - Sturdy and Strong
+16|191|2134|Pluto - Steel Champion
+16|192|2103|Fairy Godmother - Magical Benefactor
+16|193|2041|Zeus - Missing His Spark
+16|194|2150|The Headless Horseman - Relentless Spirit
+16|195|2042|But I'm Much Faster
+16|196|2043|Putting It All Together
+16|197|2151|He Hurled His Thunderbolt
+16|198|2186|The Game's Afoot!
+16|199|2044|The Robot Queen
+16|2|1962|Gaston - Frightful Bully
+16|20|1968|Simba - King in the Making
+16|200|2104|The Sword of Hercules
+16|201|2062|Ingenious Device
+16|202|2045|Illuminary Tunnels - Linked Caverns
+16|203|2105|Zootopia - Police Headquarters
+16|204|2135|Castle Wyvern - Above the Clouds
+16|205|2187|Goofy - Ghost Hunter (Epic)
+16|206|2046|Gaston - Frightful Bully (Epic)
+16|207|2152|The Horseman Strikes! (Epic)
+16|208|2188|Elsa - Exploring the Unknown (Epic)
+16|209|2189|Merlin - Completing His Research (Epic)
+16|21|2177|Goofy - Ghost Hunter
+16|210|2047|The Horned King - Triumphant Ghoul (Epic)
+16|211|2190|Webby Vanderquack - Mystery Enthusiast (Epic)
+16|212|2191|Kaa - Secretive Snake (Epic)
+16|213|2048|Megara - Secret Keeper (Epic)
+16|214|2192|Tinker Bell - Fancy Footwork (Epic)
+16|215|2193|Mulan - Standing Her Ground (Epic)
+16|216|2194|Aladdin - Barreling Through (Epic)
+16|217|2195|Daisy Duck - Ghost Finder (Epic)
+16|218|2196|Kristoff - Mining the Ruins (Epic)
+16|219|2197|Sudden Scare (Epic)
+16|22|1969|Della Duck - Returning Mother
+16|220|2198|Minnie Mouse - Ghost Hunter (Epic)
+16|221|2049|Robin Hood - Ephemeral Archer (Epic)
+16|222|2167|He Hurled His Thunderbolt (Epic)
+16|223|2199|Goofy - Galumphing Gumshoe (Enchanted)
+16|224|2050|Simba - King in the Making (Enchanted)
+16|225|2051|The Black Cauldron (Enchanted)
+16|226|2168|The Horned King - Wicked Ruler (Enchanted)
+16|227|2052|Demona - Scourge of the Wyvern Clan (Enchanted)
+16|228|2169|Can't Hold It Back Anymore (Enchanted)
+16|229|2170|Webby Vanderquack - Junior Prospector (Enchanted)
+16|23|2115|Mickey Mouse - Amber Champion
+16|230|2106|Baloo - Carefree Bear (Enchanted)
+16|231|2171|Malicious, Mean, and Scary (Enchanted)
+16|232|2153|The Headless Horseman - Terror of Sleepy Hollow (Enchanted)
+16|233|2200|Lady Tremaine - Sinister Socialite (Enchanted)
+16|234|2136|Next Stop, Olympus (Enchanted)
+16|235|2155|Judy Hopps - Lead Detective (Enchanted)
+16|236|2154|Cinderella - Dream Come True (Enchanted)
+16|237|2156|Spooky Sight (Enchanted)
+16|238|2172|Goliath - Clan Leader (Enchanted)
+16|239|2173|Nick Wilde - Persistent Investigator (Enchanted)
+16|24|1970|Goofy - Galumphing Gumshoe
+16|240|2174|The Sword of Hercules (Enchanted)
+16|241|2053|Ariel - Ethereal Voice (Iconic)
+16|242|2054|Hades - Looking for a Deal (Iconic)
+16|25|1971|Gazelle - Ballad Singer
+16|26|1972|Search For Clues
+16|27|2067|Or Rewrite History!
+16|28|1973|Della's Moon Lullaby
+16|29|2158|The Horseman Strikes!
+16|3|2175|Rapunzel - Ready for Adventure
+16|30|1974|Recovered Page
+16|31|1975|Webby's Diary
+16|32|1976|The Black Cauldron
+16|33|1977|Munchings and Crunchings
+16|34|2159|Duckburg - Funso's Funzone
+16|35|2116|Minnie Mouse - Amethyst Champion
+16|36|1978|The Horned King - Wicked Ruler
+16|37|1979|Gwythaint - Savage Hunter
+16|38|1980|The Horned King - Heartless Devil
+16|39|2068|Cauldron Born - Mindless Horde
+16|4|2137|Headless Manhorse - Manny
+16|40|1981|Demona - Betrayer of the Clan
+16|41|2108|Magica De Spell - Shadowy and Sinister
+16|42|1982|Lena Sabrewing - Mysterious Duck
+16|43|2055|Iago - Stompin’ Mad
+16|44|1983|Violet Sabrewing - Senior Junior Woodchuck
+16|45|1984|Elsa - Exploring the Unknown
+16|46|2138|Mushu - Braggin' Dragon
+16|47|1985|Duckworth - Ghost Butler
+16|48|1986|Nibs - Lost Boy
+16|49|1987|The Horned King - Triumphant Ghoul
+16|5|2176|Higgins - Undercover Officer
+16|50|2069|Creeper - Loyal Lackey
+16|51|2117|Coldstone - Reincarnated Cyborg
+16|52|2109|Magica De Spell - Spiteful Sorceress
+16|53|2160|Nana - Canine Caregiver
+16|54|2070|Magica De Spell - Conniving Sorceress
+16|55|1988|Demona - Scourge of the Wyvern Clan
+16|56|1989|Hades - Looking for a Deal
+16|57|2071|Olaf - Helping Hand
+16|58|2118|Merlin - Completing His Research
+16|59|1990|Ursula - Whisper of Vanessa
+16|6|2107|Rajah - Devoted Protector
+16|60|2072|Cheshire Cat - Inexplicable
+16|61|2073|Begone!
+16|62|1991|Can't Hold It Back Anymore
+16|63|2074|Swooping Strike
+16|64|2178|Performance Review
+16|65|2075|Fragile as a Flower
+16|66|2110|Junior Woodchuck Guidebook
+16|67|2179|Grimorum Arcanorum
+16|68|1992|The Great Illuminary - Abandoned Laboratory
+16|69|2076|Baloo - Laid-Back Bear
+16|7|2112|Eilonwy - Princess Of Llyr
+16|70|2077|Big Nose - Lovesick Poet
+16|71|2078|Flotsam - Slippery as an Eel
+16|72|2161|Kaa - Suspicious Serpent
+16|73|1993|Webby Vanderquack - Mystery Enthusiast
+16|74|1994|Finnick - Tiny Terror
+16|75|1995|Vladimir - Ceramic Unicorn Fan
+16|76|2079|Flintheart Glomgold - Scheming Billionaire
+16|77|1996|Jetsam - Opportunistic Eel
+16|78|2056|Hook Hand - Unexpectedly Friendly
+16|79|2180|Kaa - Secretive Snake
+16|8|2157|Scrooge McDuck - On the Right Track
+16|80|2080|Emily Quackfaster - Level-Headed Librarian
+16|81|2139|Flynn Rider - Spectral Scoundrel
+16|82|1997|Bellwether - Master Manipulator
+16|83|1998|Launchpad - Exceptional Pilot
+16|84|2181|Penumbra - Moon Alien
+16|85|1999|Baloo - Carefree Bear
+16|86|2000|Megara - Secret Keeper
+16|87|2001|Goldie O'Gilt - Cunning Prospector
+16|88|2119|Shere Khan - Fearsome Tiger
+16|89|2081|Scrooge McDuck - S.H.U.S.H. Agent
+16|9|2063|Webby Vanderquack - Knowledge Seeker
+16|90|2082|Akela - Forest Runner
+16|91|2002|Goofy - Emerald Champion
+16|92|2083|Little John - Impermanent Outlaw
+16|93|2084|Webby Vanderquack - Junior Prospector
+16|94|2003|So Be It!
+16|95|2004|Trust In Me
+16|96|2085|Chomp!
+16|97|2086|Malicious, Mean, and Scary
+16|98|2005|Potion of Malice
+16|99|2006|Inscrutable Map
+16|T01|2542|Whispers in the Well - Lore Puzzle Insert (1)
+16|T01-18|2561|Whispers in the Well - Lore Puzzle Insert (1-18)
+16|T02|2543|Whispers in the Well - Lore Puzzle Insert (2)
+16|T03|2544|Whispers in the Well - Lore Puzzle Insert (3)
+16|T04|2545|Whispers in the Well - Lore Puzzle Insert (4)
+16|T05|2546|Whispers in the Well - Lore Puzzle Insert (5)
+16|T06|2547|Whispers in the Well - Lore Puzzle Insert (6)
+16|T07|2548|Whispers in the Well - Lore Puzzle Insert (7)
+16|T08|2549|Whispers in the Well - Lore Puzzle Insert (8)
+16|T09|2550|Whispers in the Well - Lore Puzzle Insert (9)
+16|T10|2551|Whispers in the Well - Lore Puzzle Insert (10)
+16|T11|2552|Whispers in the Well - Lore Puzzle Insert (11)
+16|T12|2553|Whispers in the Well - Lore Puzzle Insert (12)
+16|T13|2554|Whispers in the Well - Lore Puzzle Insert (13)
+16|T14|2555|Whispers in the Well - Lore Puzzle Insert (14)
+16|T15|2556|Whispers in the Well - Lore Puzzle Insert (15)
+16|T16|2557|Whispers in the Well - Lore Puzzle Insert (16)
+16|T17|2558|Whispers in the Well - Lore Puzzle Insert (17)
+16|T18|2559|Whispers in the Well - Lore Puzzle Insert (18)
+17|1|2369|Thomas - Wide-Eyed Recruit
+17|10|2377|Fangmeyer - Icy Officer
+17|100|2419|Retro Evolution Device
+17|101|2420|Battering Ram
+17|102|2522|Game Preserve - Protected Land
+17|103|2421|Wreck-It Ralph - Raging Wrecker
+17|104|2492|Scrooge McDuck - Ghostly Ebenezer
+17|105|2422|Donald Duck - Nephew Fred
+17|106|2493|Taurus Bulba - Steerminator
+17|107|2423|Copper - On the Scent
+17|108|2424|Mulan - Ready for Battle
+17|109|2425|Maui - Snow Slider
+17|11|2473|Chief Powhatan - Protective Leader
+17|110|2494|Fa Zhou - Honorable Warrior
+17|111|2426|Liquidator - Iced Over
+17|112|2341|Elisa Maza - Transformed Gargoyle
+17|113|2427|Iduna - Alarmed Queen
+17|113f|3120|Iduna - Alarmed Queen (Foil)
+17|114|2428|Agnarr - King of Arendelle
+17|114f|3119|Agnarr - King of Arendelle (Foil)
+17|115|2429|Negaduck - Evil Doppelganger
+17|116|2342|Negaduck - Public Enemy Number One
+17|117|2430|Hercules - Spectral Demigod
+17|118|2343|Beast - Snowfield Troublemaker
+17|119|2431|Slushy - Glacial Guster
+17|12|2481|Sarabi - Protecting the Pride
+17|120|2360|Goofy - Marley's Clumsy Spirit
+17|121|2432|Goofy - Klutzy Skier
+17|122|2495|Olaf - Snowman of Action
+17|123|2318|Elsa - Ice Artisan
+17|124|2496|Scrooge McDuck - Ebenezer Scrooge
+17|125|2319|Elsa - Concerned Sister
+17|126|2277|Willie the Giant - Ghost of Christmas Present
+17|127|2497|Nani's Payback
+17|128|2361|Force of a Great Typhoon
+17|129|2433|Marching Off to Battle
+17|13|2482|Grandmother Willow - Ancient Advisor
+17|130|2344|The Cold Never Bothered Me
+17|131|2434|Grab Your Bow
+17|132|2435|Lonely Grave
+17|133|2436|Kristoff's Lute
+17|134|2437|Scrooge's Counting House - Ebenezer's Office
+17|135|2278|Graveyard of Christmas Future - Lonely Resting Place
+17|136|2438|Beast's Castle - Winter Gardens
+17|137|2439|Roo - Little Helper
+17|137f|3122|Roo - Little Helper (Foil)
+17|138|2440|Kanga - Peaceful Gatherer
+17|138f|3121|Kanga - Peaceful Gatherer (Foil)
+17|139|2441|Piglet - Entranced by Snow
+17|14|2378|Cobra Bubbles - Dedicated Official
+17|140|2442|Mickey Mouse - Tiny Tim's Father
+17|141|2443|Minnie Mouse - Tiny Tim's Mother
+17|142|2345|Sina - Vigilant Parent
+17|143|2523|Honker Muddlefoot - Timid Genius
+17|144|2444|Daisy Duck - Isabel
+17|145|2362|Darkwing Duck - Drake Mallard
+17|146|2279|Jiminy Cricket - Ghost of Christmas Past
+17|147|2363|Piglet - Cocoa Maker
+17|148|2346|Gramma Tala - Connected to Nature
+17|149|2524|Gosalyn Mallard - Curious Child
+17|15|2379|John Smith - Snow Tracker
+17|150|2280|Darkwing Duck - Dashing Gadgeteer
+17|151|2445|Winnie the Pooh - Hungry Bear
+17|152|2281|Scrooge McDuck - Reformed Ebenezer
+17|153|2446|Splatter Phoenix - Rejected Artist
+17|154|2282|Pete - Ghost of Christmas Future
+17|155|2320|Moana - Curious Explorer
+17|156|2447|Tamatoa - Seeker of Shine
+17|157|2448|Morty Fieldmouse - Tiny Tim
+17|158|2347|Belle - Snowfield Strategist
+17|159|2525|Mickey Mouse - Bob Cratchit
+17|16|2327|Timon - Snowball Swiper
+17|160|2283|Scrooge McDuck - Miserly Ebenezer
+17|161|2449|Chief Tui - Weaving a Tale
+17|162|2364|Visiting Christmas Past
+17|163|163|Let It Go
+17|164|604|Distract
+17|165|2477|Wipe Out!
+17|166|2450|Blue Smoke
+17|167|2451|Tiny Tim's Crutch
+17|168|2452|Darkwing's Chair Set
+17|169|2453|Darkwing's Gas Device
+17|17|2474|Lilo - Rock Star
+17|170|2454|Hidden Trap
+17|171|2455|Rapunzel - Ethereal Protector
+17|172|2498|Launchpad - Hideout Defender
+17|173|2456|Prince Naveen - Bundled Up
+17|174|2499|Darkwing Duck - Crime Fighter
+17|175|2457|Li Shang - Solemn Son
+17|176|2321|Gantu - Hamsterviel's Accomplice
+17|177|2284|Launchpad - Trusty Sidekick
+17|178|2458|Donald Duck - Along for the Ride
+17|179|2365|Chief - Seasoned Tracker
+17|18|2328|Pleakley - Arctic Naturalist
+17|180|2366|Amos Slade - Tenacious Tracker
+17|181|2348|McHorn - Ice-Cold Officer
+17|182|2459|Duke Weaselton - Surly Crook
+17|183|2500|Li Shang - Valiant Leader
+17|184|2367|Nani - No Worries
+17|185|2349|Stitch - High Badness Level
+17|186|2322|Dr. Hamsterviel - Infamous Scientist
+17|187|2501|Angela - Night Warrior
+17|188|2502|Darkwing Duck - Darkwarrior
+17|189|2478|Gigi - Best in Snow
+17|19|2329|Jumba Jookiba - Prolific Inventor
+17|190|2479|Grand Councilwoman - Galactic Authority
+17|191|2323|Angel - Experiment 624
+17|192|2350|Darkwing Duck - Cool Under Pressure
+17|193|2460|John Smith - Undaunted Protector
+17|194|2461|Judy Hopps - Snowball Patrol
+17|195|2462|Lilo - Bundled Up
+17|196|2351|Keep the Ancient Ways
+17|197|2503|The Terror That Flaps in the Night
+17|198|2368|Let's Get Dangerous
+17|199|2352|Winter Spell
+17|2|2370|Lilo - Snow Artist
+17|20|2380|Nani - Stage Manager
+17|200|2463|Nearly Indestructible
+17|201|2464|Infra-Pink Ultra Scan Specs
+17|202|2504|The Thunderquack
+17|203|2480|Containment Unit
+17|204|2465|Darkwing Tower - Icy Headquarters
+17|205|2505|Tiana - Warm and Happy (Epic)
+17|206|2506|Grandmother Willow - Ancient Advisor (Epic)
+17|207|2466|Stitch - Carefree Snowboarder (Epic)
+17|208|2533|Tigger - Bouncing All the Way (Epic)
+17|209|2507|Anna - Little Sister (Epic)
+17|21|2309|Reuben - Sandwich Expert
+17|210|2467|Genie - Magical Researcher (Epic)
+17|211|2508|Aladdin - On the Edge of Adventure (Epic)
+17|212|2534|Mushu - Sneaky Dragon (Epic)
+17|213|2526|Minnie Mouse - Mrs. Cratchit (Epic)
+17|214|2535|Hercules - Spectral Demigod (Epic)
+17|215|2509|Elsa - Concerned Sister (Epic)
+17|216|2510|Goofy - Klutzy Skier (Epic)
+17|217|2511|Winnie the Pooh - Hungry Bear (Epic)
+17|218|2324|Jiminy Cricket - Ghost of Christmas Past (Epic)
+17|219|2512|Mickey Mouse - Bob Cratchit (Epic)
+17|22|2310|Pocahontas - Peacekeeper
+17|220|2513|Donald Duck - Along for the Ride (Epic)
+17|221|2514|Judy Hopps - Snowball Patrol (Epic)
+17|222|2468|Rapunzel - Ethereal Protector (Epic)
+17|223|2515|Lilo - Rock Star (Enchanted)
+17|224|2353|Ohana means Family (Enchanted)
+17|225|2516|Raging Storm (Enchanted)
+17|226|2469|Eeyore - In the Way (Enchanted)
+17|227|2517|Anna - Soothing Sister (Enchanted)
+17|228|2527|Colors of the Wind (Enchanted)
+17|229|2528|Mulan - Resourceful Recruit (Enchanted)
+17|23|2381|Simba - Playful Pouncer
+17|230|2470|Tod - Knows All the Tricks (Enchanted)
+17|231|2471|Freeze the Vine (Enchanted)
+17|232|2529|Negaduck - Public Enemy Number One (Enchanted)
+17|233|2472|Elsa - Ice Artisan (Enchanted)
+17|234|2518|The Cold Never Bothered Me (Enchanted)
+17|235|2530|Scrooge McDuck - Reformed Ebenezer (Enchanted)
+17|236|2531|Belle - Snowfield Strategist (Enchanted)
+17|237|2519|Tamatoa - Seeker of Shine (Enchanted)
+17|238|2536|Angel - Experiment 624 (Enchanted)
+17|239|2520|Darkwing Duck - Cool Under Pressure (Enchanted)
+17|24|2382|Bambi - Ethereal Fawn
+17|240|2532|Let's Get Dangerous (Enchanted)
+17|241|2325|Pocahontas - Peacekeeper (Iconic)
+17|242|2326|Moana - Curious Explorer (Iconic)
+17|25|2276|Angel - Siren Singer
+17|26|2383|Widow Tweed - Kindly Soul
+17|27|2384|Percy - Pupsicle
+17|28|2483|Raging Storm
+17|29|2354|Akood Et Emuti
+17|3|2371|Pudge - Controls the Weather
+17|30|2521|Mother Will Protect You
+17|31|2385|Wisdom of the Willow
+17|32|2330|Ohana means Family
+17|33|2386|John Smith's Compass
+17|34|2387|Zootopia - Tundratown
+17|35|2388|Nala - Romping in the Snow
+17|36|2389|Alice - Well-Read Whisper
+17|37|2355|Tigger - Bouncing All the Way
+17|38|2331|Isis Vanderchill - Ice Queen of St. Canard
+17|39|2390|Flit - Reflective Hummingbird
+17|4|2372|Pumbaa - Winter Warthog
+17|40|2356|Morgana Macawber - Self-Centered Spellcaster
+17|41|2332|Rabbit - Fed Up
+17|42|2391|Pocahontas - Following the Wind
+17|43|2392|Darkwing Duck - Darkwolf Dog
+17|44|2333|Taran - Magically Armed
+17|45|2393|Eeyore - In the Way
+17|46|2394|Meeko - Skittish Scrounger
+17|47|2395|Morgana Macawber - Reformed Spellcaster
+17|48|2311|Tinker Bell - Snowflake Collector
+17|49|2312|Genie - Magical Researcher
+17|5|2373|Tiana - Warm and Happy
+17|50|2334|Anna - Soothing Sister
+17|51|2396|Kristoff - Icy Explorer
+17|52|2397|Anna - Little Sister
+17|53|2357|Marshmallow - Cranky Climber
+17|54|2484|Space Cows - Unexpected Allies
+17|55|2398|Christopher Robin - Joining the Fun
+17|56|2399|Lumpy - Playful Heffalump
+17|57|2400|Witches of Morva - Orddu, Orwen, and Orgoch
+17|58|266|HeiHei - Persistent Presence
+17|59|2401|Pua - Disgruntled Pig
+17|6|2374|Nakoma - Waiting Out the Storm
+17|60|2485|Sven - Leaping Reindeer
+17|61|2335|Do You Want to Build a Snowman
+17|62|2402|Come Out and Fight!
+17|63|2403|Swordplay
+17|64|2358|Colors of the Wind
+17|65|2404|Mother's Necklace
+17|66|2405|Mystical Inkcaster
+17|67|2336|Pot of Honey
+17|68|2313|The Frozen Vine - Monstrous Plant
+17|69|2406|Mulan - Resourceful Recruit
+17|7|2275|Stitch - Carefree Snowboarder
+17|70|2407|Stitch - Naughty Experiment
+17|71|2486|Big Mama - Clever and Calming
+17|72|2337|Minnie Mouse - Spinning Skater
+17|73|2408|Yao - Snow Warrior
+17|74|2409|Chien-Po - Snow Warrior
+17|75|2410|Ling - Snow Warrior
+17|76|2487|Boomer - Has the Beak
+17|77|2488|Chernabog - Unnatural Force
+17|78|2489|Dinky - Has the Brains
+17|79|2411|Stegmutt - Clumsy Dinosaur
+17|8|2375|Pocahontas - Finding the Way
+17|80|2475|Squeaks - Cozy Caterpillar
+17|81|2412|Aladdin - On the Edge of Adventure
+17|82|2413|Mushu - Sneaky Dragon
+17|83|2314|Goofy - Ghost of Jacob Marley
+17|84|2414|Copper - Champion of the Forest
+17|85|2490|Copper - Hound Pup
+17|86|2415|Vixey - Forest Friend
+17|87|2491|Tod - All Alone
+17|88|2476|Minnie Mouse - Mrs. Cratchit
+17|89|2338|White Rabbit - Late Again
+17|9|2376|David - Protective Snowboarder
+17|90|2339|Tod - Playful Kit
+17|91|2315|Mickey Mouse - Snowboard Ace
+17|92|2416|Tod - Knows All the Tricks
+17|93|2316|Donald Duck - Fred Honeywell
+17|94|540|Strike a Good Match
+17|95|2340|Snowball Fight
+17|96|2317|Freeze the Vine
+17|97|2417|Education or Elimination
+17|98|2359|Snow Fort
+17|99|2418|Rafiki's Bakora Staff
+17|L01|2572|Winterspell Lore Insert (1)
+17|L01-09|2581|Winterspell Lore Insert (1-9)
+17|L02|2573|Winterspell Lore Insert (2)
+17|L03|2574|Winterspell Lore Insert (3)
+17|L04|2575|Winterspell Lore Insert (4)
+17|L05|2576|Winterspell Lore Insert (5)
+17|L06|2577|Winterspell Lore Insert (6)
+17|L07|2578|Winterspell Lore Insert (7)
+17|L08|2579|Winterspell Lore Insert (8)
+17|L09|2580|Winterspell Lore Insert (9)
+17|T01|2562|Winterspell Puzzle Insert (1)
+17|T01-09|2571|Winterspell Puzzle Insert (1-9)
+17|T02|2563|Winterspell Puzzle Insert (2)
+17|T03|2564|Winterspell Puzzle Insert (3)
+17|T04|2565|Winterspell Puzzle Insert (4)
+17|T05|2566|Winterspell Puzzle Insert (5)
+17|T06|2567|Winterspell Puzzle Insert (6)
+17|T07|2568|Winterspell Puzzle Insert (7)
+17|T08|2569|Winterspell Puzzle Insert (8)
+17|T09|2570|Winterspell Puzzle Insert (9)
+18|1|2682|Gosalyn Mallard - The Quiverwing Quack
+18|10|2618|Rex - Protective Dinosaur
+18|100|2647|Gyro-Evac
+18|101|2648|Merida's Bow
+18|102|2612|Pizza Planet - Spaceport
+18|103|2727|Lyle Tiberius Rourke - Crystallized Commander
+18|104|2728|Mr. Incredible - Bob Parr
+18|105|2729|Lyle Tiberius Rourke - Looking for His Moment
+18|106|2730|Pegasus - Searching High and Low
+18|106s|2830|Pegasus - Searching High and Low (Scene Foil)
+18|107|2649|Audrey Ramirez - Gutsy Mechanic
+18|108|2731|Milo Thatch - Courageous Explorer
+18|109|2732|Zeus - Defiant God
+18|11|2619|Hamm - Piggy Bank
+18|110|2733|Preston Whitmore - Expedition Financier
+18|111|2650|Jingle Joe - Sid's Toy
+18|112|2808|Wind‐Up Frog - Sid's Toy
+18|113|2651|Roller Bob - Sid's Toy
+18|114|2652|Hand‐in‐the‐Box - Sid's Toy
+18|115|2540|Daisy Duck - Trendy Traveler
+18|116|2734|Copper - Big Dog
+18|117|2735|Jebidiah Farnsworth - Cookie
+18|118|2653|Dash Parr - Super Speedy
+18|119|2654|Babyhead - Leader of Sid's Toys
+18|12|2620|Monterey Jack - Hypnotized by Cheese
+18|120|2655|Bouncing Ducky - Sid's Toy
+18|121|2541|Jack‐Jack Parr - Incredible Potential
+18|122|2601|Queen of Hearts - Impatient Traveler
+18|123|2736|Hercules - Young Rescuer
+18|124|2737|Vincenzo Santorini - On the Run
+18|125|2738|The Leviathan - Guardian of Atlantis
+18|126|2613|Sid Phillips - Toy Surgeon
+18|127|2656|Mr. Incredible - Super Strong
+18|128|2657|Pterodactyl Janie Doll - Sid's Toy
+18|129|2809|Inner Strength
+18|13|2586|Bo Peep - Caring Shepherd
+18|130|2658|Firefly Swarm
+18|131|2739|Like a Bird in the Sky
+18|132|2740|Hero Work
+18|133|2741|Dangerous Plan
+18|134|2742|Amazu's Inkcaster
+18|135|2614|Remote Inklands - Desert Ruins
+18|136|2743|Leviathan's Lair - Dangerous Ground
+18|137|2744|Robin Hood - Desert Wanderer
+18|138|2745|Prince Charming - Searching for Answers
+18|139|2746|Merryweather - Feisty Fairy
+18|139s|2831|Merryweather - Feisty Fairy (Scene Foil)
+18|14|2690|Chip - Retrieval Expert
+18|140|2747|Fauna - Good‐Natured Fairy
+18|140s|2832|Fauna - Good‐Natured Fairy (Scene Foil)
+18|141|2659|Flora - Strong-Willed Fairy
+18|141s|2833|Flora - Strong-Willed Fairy (Scene Foil)
+18|142|2748|Mirabel Madrigal - Resourceful Daughter
+18|143|2749|Syndrome - Evil Inventor
+18|144|2750|Kida - Guardian of the Path
+18|145|2615|Gadget Hackwrench - Resourceful Mechanic
+18|146|2751|Norton Nimnul - Misanthropic Genius
+18|147|2660|Gadget Hackwrench - Finder of Lost Parts
+18|148|2661|Zipper - Tiny Helper
+18|149|2752|Edna Mode - Super Suit Designer
+18|15|2587|Woody - Jungle Guide
+18|150|2662|Zipper - Big Helper
+18|151|2663|Luisa Madrigal - No Pressure
+18|152|2753|Dr. Sara Bellum - Head of Research
+18|153|2754|Isabela Madrigal - Perfectly in Control
+18|154|2755|Bruno Madrigal - Oasis Oracle
+18|155|2602|Cinderella - Resourceful Traveler
+18|156|2756|Bruno Madrigal - Seeing the Future
+18|157|2757|Kida - Discovering the Unknown
+18|158|2758|Kashekim - Wise King
+18|159|2759|Minnie Mouse - Practical Traveler
+18|16|2588|Isabela Madrigal - Such a Lovely Voice
+18|160|2616|Kida - Crystal Scion
+18|161|2760|Ursula - Deal Maker
+18|162|2761|Someone Will Lose his Head
+18|163|2664|What Else Can I Do?
+18|164|2762|Escape Plan
+18|165|2763|Salvage Operation
+18|166|2764|Julieta's Arepas
+18|167|2665|Ranger Plane
+18|168|2765|Gadget's Goggles
+18|169|2666|Shepherd's Journal
+18|17|2589|Bullseye - Loyal Horse
+18|170|2667|Casa Madrigal - Courtyard
+18|171|2603|Pocahontas - Steadfast Traveler
+18|172|2668|Syndrome - Out for Revenge
+18|173|2766|Omnidroid - V.8
+18|174|2767|Angus - Mighty Horse
+18|175|2810|Fergus - King of DunBroch
+18|176|2768|Wee Dingwall - Scrappy Lad
+18|177|2669|Incrediboy - Buddy Pine
+18|178|2769|Violet Parr - At Wits' End
+18|179|2770|Mrs. Incredible - Helen Parr
+18|18|2590|Ariel - Curious Traveler
+18|180|2771|Young Macintosh - Proud Son
+18|181|2772|Lord Macintosh - Wiry and High‐Strung
+18|182|2773|Fat Cat - Felonious Feline
+18|183|2774|Rat Capone - Rodent Gangster
+18|184|2681|Omnidroid - V.9
+18|184s|2834|Omnidroid - V.9 (Scene Foil)
+18|185|2617|Mr. Incredible - Taking Out the Trash
+18|185s|2835|Mr. Incredible - Taking Out the Trash (Scene Foil)
+18|186|2775|Lord Dingwall - Bullheaded
+18|187|2670|Fat Cat - Criminal Businessman
+18|188|2776|Maudie - Exasperated Nursemaid
+18|189|2671|Goofy - Determined Traveler
+18|19|2591|Isabela Madrigal - Caring Cultivator
+18|190|2777|Omnidroid - V.10
+18|191|2604|Merida - Formidable Archer
+18|192|2672|John Smith - Skillful Explorer
+18|193|2778|Gizmoduck - Duckburg Defender
+18|194|2779|Fergus - Outpost Builder
+18|195|2673|Mrs. Incredible - Determined Rescuer
+18|196|2780|Diablo - Stone Servant
+18|197|2605|Three Arrows
+18|198|2781|Card Advantage
+18|199|2674|Touch the Sky
+18|2|2585|Monterey Jack - Watchful Ranger
+18|20|2592|Jessie - Lively Cowgirl
+18|200|2675|Plunger Crossbow
+18|201|2676|Syndrome's Remote
+18|202|2677|Club Door
+18|203|2782|Fat Cat's Club - Seedy Headquarters
+18|204|2783|The Island of Nomanisan - Syndrome's Headquarters
+18|205|2784|Woody - Waiting for a Friend (Epic)
+18|206|2786|Rex - Protective Dinosaur (Epic)
+18|207|2785|Isabela Madrigal - Such a Lovely Voice (Epic)
+18|208|2811|Mirage - Super Recruiter (Epic)
+18|209|2812|Edna Mode - Fashion Designer (Epic)
+18|21|2593|Woody - Leader of the Toys
+18|210|2787|Doc - Taking Notes (Epic)
+18|211|2813|Buzz Lightyear - Space Ranger (Epic)
+18|212|2788|Donald Duck - Distracted Traveler (Epic)
+18|213|2814|Merida - Gifted Archer (Epic)
+18|214|2789|Lyle Tiberius Rourke - Crystallized Commander (Epic)
+18|215|2790|Mr. Incredible - Bob Parr (Epic)
+18|216|2606|Daisy Duck - Trendy Traveler (Epic)
+18|217|2791|Kida - Guardian of the Path (Epic)
+18|218|2792|Bruno Madrigal - Oasis Oracle (Epic)
+18|219|2820|Minnie Mouse - Practical Traveler (Epic)
+18|22|2691|Dale - Ready for His Shot
+18|220|2793|Pocahontas - Steadfast Traveler (Epic)
+18|221|2815|Incrediboy - Buddy Pine (Epic)
+18|222|2607|Three Arrows (Epic)
+18|223|2804|Jessie - Lively Cowgirl (Enchanted)
+18|224|2794|Isabela Madrigal - Caring Cultivator (Enchanted)
+18|225|2678|You've got a Friend in Me (Enchanted)
+18|226|2795|Frozone - Super Cool (Enchanted)
+18|227|2816|Luisa Madrigal - Confident Climber (Enchanted)
+18|228|2796|Dunbroch Family Tapestry (Enchanted)
+18|229|2797|Alien - True Believer (Enchanted)
+18|23|2692|The Prince - Searching for His Love
+18|230|2798|Milo Thatch - Getting His Hands Dirty (Enchanted)
+18|231|2582|The Family Scattered (Enchanted)
+18|232|2679|Jack‐Jack Parr - Incredible Potential (Enchanted)
+18|233|2799|The Leviathan - Guardian of Atlantis (Enchanted)
+18|234|2800|Mr. Incredible - Super Strong (Enchanted)
+18|235|2805|Zipper - Big Helper (Enchanted)
+18|236|2801|Kida - Crystal Scion (Enchanted)
+18|237|2680|What Else Can I Do? (Enchanted)
+18|238|2817|Syndrome - Out for Revenge (Enchanted)
+18|239|2802|Mrs. Incredible - Determined Rescuer (Enchanted)
+18|24|2693|Julieta Madrigal - Caring Baker
+18|240|2803|Touch the Sky (Enchanted)
+18|241|2608|Buzz Lightyear - Jungle Ranger (Iconic)
+18|242|2609|Merida - Formidable Archer (Iconic)
+18|25|2694|Pluto - Vigilant Traveler
+18|26|2621|Mickey Mouse - Expedition Leader
+18|27|2695|Chip - Team Player
+18|28|2622|Ranger Team-Up
+18|29|2623|This Growing Pressure
+18|3|2683|Woody - Waiting for a Friend
+18|30|2806|You've got a Friend in Me
+18|31|2624|Metamorphosis
+18|32|2625|When You Need Help, Just Call
+18|33|2626|Safety Rope
+18|34|2627|Andy's Room - Home Base
+18|35|2594|Mor'du - Wicked with Pride
+18|36|2628|Alma Madrigal - Leading the Way
+18|37|2696|Snow White - Merry as the Morning
+18|37s|2821|Snow White - Merry as the Morning (Scene Foil)
+18|38|2697|Dopey - Drawn to Music
+18|38s|2822|Dopey - Drawn to Music (Scene Foil)
+18|39|2698|Bashful - Riding the Rails
+18|39s|2823|Bashful - Riding the Rails (Scene Foil)
+18|4|2684|Dale - Excited Friend
+18|40|2699|Doc - Taking Notes
+18|40s|2824|Doc - Taking Notes (Scene Foil)
+18|41|2700|Grumpy - Soreheaded Miner
+18|41s|2825|Grumpy - Soreheaded Miner (Scene Foil)
+18|42|2701|Sneezy - Startlingly Loud
+18|42s|2826|Sneezy - Startlingly Loud (Scene Foil)
+18|43|2702|Happy - Joyful Adventurer
+18|43s|2827|Happy - Joyful Adventurer (Scene Foil)
+18|44|2703|Sleepy - Deep Sleeper
+18|44s|2828|Sleepy - Deep Sleeper (Scene Foil)
+18|45|2704|Alma Madrigal - Heart of the Family
+18|46|2705|Frozone - Super Slick
+18|47|2629|Will O' the Wisp - Forest Spirit
+18|48|2595|Violet Parr - Learning New Powers
+18|49|2537|Mrs. Incredible - Super Stretchy
+18|5|2685|Pedro Madrigal - Family Patriarch
+18|50|2807|Hamish & Hubert & Harris - Making Mischief
+18|51|2706|Elinor - Bespelled Queen
+18|52|2818|Mickey Mouse - Experienced Traveler
+18|53|2596|Mirage - Super Recruiter
+18|54|2707|Edna Mode - Fashion Designer
+18|55|2597|Maleficent - Imperious Traveler
+18|56|2708|Pepa Madrigal - Calm Before the Storm
+18|57|2709|Mor'du - Savage Cursed Prince
+18|58|2710|Alma Madrigal - Keeper of the Flame
+18|59|2598|Frozone - Super Cool
+18|6|2686|Agustin Madrigal - Exceptionally Kind
+18|60|2610|Luisa Madrigal - Confident Climber
+18|61|2630|Dash Parr - Lava Runner
+18|62|2711|Luisa Madrigal - Pushing Through
+18|63|2819|Super Relocation Program
+18|64|2631|Right Behind You
+18|65|2712|Don't Be Nervous
+18|66|2632|Super Suit
+18|67|2633|Dunbroch Family Tapestry
+18|68|2634|Ring of Stones - Place of Legends
+18|69|2635|Merida - Defiant Daughter
+18|7|2687|Alan‐A‐Dale - Loyal Bard
+18|70|2636|Hamish & Hubert & Harris - Troublemaking Triplets
+18|71|2713|Young MacGuffin - Soft‐Spoken Son
+18|72|2637|Tod - Nimble Fox
+18|73|2714|Helga Sinclair - No Backup Needed
+18|74|2638|The Witch - Wily Woodcarver
+18|75|2538|The Queen - Evil Ruler
+18|76|2639|Buzz Lightyear - Space Ranger
+18|77|2715|RC - Remote‐Controlled Car
+18|78|2716|Lord MacGuffin - Clever Swordsman
+18|79|2640|Lenny - Toy Binoculars
+18|8|2688|Prince Eric - Noble Swordsman
+18|80|2641|Gaetan Moliere - Clever Burrower
+18|81|2717|Peter Pan - Searching Far and Wide
+18|81s|2829|Peter Pan - Searching Far and Wide (Scene Foil)
+18|82|2718|Milo Thatch - Getting His Hands Dirty
+18|83|2642|Alien - True Believer
+18|84|2643|Donald Duck - Distracted Traveler
+18|85|2539|Buzz Lightyear - On the Way
+18|86|2719|Elinor - Renowned Diplomat
+18|87|2720|Lyle Tiberius Rourke - Adventurer for Hire
+18|88|2644|Joshua Sweet - Field Surgeon
+18|89|2611|Merida - Gifted Archer
+18|9|2689|Dolores Madrigal - Hears Everything
+18|90|2721|The Queen - Devious Disguise
+18|91|2599|Buzz Lightyear - Jungle Ranger
+18|92|2600|Cruella De Vil - Judgmental Traveler
+18|93|2722|Helga Sinclair - Prepared for Anything
+18|94|2723|The Huntsman - On the Queen's Orders
+18|95|2645|Strange Things
+18|96|2724|Sabotage
+18|97|2725|The Family Scattered
+18|98|2726|Buzz's Arm
+18|99|2646|The Claw
+18|T01|2838|Wilds Unknown Puzzle Insert (1)
+18|T01-09|2847|Wilds Unknown Puzzle Insert (1-9)
+18|T02|2839|Wilds Unknown Puzzle Insert (2)
+18|T03|2840|Wilds Unknown Puzzle Insert (3)
+18|T04|2841|Wilds Unknown Puzzle Insert (4)
+18|T05|2842|Wilds Unknown Puzzle Insert (5)
+18|T06|2843|Wilds Unknown Puzzle Insert (6)
+18|T07|2844|Wilds Unknown Puzzle Insert (7)
+18|T08|2845|Wilds Unknown Puzzle Insert (8)
+18|T09|2846|Wilds Unknown Puzzle Insert (9)
+19|1|2887|Woody - Helping a Friend
+19|10|3035|Lilo - Patient Weaver
+19|100|2875|Rapunzel & Flynn Rider - Unlikely Pair
+19|101|3068|To Wither a Flower
+19|102|2930|Piercing Attack
+19|103|2931|Put That Thing Back
+19|104|3008|Scout Ahead
+19|105|2988|Potato
+19|106|2955|My Adventure Book
+19|107|3009|Vine Pod
+19|108|2876|Paradise Falls - Exotic Destination
+19|109|3010|Dash Parr - Super Fast
+19|11|2967|Kocoum - Defender of the Tribe
+19|110|3069|Yzma - Choosy Customer
+19|110s|3011|Yzma - Choosy Customer (Scene Foil)
+19|111|3070|Kuzco - Picky Customer
+19|111s|3012|Kuzco - Picky Customer (Scene Foil)
+19|112|3071|The Bear - Territorial Animal
+19|113|2877|Carl Fredricksen - On the Move
+19|114|3013|Dash Parr - Dodgeball Dynamo
+19|115|2878|Gaston - Created by the Vine
+19|116|2977|Colonel Hathi - On the March
+19|117|2989|Splodyhead - Experiment 619
+19|118|2978|Pacha - Panicked Customer
+19|119|2932|Sun Yee - Red Panda Spirit
+19|12|2855|Pocahontas - Guiding the Tribe
+19|120|3072|Grandma Wu - Fierce Red Panda
+19|121|3073|King Louie - King of Swing
+19|122|2933|Beast - Fierce Defender
+19|123|2902|Randall Boggs - Envious Coworker
+19|124|2979|Donald Duck - Vineling Rider
+19|125|2879|Meilin Lee - Popular Red Panda
+19|126|2864|Tigger - Hunny Barbarian
+19|127|2852|Boo - Energetic Child
+19|128|2903|Sulley - Protective Monster
+19|129|2904|Ming Lee - Giant Red Panda
+19|13|2985|Woody - Town Sheriff
+19|130|2956|Captain Hook - Conniving Pirate
+19|131|2905|Peter Pan - Vine Duelist
+19|132|2880|Belle & Beast - Certain as the Sun
+19|133|3014|Dash Parr & Violet Parr - Super Siblings
+19|134|2957|Red Moon Ritual
+19|135|3074|Red Alert
+19|136|2934|Rahr!
+19|137|3015|Prophetic Vision
+19|138|3075|It's Gonna Be Great!
+19|139|2906|Scream Canister
+19|14|2968|Abby Park - Over the Top
+19|140|2881|Bunch of Balloons
+19|141|3076|Beast's Castle - Overrun by the Vine
+19|142|2935|Carl's House - Flying High
+19|143|3077|Launchpad - Sky Patrol
+19|144|3016|Dug - Good Boy
+19|145|3039|Roz - Always Watching
+19|146|2859|Merlin - Envisioning the Future
+19|147|3017|Quackerjack - Loony Toymaker
+19|148|2907|Belle - Always Reading
+19|149|2990|Ellie Fredricksen - Adventure Partner
+19|15|3036|Gaston - Superior Archer
+19|150|2936|Mrs. Hasagawa - Fruit Vendor
+19|151|3018|Alpha - Pack Leader
+19|152|3078|Sulley - Strategic Scarer
+19|153|2863|Randall Boggs - Scary Smart
+19|154|2991|Piglet - Hunny Mage Apprentice
+19|155|2937|Mickey Mouse - Inquisitive Explorer
+19|156|2908|Hades - Meticulous Schemer
+19|157|2980|Antonio Madrigal - Animal Doctor
+19|158|2958|Maid Marian - Created by the Vine
+19|158s|3099|Maid Marian - Created by the Vine (Scene Foil)
+19|159|3079|Robin Hood - Created by the Vine
+19|159s|3100|Robin Hood - Created by the Vine (Scene Foil)
+19|16|2986|Meilin Lee - Losing Control
+19|160|2909|Boo - Human Child
+19|161|3019|Pluto - Suspicious Sentry
+19|162|2938|Charles Muntz - Obsessive Explorer
+19|163|2959|Henry J. Waternoose III - Chief Executive Officer
+19|164|3020|Eeyore - Hunny Scholar
+19|165|2910|Darkwing Duck & Launchpad - St. Canard's Finest
+19|166|2911|Power Surge
+19|167|3080|Focused Search
+19|168|3081|We've Got a Lot to Do!
+19|169|2939|Startle
+19|17|2890|4*Town - Hottest Band of the Year
+19|170|3082|Closet Door Portal
+19|171|3021|Hana's Inkcaster
+19|172|2940|Laugh Canister
+19|173|2960|Translation Collar
+19|174|2941|Big Book of Hunny
+19|175|3022|Hundred Acre Wood - Hunny Campsite
+19|176|3023|Violet Parr - Super Resilient
+19|177|3083|Aladdin - Created by the Vine
+19|178|2912|Willie the Giant - Created by the Vine
+19|179|2992|Sprout - Experiment 509
+19|18|2891|Mike Wazowski - Heroic Climber
+19|180|2961|Stitch - Protector of Frogs
+19|181|3084|Sheriff of Nottingham - Vine Slayer
+19|182|2981|Mata - Meat Hut Waitress
+19|183|3024|Violet Parr - Force Field Practice
+19|184|3085|Dr. Hamsterviel - Evil Observer
+19|185|2993|Owl - Hunny Ranger
+19|186|2962|Megavolt - Electrical Menace
+19|187|2942|Darkwing Duck - Shadowy Superhero
+19|188|2982|Omnidroid - Scanning for Threats
+19|189|2994|Flynn Rider - High‐Climbing Rogue
+19|19|3037|Boo - In Disguise
+19|190|2943|The Irate Chef - Meat Hut Cook
+19|191|3086|Kronk - Meat Hut Cook
+19|192|2983|Mulan - Created by the Vine
+19|193|3087|Diablo - Protecting His Mistress
+19|194|3088|Scar - Created by the Vine
+19|195|2860|Maximus - Relentless Stallion
+19|196|2984|Omnidroid - Ultimate Iteration
+19|197|2882|The Vine - Towering Stalk
+19|198|3025|Cower Before Me!
+19|199|2944|We'll Save Our Village
+19|2|2888|Ming Lee - Proud Parent
+19|20|2969|Jasmine - Vine Expert
+19|200|2853|Look What You've Done
+19|201|2854|You Broke My Smolder
+19|202|3026|Attack of the Vine!
+19|203|2963|Windstorm
+19|204|2964|Discarded Armor
+19|205|3089|The Weedwhacker
+19|206|3027|Absorbing Bloom
+19|207|3028|Vine Entrance - Ominous Passageway
+19|208|3040|Jasmine - Vine Expert (Epic)
+19|209|3090|Boo - In Disguise (Epic)
+19|21|2848|Mike Wazowski - Well‐Rounded Entertainer
+19|210|3041|Meilin Lee - Losing Control (Epic)
+19|211|3042|Heihei - Created by the Vine (Epic)
+19|212|2913|Winnie the Pooh - Hunny Archmage (Epic)
+19|213|2995|Mrs. Incredible - Created by the Vine (Epic)
+19|214|3043|Mother Gothel - Evil as Ever (Epic)
+19|215|3029|Kevin - Flightless Bird (Epic)
+19|216|3030|Peter Pan - Created by the Vine (Epic)
+19|217|3044|Randall Boggs - Envious Coworker (Epic)
+19|218|3045|Sun Yee - Red Panda Spirit (Epic)
+19|219|3031|Dash Parr - Dodgeball Dynamo (Epic)
+19|22|2998|The Horned King - Merciless Master
+19|220|3046|Henry J. Waternoose III - Chief Executive Officer (Epic)
+19|221|3047|Roz - Always Watching (Epic)
+19|222|3048|Hundred Acre Wood - Hunny Campsite (Epic)
+19|223|3098|Kronk - Meat Hut Cook (Epic)
+19|224|3032|Mulan - Created by the Vine (Epic)
+19|225|3049|Megavolt - Electrical Menace (Epic)
+19|226|2996|Mike Wazowski - Heroic Climber (Enchanted)
+19|227|2914|Pocahontas & Meeko - Adventurous Friends (Enchanted)
+19|228|3050|Woody & Buzz Lightyear - Best Buddies (Enchanted)
+19|229|3051|Sulley & Boo - Scare Buddies (Enchanted)
+19|23|2970|Kanga - Hunny Bard
+19|230|3091|The Madrigal Family - Every Generation (Enchanted)
+19|231|3052|Merida - Wisp Conjurer (Enchanted)
+19|232|3092|Aladdin & Genie - Mischievous Pals (Enchanted)
+19|233|3093|Peter Pan & Tinker Bell - Fast Friends (Enchanted)
+19|234|3033|Winnie the Pooh & Piglet - Hunny Mages (Enchanted)
+19|235|3094|Maleficent & Diablo - Evil Incarnate (Enchanted)
+19|236|3095|Tod & Copper - Best of Friends (Enchanted)
+19|237|3053|Carl Fredricksen & Russell - Intrepid Explorers (Enchanted)
+19|238|3096|Mickey Mouse & Minnie Mouse - Adventuring Duo (Enchanted)
+19|239|3054|Rapunzel & Flynn Rider - Unlikely Pair (Enchanted)
+19|24|2849|Sulley - The New Boss
+19|240|2997|Meilin Lee - Popular Red Panda (Enchanted)
+19|241|3034|Dash Parr & Violet Parr - Super Siblings (Enchanted)
+19|242|3055|Darkwing Duck & Launchpad - St. Canard's Finest (Enchanted)
+19|243|3097|Scar - Created by the Vine (Enchanted)
+19|244|2883|Lilo & Stitch - Fun-Loving Friends (Iconic)
+19|245|2884|Belle & Beast - Certain as the Sun (Iconic)
+19|25|2971|Mirabel Madrigal - Family Guardian
+19|26|2865|Ursula - Created by the Vine
+19|27|2999|Pocahontas & Meeko - Adventurous Friends
+19|28|2892|Woody & Buzz Lightyear - Best Buddies
+19|29|2893|Sulley & Boo - Scare Buddies
+19|3|2945|Isabela Madrigal - Kind Cultivator
+19|30|2894|The Madrigal Family - Every Generation
+19|31|2866|Lilo & Stitch - Fun-Loving Friends
+19|32|2919|If I Didn't Have You
+19|33|2895|I'm Never Not By Your Side
+19|34|2896|Besties, Assemble!
+19|35|2946|Nobody Like U
+19|36|2947|Powhatan's Staff
+19|37|2920|Rapunzel's Tower - Taken by the Vine
+19|38|2921|Fflewddur Fflam - Luckless Bard
+19|39|2857|Maleficent - Exultant Spellcaster
+19|4|2965|Tyler Nguyen‐Baker - 4*Town Fan
+19|40|2867|Winnie the Pooh - Hunny Archmage
+19|41|2922|Panic - Hammer Enthusiast
+19|42|3000|Lumpy - Hunny Druid
+19|43|3056|Abu - Wise Sultan
+19|44|2897|Meilin Lee - Superficially Obedient
+19|45|2972|Genie - Hard to Grasp
+19|46|2856|Vixey - Expert Fisher
+19|47|3057|Meeko - Lucky Raccoon
+19|48|2923|Pain - Running with Scissors
+19|49|2898|Ming Lee - Overprotective Parent
+19|5|2917|Rabbit - Hunny Paladin
+19|50|2948|Merida - Wisp Conjurer
+19|51|2924|Mrs. Incredible - Created by the Vine
+19|52|2868|Pete - Created by the Vine
+19|53|3058|Grandma Wu - Wise Grandmother
+19|54|3059|Heihei - Created by the Vine
+19|55|2973|Hera - Created by the Vine
+19|56|3060|Tinker Bell - Finding a Way
+19|57|2861|Morph - Little Imitator
+19|58|2925|Peter Pan - Playful Prankster
+19|59|2899|Aladdin & Genie - Mischievous Pals
+19|6|2889|Celia Mae - Friendly Receptionist
+19|60|2900|Peter Pan & Tinker Bell - Fast Friends
+19|61|2869|Christopher Robin - Hunny Sage
+19|62|3001|Winnie the Pooh & Piglet - Hunny Mages
+19|63|3002|Maleficent & Diablo - Evil Incarnate
+19|64|2949|You've Got Some Punch
+19|65|2926|With a Few Good Friends
+19|66|2950|Petrify
+19|67|2927|One and Only
+19|68|2928|Protective Aura
+19|69|3003|Narrow Escape
+19|7|2862|Meilin Lee - Lead Vocalist
+19|70|3004|Broken Pod
+19|71|2951|Magical Hunny Staff
+19|72|3005|Source of the Vine
+19|73|2974|Ring of Stones - Taken by the Vine
+19|74|2870|Carl Fredricksen - Loving Husband
+19|74s|2915|Carl Fredricksen - Loving Husband (Scene Foil)
+19|75|2871|Ellie Fredricksen - Loving Wife
+19|75s|2916|Ellie Fredricksen - Loving Wife (Scene Foil)
+19|76|3006|Buzz Lightyear - Grounded
+19|77|2858|Buzz Lightyear - Providing Cover
+19|78|2975|Gopher - Hunny Cook
+19|79|2873|Russell - Senior Wilderness Explorer
+19|8|2966|Priya Mangal - Serious Music Lover
+19|80|2987|Rapunzel - Tower Defender
+19|81|3061|Tod - Clever Fox
+19|82|2952|Russell - Junior Wilderness Explorer
+19|83|2874|Roo - Hunny Rogue
+19|84|2953|Winifred - Exasperated Elephant
+19|85|3062|Aladdin - Doing His Part
+19|86|3063|Madam Mim - Hummingbird
+19|87|3064|Minnie Mouse - Curious Adventurer
+19|88|2929|Kevin - Flightless Bird
+19|89|3065|Peter Pan - Created by the Vine
+19|9|2918|Miriam Mendelsohn - Ticket Holder
+19|90|2976|Copper - Creative Storyteller
+19|91|3007|Posey - Vampire Potato
+19|92|2954|Dr. Bushroot - Evil Botanist
+19|93|2850|Mother Gothel - Evil as Ever
+19|94|3038|Tod & Copper - Best of Friends
+19|95|2851|Rapunzel - Escaping the Tower
+19|96|3066|Cetus - Mighty Serpent
+19|97|3067|Mushu - Stealthy Dragon
+19|98|2872|Carl Fredricksen & Russell - Intrepid Explorers
+19|99|2901|Mickey Mouse & Minnie Mouse - Adventuring Duo
+19|T01|3101|Attack of the Vine! Puzzle Insert (1)
+19|T01-09|3110|Attack of the Vine! Puzzle Insert (1-9)
+19|T02|3102|Attack of the Vine! Puzzle Insert (2)
+19|T03|3103|Attack of the Vine! Puzzle Insert (3)
+19|T04|3104|Attack of the Vine! Puzzle Insert (4)
+19|T05|3105|Attack of the Vine! Puzzle Insert (5)
+19|T06|3106|Attack of the Vine! Puzzle Insert (6)
+19|T07|3107|Attack of the Vine! Puzzle Insert (7)
+19|T08|3108|Attack of the Vine! Puzzle Insert (8)
+19|T09|3109|Attack of the Vine! Puzzle Insert (9)

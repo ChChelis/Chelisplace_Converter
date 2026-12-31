@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Conversor para a Loja Virtual</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%232b5fd9%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+header{margin-bottom:14px}
+.rolagem{max-height:460px;overflow:auto}input[type=file]{max-width:100%}
+#baixar a{display:inline-block;margin:0 8px 8px 0;padding:10px 16px;border-radius:10px;background:var(--acento);color:var(--acento-fg);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<header><h1>Chelisplace · conversor para a Loja Virtual</h1><span class="atalhos"><a href="/">LGS Tools</a></span></header>
+<main>
+<section>
+  <h2>Suba o CSV do estoque de Lorcana</h2>
+  <p>Serve o CSV que a Liga exporta de uma coleção, ou outro que tenha colunas de edição, número, nome e quantidade.</p>
+  <label for="arquivo">Arquivo CSV</label>
+  <input type="file" id="arquivo" accept=".csv,.txt,text/csv" disabled>
+  <p id="estado" class="suave" role="status">Carregando a lista de cartas…</p>
+  <div id="erro" class="alerta" role="alert"></div>
+</section>
+<section id="s-pronto" hidden>
+  <h2>Arquivos para importar</h2>
+  <p id="resumo"></p>
+  <p id="supostos" class="aviso"></p>
+  <div id="baixar"></div>
+  <p class="suave">A loja soma o que você sobe. Importe cada arquivo uma vez só. Para preencher os preços antes, abra os arquivos no <a href="/precificador">precificador</a>.</p>
+</section>
+<section id="s-fora" hidden>
+  <h2>Ficaram de fora</h2>
+  <p>Estas linhas não estão nos arquivos acima. Corrija no seu CSV e converta de novo, ou cadastre à mão na loja.</p>
+  <div class="rolagem"><table><thead><tr><th>Linha</th><th>Carta</th><th>Edição</th><th>Número</th><th>Qtd.</th><th>Motivo</th></tr></thead><tbody id="fora"></tbody></table></div>
+</section>
+</main>
+<script src="precificador.js"></script>
+<script src="conversor.js"></script>
+<script src="conversor_pag.js"></script>
+</body>
+</html>

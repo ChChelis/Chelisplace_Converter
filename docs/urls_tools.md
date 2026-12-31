@@ -4,7 +4,7 @@
 |---|---|---|
 | `tools.chelisplace.com` | Seletor geral: **Proxy** e **LGS Tools** | `tools/` (projeto Cloudflare `chelisplace-tools`) |
 | `pedidos.chelisplace.com` | Proxy: `/` (Pedido), `/vitrine-cliente`, `/separar`; `/conferencia/<código>` é a vitrine que o cliente abre | `site/` (projeto `chelisplace-converter`) |
-| `lgstools.chelisplace.com` | `/` = seletor das LGS Tools; `/relatorioliga` e `/relatorioliga-config` = Relatório da Liga (**continua onde estava**: o favorito "Coletar coleção Liga" e os links não quebram); `/precificador`; `/etiquetas` = etiquetas de envio (`docs/etiquetas.md`) | `lgs/` (projeto `chelisplace-lgstools`) |
+| `lgstools.chelisplace.com` | `/` = seletor das LGS Tools; `/relatorioliga` e `/relatorioliga-config` = Relatório da Liga (**continua onde estava**: o favorito "Coletar coleção Liga" e os links não quebram); `/precificador`; `/etiquetas` = etiquetas de envio (`docs/etiquetas.md`); `/conversor` = CSV para a Loja Virtual (`docs/conversor.md`) | `lgs/` (projeto `chelisplace-lgstools`) |
 
 - **Barra do Proxy** (`site/index.html`, `separar.html`, `vitrine-cliente.html`): Pedido · Vitrine · Separar · Todas as ferramentas. Quem já tem o pedido e quer só a vitrine ou separar entra direto, sem passar pelo pedido.
 - **O jogo** (Magic ou Lorcana) se escolhe **dentro da tarefa**, só onde importa: no Pedido (passo 1, pela entrada: link do duels.ink ou página da LigaLorcana é Lorcana) e no Separar (cartão "Lorcana"). A Vitrine não pergunta.
