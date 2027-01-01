@@ -80,8 +80,8 @@ const decodificar = (s) => s.replace(/&#(\d{1,6});/g, (_, n) => String.fromCodeP
 const codificar = (s) => s.replace(/\u2010/g, "&#8208;").replace(/\u2019/g, "&rsquo;");
 const semSufixo = (s) => s.replace(/( \([^()]*\))+$/, "");
 const numero = (s) => s.toUpperCase().replace(/\/\d+$/, "").replace(/^0+(?=\d)/, "");
-// Nome só sem maiúscula, acento e Æ: em Magic a pontuação distingue cartas.
-const chaveNome = (s) => s.toLowerCase().replace(/æ/g, "ae").normalize("NFD").replace(/\p{M}/gu, "").replace(/\s+/g, " ").trim();
+// Nome só sem maiúscula, acento e Æ: em Magic a pontuação distingue cartas. O painel da Liga troca aspas duplas por simples.
+const chaveNome = (s) => s.toLowerCase().replace(/æ/g, "ae").replace(/"/g, "'").normalize("NFD").replace(/\p{M}/gu, "").replace(/\s+/g, " ").trim();
 const campo = (v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : String(v));
 
 function lerCodigos(texto) {

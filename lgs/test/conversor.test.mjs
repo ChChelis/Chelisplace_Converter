@@ -60,7 +60,7 @@ test("Magic: coleção da Liga vira o modelo de Magic", () => {
 test("tabela de Magic: nomes parecidos não se misturam e a exceção por edição vale", () => {
   const t = readFileSync(new URL("../conversor_magic.txt", import.meta.url), "utf8"), m = C.lerCodigosMagic(t);
   assert.equal(m.eds.size + m.cartas.size, t.trim().split("\n").length);
-  const r = C.converter("set,number,name,qty\ndgm,152,Maze's End,1\npio,399,Maze's End,1\nWAR,160,FINALE OF DEVASTATION,1", { lorcana: COD, magic: m });
-  assert.deepEqual(dadosMagic(r), [["dgm", "26900"], ["pio", "76581"], ["war", "53527"]]);
+  const r = C.converter("set,number,name,qty\ndgm,152,Maze's End,1\npio,399,Maze's End,1\nWAR,160,FINALE OF DEVASTATION,1\nncc,1,\"Henzie \"\"Toolbox\"\" Torre\",1", { lorcana: COD, magic: m });
+  assert.deepEqual(dadosMagic(r), [["dgm", "26900"], ["pio", "76581"], ["war", "53527"], ["ncc", m.cartas.get("henzie 'toolbox' torre").id]]);
 });
 test("acento de arquivo salvo pelo Excel", () => assert.equal(C.decodificarArquivo(Buffer.from("H\xe9ctor", "latin1")), "Héctor"));
